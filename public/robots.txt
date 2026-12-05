@@ -1,0 +1,16 @@
+# Search and answer crawlers share the same public-access rules.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /private/
+Disallow: /quote
+Disallow: /ur/quote
+
+Sitemap: https://bismillahspraycenter.vercel.app/sitemap.xml

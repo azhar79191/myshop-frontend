@@ -1,0 +1,600 @@
+{
+  "checkedAt": "2026-11-05T10:19:43.459Z",
+  "base": "https://bismillahspraycenter.vercel.app",
+  "results": [
+    {
+      "path": "/en",
+      "status": 200,
+      "title": "Grow Better. Harvest Stronger. | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en",
+      "description": "Genuine pesticides, fertilizers, seeds, and spray machines designed to help farmers protect yields, improve soil health, and grow with confidence.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur",
+      "status": 200,
+      "title": "بہتر اگائیں۔ بھرپور فصل پائیں۔ | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur",
+      "description": "معیاری زرعی ادویات، کھادیں، بیج اور سپرے مشینیں جو فصل اور زمین کی بہتر دیکھ بھال میں مدد دیں۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/about",
+      "status": 200,
+      "title": "About Bismillah Spray Center | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/about",
+      "description": "From a single shop in Minchinabad to a name farmers across Punjab trust — our story is written in healthier crops and better harvests.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/about",
+      "status": 200,
+      "title": "بسم اللہ سپرے سنٹر کے بارے میں | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/about",
+      "description": "منچن آباد کی ایک دکان سے پنجاب کے کسانوں کے اعتماد تک، ہماری پہچان فصلوں کی بہتر دیکھ بھال ہے۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products",
+      "status": 200,
+      "title": "Agricultural Products | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products",
+      "description": "Explore products, compare pack sizes and ask our team about availability.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products",
+      "status": 200,
+      "title": "زرعی مصنوعات | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products",
+      "description": "مصنوعات دیکھیں، پیک کے سائز کا موازنہ کریں اور دستیابی کے بارے میں پوچھیں۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/services",
+      "status": 200,
+      "title": "Agricultural Services | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/services",
+      "description": "Ask our team about crop consultation, spraying, soil testing and equipment support.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/services",
+      "status": 200,
+      "title": "زرعی خدمات | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/services",
+      "description": "فصل کی مشاورت، سپرے، مٹی کے تجزیے اور آلات کی مدد کے لیے ہماری ٹیم سے پوچھیں۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/brands",
+      "status": 200,
+      "title": "Agricultural Brands | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/brands",
+      "description": "Explore our available agricultural brands and their products.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/brands",
+      "status": 200,
+      "title": "زرعی برانڈز | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/brands",
+      "description": "دستیاب زرعی برانڈز اور ان کی مصنوعات دیکھیں۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/media",
+      "status": 200,
+      "title": "Shop and Field Photos &amp; Videos | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/media",
+      "description": "Photos and videos from our shop, products and field work.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/media",
+      "status": 200,
+      "title": "دکان اور کھیت کی تصاویر اور ویڈیوز | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/media",
+      "description": "ہماری دکان، مصنوعات اور کھیت میں کام کی تصاویر اور ویڈیوز۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/contact",
+      "status": 200,
+      "title": "Contact Bismillah Spray Center | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/contact",
+      "description": "Contact our team for product enquiries, opening hours and directions. Behramka Hithar Tehsil Minchinabad, Punjab, Pakistan +923001331616 Monday - Saturday: 7:00 AM - 7:00 PM Sunday: 7:00 AM - 10:00 PM Peak Season: 8:00 AM - 9:00 PM Off season : 9:00 AM-5:00PM",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/contact",
+      "status": 200,
+      "title": "بسم اللہ سپرے سنٹر سے رابطہ | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/contact",
+      "description": "مصنوعات، اوقات کار اور راستے کے لیے ہماری ٹیم سے رابطہ کریں۔ Behramka Hithar Tehsil Minchinabad, Punjab, Pakistan +923001331616 Monday - Saturday: 7:00 AM - 7:00 PM Sunday: 7:00 AM - 10:00 PM Peak Season: 8:00 AM - 9:00 PM Off season : 9:00 AM-5:00PM",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/privacy-policy",
+      "status": 200,
+      "title": "Privacy Policy | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/privacy-policy",
+      "description": "Read how we collect, use and protect information provided through this website.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/privacy-policy",
+      "status": 200,
+      "title": "رازداری کی پالیسی | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/privacy-policy",
+      "description": "جانیں کہ ہم اس ویب سائٹ پر فراہم کردہ معلومات کیسے جمع، استعمال اور محفوظ کرتے ہیں۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/terms-and-conditions",
+      "status": 200,
+      "title": "Terms and Conditions | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/terms-and-conditions",
+      "description": "Read the terms for using our website and requesting products and services.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/terms-and-conditions",
+      "status": 200,
+      "title": "شرائط و ضوابط | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/terms-and-conditions",
+      "description": "ویب سائٹ کے استعمال اور مصنوعات و خدمات کی درخواست کی شرائط پڑھیں۔",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/-mpwhwrj6",
+      "status": 200,
+      "title": "ایمامیکٹن بینزویٹ | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/-mpwhwrj6",
+      "description": "For Agriculture use only",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/-mpwhwrj6",
+      "status": 200,
+      "title": "ایمامیکٹن بینزویٹ | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/-mpwhwrj6",
+      "description": "For Agriculture use only",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/-mpwhrtim",
+      "status": 200,
+      "title": "سیگا پیسٹ کلیئر | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/-mpwhrtim",
+      "description": "1.Emamectin Benzoate: $1.9\\%\\text{ w/w}$ (A well-known insecticide used to target lepidopteran pests like caterpillars and worms)\n2.Lufenuron: $4.0\\%\\text{ w/w}$ (An insect growth regulator that prevents pests from developing their exoskeleton)\n3.Other Ingredients: $94.1\\%\\text{ w/w}$",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/-mpwhrtim",
+      "status": 200,
+      "title": "سیگا پیسٹ کلیئر | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/-mpwhrtim",
+      "description": "1.Emamectin Benzoate: $1.9\\%\\text{ w/w}$ (A well-known insecticide used to target lepidopteran pests like caterpillars and worms)\n2.Lufenuron: $4.0\\%\\text{ w/w}$ (An insect growth regulator that prevents pests from developing their exoskeleton)\n3.Other Ingredients: $94.1\\%\\text{ w/w}$",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/urea-mpwgfe48",
+      "status": 200,
+      "title": "Urea | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/urea-mpwgfe48",
+      "description": "The bag is commonly used in agriculture to supply nitrogen to crops",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/urea-mpwgfe48",
+      "status": 200,
+      "title": "Urea | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/urea-mpwgfe48",
+      "description": "The bag is commonly used in agriculture to supply nitrogen to crops",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/agrow-vina-mpskrvbj",
+      "status": 200,
+      "title": "Agrow vina | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/agrow-vina-mpskrvbj",
+      "description": "یہ ایک زرعی اشتہار ہے جو ایگرو وینا (Agro Vina) نامی پروڈکٹ کے بارے میں ہے، جس میں 80% سلفر (Sulphur) موجود ہے۔ یہ پاؤڈر کی شکل میں پانی میں حل پذیر دانے دار (WDG) دوا ہے",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/agrow-vina-mpskrvbj",
+      "status": 200,
+      "title": "Agrow vina | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/agrow-vina-mpskrvbj",
+      "description": "یہ ایک زرعی اشتہار ہے جو ایگرو وینا (Agro Vina) نامی پروڈکٹ کے بارے میں ہے، جس میں 80% سلفر (Sulphur) موجود ہے۔ یہ پاؤڈر کی شکل میں پانی میں حل پذیر دانے دار (WDG) دوا ہے",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/warble-zinc-mpsjzl49",
+      "status": 200,
+      "title": "Warble zinc | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/warble-zinc-mpsjzl49",
+      "description": "The product contains 33% Zinc (330g/kg) and is formulated for soil application to correct zinc deficiencies",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/warble-zinc-mpsjzl49",
+      "status": 200,
+      "title": "Warble zinc | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/warble-zinc-mpsjzl49",
+      "description": "The product contains 33% Zinc (330g/kg) and is formulated for soil application to correct zinc deficiencies",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/delta-green-mpsjvlh2",
+      "status": 200,
+      "title": "Delta Green | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/delta-green-mpsjvlh2",
+      "description": "Delta green(NPK:15:20:20)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/delta-green-mpsjvlh2",
+      "status": 200,
+      "title": "Delta Green | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/delta-green-mpsjvlh2",
+      "description": "Delta green(NPK:15:20:20)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/counter-mpsj0x1g",
+      "status": 200,
+      "title": "Counter | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/counter-mpsj0x1g",
+      "description": "The formulation contains a mixture of Azoxystrobin (25% w/w) and Tebuconazole (50% w/w)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/counter-mpsj0x1g",
+      "status": 200,
+      "title": "Counter | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/counter-mpsj0x1g",
+      "description": "The formulation contains a mixture of Azoxystrobin (25% w/w) and Tebuconazole (50% w/w)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/super-lambda-10-ec-mpsim0f4",
+      "status": 200,
+      "title": "Super Lambda 10% EC | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/super-lambda-10-ec-mpsim0f4",
+      "description": "Lambda-cyhalothrin (10% w/v)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/super-lambda-10-ec-mpsim0f4",
+      "status": 200,
+      "title": "Super Lambda 10% EC | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/super-lambda-10-ec-mpsim0f4",
+      "description": "Lambda-cyhalothrin (10% w/v)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/treasure-mpsids2d",
+      "status": 200,
+      "title": "Treasure | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/treasure-mpsids2d",
+      "description": "Emamectin Benzoate 1.9% (w/v)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/treasure-mpsids2d",
+      "status": 200,
+      "title": "Treasure | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/treasure-mpsids2d",
+      "description": "Emamectin Benzoate 1.9% (w/v)",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/en/products/6a01ccfc5e5f280ad7407874",
+      "status": 200,
+      "title": "Sona DAP Fertilizer | Bismillah Spray Center",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/en/products/6a01ccfc5e5f280ad7407874",
+      "description": "Di-Ammonium Phosphate fertilizer with 18% Nitrogen and 46% Phosphorus. Essential for root development and early crop growth in Pakistani soils.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/ur/products/6a01ccfc5e5f280ad7407874",
+      "status": 200,
+      "title": "Sona DAP Fertilizer | بسم اللہ سپرے سنٹر",
+      "h1Count": 1,
+      "canonical": "https://bismillahspraycenter.vercel.app/ur/products/6a01ccfc5e5f280ad7407874",
+      "description": "Di-Ammonium Phosphate fertilizer with 18% Nitrogen and 46% Phosphorus. Essential for root development and early crop growth in Pakistani soils.",
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "h1Count": 0,
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "h1Count": 0,
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    }
+  ]
+}

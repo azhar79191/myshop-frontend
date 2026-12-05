@@ -1,0 +1,323 @@
+.admin-loading {
+  display: flex;
+  min-height: 8rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #173b2d;
+  background: #fffefa;
+  border: 1px solid #d6ead9;
+  border-radius: 1.15rem;
+}
+.admin-loading-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgb(var(--theme-accent-rgb, 233 168 37));
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: admin-loading-spin 1s linear infinite;
+}
+.admin-table-shell > .admin-loading {
+  border: 0;
+  border-radius: inherit;
+}
+@keyframes admin-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.admin-table-scroll {
+  overflow-x: auto;
+}
+.admin-shell .admin-table th,
+.admin-shell .admin-table td {
+  padding: 1rem 1.5rem;
+  text-align: start;
+  vertical-align: top;
+}
+.admin-shell .admin-table td {
+  font-size: 0.875rem;
+  color: #466252;
+}
+.admin-shell .admin-table th:last-child,
+.admin-shell .admin-table td:last-child {
+  min-width: 12rem;
+}
+.admin-shell .admin-table td .workflow-card {
+  margin: 0;
+  box-shadow: none;
+}
+.admin-shell .admin-table-shell .admin-table-shell {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.admin-page h1 {
+  color: #173b2d;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-loading-spinner {
+    animation: none;
+  }
+}
+/* Shared admin refinements: compact controls, clear hierarchy, and quiet surfaces. */
+.admin-shell .admin-page {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+}
+.admin-page > .workflow-stack > header > p {
+  margin-top: 0.4rem;
+  color: var(--admin-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.admin-shell .workflow-card {
+  border-color: var(--admin-border);
+  background: var(--admin-surface);
+  box-shadow: 0 4px 18px rgb(var(--theme-primary-rgb) / 0.035);
+}
+.admin-shell .workflow-card h2 {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.admin-shell
+  .workflow-form
+  :is(input, select):not([type='checkbox']):not([type='radio']):not([type='file']) {
+  min-height: 2.75rem;
+  font-weight: 400;
+}
+.admin-shell textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+.admin-shell :is(input, textarea)::placeholder {
+  color: #718078;
+  opacity: 1;
+  font-weight: 400;
+}
+.admin-shell .workflow-check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  align-self: end;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.admin-shell input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-height: 0;
+  padding: 0;
+  accent-color: rgb(var(--theme-primary-rgb));
+  box-shadow: none;
+  cursor: pointer;
+}
+.admin-filter-panel > .workflow-grid {
+  align-items: end;
+}
+.admin-filter-panel .admin-refresh-action {
+  justify-self: start;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+.admin-shell .quote-reference-search {
+  align-items: end;
+  gap: 0.75rem;
+}
+.admin-shell .quote-reference-search button {
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+.admin-table-scroll:focus-visible {
+  outline: 2px solid rgb(var(--theme-accent-rgb));
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+.admin-shell .admin-data-table {
+  min-width: 40rem;
+  table-layout: auto;
+}
+.admin-shell .admin-table th {
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.admin-shell .admin-table td {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.admin-shell .admin-table td .workflow-card {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.admin-shell .admin-table :is(a, button):focus-visible {
+  outline: 2px solid rgb(var(--theme-accent-rgb));
+}
+.admin-empty-state {
+  display: flex;
+  min-height: 12rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.admin-empty-state > svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.6rem;
+  border-radius: 0.85rem;
+  background: rgb(var(--theme-primary-rgb) / 0.055);
+  color: rgb(var(--theme-primary-rgb));
+}
+.admin-empty-state > p {
+  font-weight: 600;
+  color: rgb(var(--theme-primary-rgb));
+}
+.admin-empty-state > span {
+  font-size: 0.8125rem;
+  color: var(--admin-muted);
+}
+.admin-shell .workflow-pagination {
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--admin-muted);
+}
+.admin-shell .workflow-pagination button {
+  min-height: 2.75rem;
+  background: var(--admin-surface);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.admin-shell .workflow-pagination button:enabled:hover {
+  border-color: rgb(var(--theme-primary-rgb));
+  background: #f4f1e8;
+}
+.admin-shell .metric {
+  gap: 0.25rem;
+  border-top: 3px solid rgb(var(--theme-accent-rgb));
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+.admin-shell .metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgb(var(--theme-primary-rgb) / 0.08);
+}
+.admin-shell .metric strong {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.admin-shell .metric span {
+  color: var(--admin-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+@media (max-height: 740px) and (min-width: 1024px) {
+  .admin-sidebar-brand {
+    padding-block: 1rem;
+  }
+  .admin-sidebar-account {
+    padding: 0.75rem;
+  }
+  #admin-sidebar nav {
+    padding-block: 1rem;
+  }
+  #admin-sidebar nav > a {
+    padding-block: 0.65rem;
+  }
+}
+@media (max-width: 639px) {
+  .admin-shell .admin-table th,
+  .admin-shell .admin-table td {
+    padding: 0.875rem 1rem;
+  }
+  .admin-shell .quote-reference-search {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin-shell .quote-reference-search > label {
+    grid-column: 1 / -1;
+  }
+  .admin-filter-panel .admin-refresh-action {
+    justify-self: stretch;
+  }
+  .admin-shell .workflow-pagination {
+    gap: 0.5rem;
+  }
+  .admin-shell .workflow-pagination button {
+    padding-inline: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell .metric:hover {
+    transform: none;
+  }
+}
+.admin-row-details > summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 0.75rem;
+  color: rgb(var(--theme-primary-rgb));
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin-row-details > summary:hover {
+  background: #f4f1e8;
+}
+.admin-row-details > summary:focus-visible {
+  outline: 2px solid rgb(var(--theme-accent-rgb));
+  outline-offset: 3px;
+}
+.admin-row-editor {
+  min-width: 20rem;
+  padding-block: 1rem;
+}
+@media (max-width: 639px) {
+  .admin-shell .quote-reference-search {
+    display: grid;
+  }
+}
+
+/* Nested settings navigation needs its own scrollbar theme. */
+.admin-shell .settings-tab-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  padding-bottom: 0.625rem;
+  overscroll-behavior-x: contain;
+}
+.admin-shell .settings-tab-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.admin-shell .settings-tab-scroll::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+}
+.admin-shell .settings-tab-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  min-width: 2.5rem;
+}
+.admin-shell .settings-tab-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+.admin-shell .settings-tab-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+@supports selector(::-webkit-scrollbar) {
+  .admin-shell .settings-tab-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}

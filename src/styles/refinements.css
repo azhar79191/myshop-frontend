@@ -1,0 +1,544 @@
+/* Shared surfaces and controls for customer tasks. */
+.harvest-site {
+  --site-border: color-mix(in srgb, var(--theme-ink) 18%, white);
+  --site-radius: 1rem;
+}
+.harvest-site :is(.harvest-button, .site-action, .btn-primary, .btn-secondary, .btn-dark) {
+  min-height: 48px;
+  border-radius: 0.75rem;
+  font-weight: 650;
+}
+.harvest-site :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid var(--theme-accent-ink);
+  outline-offset: 3px;
+}
+/* The search input uses its surrounding field as the single focus indicator. */
+.harvest-site .harvest-search input:focus-visible {
+  outline: none;
+}
+.harvest-site
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea, select) {
+  border-radius: 0.65rem;
+}
+.harvest-site :is(.workflow-card, .harvest-service, .harvest-product) {
+  border-color: var(--site-border);
+  box-shadow: 0 4px 18px rgb(var(--theme-primary-rgb) / 0.035);
+}
+.harvest-site .workflow-card {
+  color: var(--theme-ink);
+}
+.site-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 650;
+  color: var(--theme-muted);
+}
+.site-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 3rem;
+  text-align: center;
+}
+.site-field-error {
+  color: #b42318;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+.site-form-feedback {
+  color: #8c2018;
+  background: #fff2ef;
+  border: 1px solid #f0c4bc;
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.harvest-site [aria-invalid='true'] {
+  border-color: #b42318;
+}
+.harvest-site .harvest-search {
+  margin-top: 1.5rem;
+  box-shadow: 0 6px 24px rgb(var(--theme-primary-rgb) / 0.07);
+}
+.harvest-site .harvest-hero-description {
+  max-width: 40rem;
+}
+.service-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding-block: 0.5rem;
+  color: var(--theme-ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+.service-book-link:hover {
+  text-decoration: underline;
+}
+.brand-catalog-link {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.brand-catalog-action {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--theme-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.catalog-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+}
+.catalog-filter-panel {
+  position: sticky;
+  top: 100px;
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: 1rem;
+  background: white;
+  padding: 0.75rem 0.25rem;
+}
+.catalog-filter-scroll {
+  max-height: calc(100dvh - 120px - 1.5rem - 2px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #b4c3b8 transparent;
+  padding: 0.5rem 1rem;
+}
+.catalog-filter-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.catalog-filter-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.catalog-filter-scroll::-webkit-scrollbar-thumb {
+  background: #b4c3b8;
+  border-radius: 999px;
+}
+.catalog-filter-scroll::-webkit-scrollbar-thumb:hover {
+  background: #819485;
+}
+.catalog-filter-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+/* Prefer the detailed styling in browsers that support scrollbar pseudo-elements. */
+@supports selector(::-webkit-scrollbar) {
+  .catalog-filter-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+.catalog-filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.catalog-filter-heading h3 {
+  font-weight: 700;
+}
+.catalog-filter-heading button {
+  flex-shrink: 0;
+  min-height: 44px;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.catalog-filter-controls {
+  color: var(--theme-ink, #173b2d);
+}
+.catalog-crop {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.catalog-crop select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem;
+  background: white;
+  color: var(--theme-ink);
+  border: 1px solid #b4c3b8;
+  border-radius: 0.65rem;
+}
+.catalog-filter-controls fieldset {
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+.catalog-filter-controls legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.catalog-filter-controls fieldset button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  text-align: start;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.catalog-filter-controls fieldset button > span:last-child {
+  flex-shrink: 0;
+}
+.catalog-active-filters > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.catalog-active-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 999px;
+}
+.catalog-filter-controls fieldset button[aria-pressed='true'] {
+  background: rgb(var(--theme-primary-rgb) / 0.07);
+  border-color: var(--theme-muted);
+  font-weight: 650;
+}
+.catalog-filter-done {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.5rem;
+  min-height: 48px;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgb(var(--theme-primary-rgb));
+  color: var(--theme-on-primary);
+}
+.catalog-filter-modal {
+  margin-inline-end: 0;
+  margin-block: 0;
+  width: min(400px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 1rem 0 0 1rem;
+}
+html[dir='rtl'] .catalog-filter-modal {
+  border-radius: 0 1rem 1rem 0;
+}
+html[lang='ur'] .site-modal {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.2;
+}
+html[lang='ur'] .site-modal :is(button, select) {
+  font-family: inherit;
+}
+
+.quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.quote-page .workflow-card {
+  margin-top: 0;
+}
+.quote-items {
+  border: 0;
+  min-width: 0;
+}
+.quote-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 85px auto;
+  gap: 1rem;
+  align-items: center;
+}
+.quote-product-image {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 76px;
+  background: #f5f7f1;
+  border-radius: 0.75rem;
+}
+.quote-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.4rem;
+}
+.quote-product-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quote-product-copy a {
+  font-weight: 700;
+}
+.quote-row label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+.quote-row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  min-height: 44px;
+}
+.quote-summary {
+  position: sticky;
+  top: 100px;
+}
+.quote-price-note {
+  color: var(--theme-muted);
+  font-size: 0.85rem;
+}
+.quote-add-more {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding-block: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.quote-clear {
+  display: block;
+  margin-top: 1rem;
+}
+.quote-page .harvest-button {
+  justify-content: center;
+}
+.pd-mobile-summary {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.pd-mobile-summary > span {
+  font-size: 0.75rem;
+  color: var(--theme-muted);
+}
+@media (min-width: 1024px) {
+  .site-bottom-nav {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .quote-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .quote-summary {
+    position: static;
+  }
+  .site-mobile-menu {
+    margin-block-end: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Keep product actions in separate rows, including long Urdu labels. */
+.product-detail-page .pd-quote-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-block: 1rem;
+}
+.product-detail-page .pd-actions { margin-top: 1rem; }
+.harvest-site .product-detail-page .pd-action-primary {
+  background: #087f47;
+  color: white;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.site-whatsapp-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0.75rem;
+  border: 2px solid white;
+  border-radius: 999px;
+  transition: transform 180ms, box-shadow 180ms;
+}
+.site-whatsapp-launcher:hover { transform: translateY(-3px); }
+.site-whatsapp-launcher:focus-visible { outline: 3px solid #173b2d; outline-offset: 4px; }
+.site-whatsapp-label { display: none; font-size: 0.85rem; font-weight: 600; }
+@media (min-width: 1024px) {
+  .site-whatsapp-label { display: inline; }
+  .site-whatsapp-launcher { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-whatsapp-launcher { transition: none; }
+}
+@media (max-width: 600px) {
+  .quote-row {
+    grid-template-columns: 56px minmax(0, 1fr) 75px;
+    gap: 0.75rem;
+  }
+  .quote-row button {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+  .quote-product-image {
+    width: 56px;
+  }
+  .site-more-links {
+    gap: 0.5rem;
+  }
+  .site-more-links a {
+    font-size: 0.75rem;
+  }
+}
+
+.shop-media-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.shop-media-heading h2 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+.shop-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.25rem;
+}
+.shop-media-grid figure {
+  background: white;
+  border: 1px solid var(--site-border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.shop-media-grid figcaption {
+  padding: 1rem;
+  font-weight: 600;
+}
+.ordering-info {
+  margin-top: 1.5rem !important;
+}
+.ordering-info dl {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.ordering-info dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.ordering-info dd {
+  margin-top: 0.4rem;
+  color: var(--theme-muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+.search-suggestions {
+  margin: 1rem auto 1.5rem;
+}
+.search-suggestions button {
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0.25rem;
+  border: 1px solid var(--site-border);
+  border-radius: 2rem;
+  background: white;
+  font-weight: 600;
+  min-height: 44px;
+}
+@media (max-width: 380px) {
+  .harvest-site .harvest-nav {
+    gap: 0.3rem;
+  }
+  .harvest-site .harvest-brand strong {
+    max-width: 95px;
+    font-size: 0.7rem;
+  }
+  .harvest-site .harvest-brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .harvest-site .harvest-nav-actions {
+    gap: 0.25rem;
+  }
+}
+.policy-content > section {
+  margin-top: 2rem;
+}
+.policy-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.policy-content p,
+.policy-content li {
+  line-height: 1.9;
+  margin-block: 0.8rem;
+  white-space: pre-line;
+}
+.policy-content ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+}
+
+/* Keep actions aligned when translated names and descriptions wrap. */
+.harvest-site :is(.harvest-product, .harvest-service) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.harvest-site .harvest-product:not(.harvest-product-list .harvest-product) {
+  display: flex;
+  flex-direction: column;
+}
+.harvest-product > .harvest-product-image {
+  flex-shrink: 0;
+}
+.harvest-product > div:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.harvest-product:not(.harvest-product-list .harvest-product) > div:last-child {
+  flex: 1;
+}
+.harvest-product .harvest-product-bottom {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.harvest-site .harvest-service {
+  display: flex;
+  flex-direction: column;
+}
+.harvest-service .service-book-link {
+  margin-top: auto;
+  padding-top: 1.4rem;
+}
+@media (max-width: 767px) {
+  /* Prevent iOS from zooming the viewport when a small-text field receives focus. */
+  .harvest-site :is(input, select, textarea),
+  .site-modal :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}

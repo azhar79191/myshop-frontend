@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#173b2d"/>
+  <circle cx="1090" cy="560" r="290" fill="#204d3c"/>
+  <circle cx="1110" cy="590" r="195" fill="#285b46"/>
+  <path d="M930 600V330M930 460c-90 0-130-55-130-115 90 0 130 55 130 115Zm0-55c90 0 130-55 130-115-90 0-130 55-130 115Z" fill="#e9a825" opacity=".55"/>
+  <rect x="80" y="85" width="90" height="7" rx="3" fill="#e9a825"/>
+  <text x="80" y="180" fill="#e9a825" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">MINCHINABAD · PUNJAB · PAKISTAN</text>
+  <text x="75" y="285" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="700">Bismillah</text>
+  <text x="75" y="375" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="700">Spray Center</text>
+  <text x="80" y="455" fill="#e1e9e4" font-family="Arial,sans-serif" font-size="29">Agricultural products &amp; crop-care support</text>
+  <text x="80" y="555" fill="#e9a825" font-family="Arial,sans-serif" font-size="24">Products. Pack sizes. Local enquiries.</text>
+</svg>

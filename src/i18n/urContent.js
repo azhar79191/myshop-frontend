@@ -1,0 +1,68 @@
+export default {
+  'Not checked': 'جانچ نہیں ہوئی',
+  'Edit the introduction in Homepage or Business story to keep every section consistent.':
+    'تمام حصوں میں یکساں متن رکھنے کے لیے تعارف ہوم پیج یا کاروبار کی کہانی میں تبدیل کریں۔',
+  'Content & SEO': 'مواد اور سرچ کی تفصیلات',
+  'Business story, page images, policies and page metadata':
+    'کاروبار کی کہانی، تصاویر، پالیسیاں اور صفحات کی تفصیلات',
+  'Configuration status': 'ترتیبات کی حالت',
+  'These checks show whether settings are present, without displaying credentials. They do not test the external services.':
+    'یہ جانچ خفیہ معلومات دکھائے بغیر ترتیبات کی موجودگی بتاتی ہے۔ بیرونی خدمات کی عملی جانچ نہیں کرتی۔',
+  Configured: 'ترتیب موجود ہے',
+  'Not configured': 'ترتیب موجود نہیں',
+  'Business story': 'کاروبار کی کہانی',
+  'Founding year': 'قیام کا سال',
+  'Business figures are shared with the About statistics. Edit those figures in the About tab.':
+    'کاروبار کے اعداد و شمار ہمارے بارے میں والے حصے سے لیے جاتے ہیں۔ انہیں اسی ٹیب میں تبدیل کریں۔',
+  'Map coordinates': 'نقشے کے نقاط',
+  'The map uses these coordinates unless a Google Maps embed URL is set.':
+    'اگر گوگل میپس کا ایمبیڈ لنک نہ دیا گیا ہو تو نقشہ ان نقاط کو استعمال کرے گا۔',
+  'Homepage sections': 'ہوم پیج کے حصے',
+  'Keep the hero first. Show, hide or reorder the remaining sections.':
+    'مرکزی حصہ پہلے رکھیں۔ باقی حصے دکھائیں، چھپائیں یا ان کی ترتیب بدلیں۔',
+  'Move up': 'اوپر کریں',
+  'Move down': 'نیچے کریں',
+  'Page images': 'صفحات کی تصاویر',
+  'Choose an existing media image, upload a photo or enter an HTTPS image URL. Save all changes to publish the selection.':
+    'میڈیا سے تصویر منتخب کریں، نئی تصویر اپ لوڈ کریں یا HTTPS لنک درج کریں۔ انتخاب شائع کرنے کے لیے تمام تبدیلیاں محفوظ کریں۔',
+  'Image URL': 'تصویر کا لنک',
+  'Choose from Media': 'میڈیا سے منتخب کریں',
+  'Select an image': 'تصویر منتخب کریں',
+  'Uploading...': 'اپ لوڈ ہو رہا ہے...',
+  'Upload image': 'تصویر اپ لوڈ کریں',
+  'Page content and SEO': 'صفحے کا مواد اور سرچ کی تفصیلات',
+  'Use {{businessName}} in text to insert the current business name. Empty SEO fields use the page heading and introduction.':
+    'موجودہ کاروباری نام کے لیے متن میں {{businessName}} استعمال کریں۔ سرچ کی خالی جگہوں میں صفحے کا عنوان اور تعارف استعمال ہوگا۔',
+  'Social sharing image URL': 'شیئر کرنے کی تصویر کا لنک',
+  'Policy content': 'پالیسی کا متن',
+  'Revision dates change only when policy text changes. Text is displayed safely without HTML.':
+    'پالیسی کی تاریخ صرف متن بدلنے پر تبدیل ہوتی ہے۔ متن HTML کے بغیر محفوظ طریقے سے دکھایا جاتا ہے۔',
+  'Remove section': 'حصہ ہٹائیں',
+  'Add section': 'حصہ شامل کریں',
+  'Revision date not recorded': 'ترمیم کی تاریخ درج نہیں',
+  'Serving Farmers Since': 'کسانوں کی خدمت میں، از',
+  'Media storage': 'میڈیا کا ذخیرہ',
+  'Password recovery email': 'پاس ورڈ کی بحالی کی ای میل',
+  'External inquiry alerts': 'بیرونی درخواستوں کی اطلاع',
+  Analytics: 'ویب سائٹ کے اعداد و شمار',
+  'Explicit API URL': 'مقرر کردہ API لنک',
+  'Explicit website URL': 'مقرر کردہ ویب سائٹ لنک',
+  'Footer description': 'صفحے کے آخر کا تعارف',
+  Introduction: 'تعارف',
+  Hero: 'مرکزی حصہ',
+  Crops: 'فصلیں',
+  'Crop enquiry': 'فصل کی درخواست',
+  'Ordering guide': 'خریداری کی رہنمائی',
+  'Image description': 'تصویر کی وضاحت',
+  'Page heading': 'صفحے کا عنوان',
+  'Page introduction': 'صفحے کا تعارف',
+  'SEO title': 'سرچ کا عنوان',
+  'SEO description': 'سرچ کی وضاحت',
+  'Section heading': 'حصے کا عنوان',
+  'Section text': 'حصے کا متن',
+  Latitude: 'عرض بلد',
+  Longitude: 'طول بلد',
+  'Choose an image no larger than 5MB': 'پانچ ایم بی یا اس سے چھوٹی تصویر منتخب کریں',
+  'Image uploads are not configured. Choose an existing media image or enter an HTTPS URL.':
+    'تصاویر اپ لوڈ کرنے کی ترتیب موجود نہیں۔ میڈیا سے تصویر منتخب کریں یا HTTPS لنک درج کریں۔',
+}

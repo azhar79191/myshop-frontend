@@ -1,0 +1,375 @@
+{
+  "rewrites": [
+    {
+      "source": "/.well-known/security.txt",
+      "destination": "/api/security"
+    },
+    {
+      "source": "/ur/returns-policy",
+      "destination": "/api/public-page?lang=ur&route=returns-policy"
+    },
+    {
+      "source": "/ur/shipping-policy",
+      "destination": "/api/public-page?lang=ur&route=shipping-policy"
+    },
+    {
+      "source": "/returns-policy",
+      "destination": "/api/public-page?lang=en&route=returns-policy"
+    },
+    {
+      "source": "/shipping-policy",
+      "destination": "/api/public-page?lang=en&route=shipping-policy"
+    },
+    {
+      "source": "/ur",
+      "destination": "/api/public-page?lang=ur&route=home"
+    },
+    {
+      "source": "/ur/about",
+      "destination": "/api/public-page?lang=ur&route=about"
+    },
+    {
+      "source": "/ur/products",
+      "destination": "/api/public-page?lang=ur&route=products"
+    },
+    {
+      "source": "/ur/services",
+      "destination": "/api/public-page?lang=ur&route=services"
+    },
+    {
+      "source": "/ur/brands",
+      "destination": "/api/public-page?lang=ur&route=brands"
+    },
+    {
+      "source": "/ur/media",
+      "destination": "/api/public-page?lang=ur&route=media"
+    },
+    {
+      "source": "/ur/contact",
+      "destination": "/api/public-page?lang=ur&route=contact"
+    },
+    {
+      "source": "/ur/privacy-policy",
+      "destination": "/api/public-page?lang=ur&route=privacy-policy"
+    },
+    {
+      "source": "/ur/terms-and-conditions",
+      "destination": "/api/public-page?lang=ur&route=terms-and-conditions"
+    },
+    {
+      "source": "/ur/products/:id",
+      "destination": "/api/product-page?lang=ur&id=:id"
+    },
+    {
+      "source": "/ur/quote",
+      "destination": "/quote/index.html"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/",
+      "destination": "/api/public-page?lang=en&route=home"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/public-page?lang=en&route=about"
+    },
+    {
+      "source": "/products",
+      "destination": "/api/public-page?lang=en&route=products"
+    },
+    {
+      "source": "/services",
+      "destination": "/api/public-page?lang=en&route=services"
+    },
+    {
+      "source": "/brands",
+      "destination": "/api/public-page?lang=en&route=brands"
+    },
+    {
+      "source": "/media",
+      "destination": "/api/public-page?lang=en&route=media"
+    },
+    {
+      "source": "/contact",
+      "destination": "/api/public-page?lang=en&route=contact"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/api/public-page?lang=en&route=privacy-policy"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/api/public-page?lang=en&route=terms-and-conditions"
+    },
+    {
+      "source": "/quote",
+      "destination": "/quote/index.html"
+    },
+    {
+      "source": "/products/:id",
+      "destination": "/api/product-page?lang=en&id=:id"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/admin/login/index.html"
+    },
+    {
+      "source": "/admin/forgot-password",
+      "destination": "/admin/forgot-password/index.html"
+    },
+    {
+      "source": "/admin/reset-password",
+      "destination": "/admin/reset-password/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/not-found"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "0"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https:; media-src 'self' blob: https:; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(self), microphone=(self), camera=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/:path*\\.(jpg|jpeg|png|gif|svg|webp|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/:path*\\.(js|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sw-cleanup.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/quote",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/ur/quote",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/security.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/gallery",
+      "destination": "/media",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/media",
+      "permanent": true
+    },
+    {
+      "source": "/ur/gallery",
+      "destination": "/ur/media",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-and-conditions",
+      "permanent": true
+    }
+  ],
+  "functions": {
+    "api/not-found.js": {
+      "includeFiles": "dist/index.html"
+    },
+    "api/product-page.js": {
+      "includeFiles": "dist/index.html"
+    },
+    "api/public-page.js": {
+      "includeFiles": "dist/index.html"
+    }
+  }
+}

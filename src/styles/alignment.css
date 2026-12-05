@@ -1,0 +1,224 @@
+/* Shared logical layout rules work in both English and Urdu. */
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 2rem;
+  align-items: start;
+  text-align: start;
+}
+.footer-grid > *,
+.footer-brand-heading > div:last-child {
+  min-width: 0;
+}
+.site-footer .footer-business-name {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  letter-spacing: 0;
+}
+.footer-tagline {
+  margin-block-start: 0.5rem;
+  line-height: 1.8;
+}
+.footer-description {
+  max-width: 42ch;
+  line-height: 1.9;
+}
+.site-footer li a {
+  align-items: baseline;
+}
+.site-footer li a > svg,
+.site-footer li a > span.rounded-full {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-block-start: 0.4rem;
+}
+.site-footer a {
+  min-width: 0;
+}
+.footer-email {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.footer-hours-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+.footer-hours-time {
+  text-align: end;
+  line-height: 1.8;
+}
+.business-hours-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+.business-hours-row > bdi {
+  text-align: end;
+}
+.harvest-site main {
+  overflow-x: clip;
+}
+.pd-mobile-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.pd-mobile-action > :is(button, a) {
+  flex-shrink: 0;
+  max-width: 60%;
+}
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand,
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
+  .footer-contact {
+    max-width: 32rem;
+    width: 100%;
+  }
+}
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr);
+    gap: 2rem;
+  }
+  .footer-brand,
+  .footer-contact {
+    grid-column: auto;
+  }
+}
+.harvest-nav-actions {
+  flex-shrink: 0;
+}
+.harvest-nav-actions :is(.quote-nav, .harvest-nav-search) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.harvest-brand > span:last-child {
+  min-width: 0;
+}
+.harvest-brand small {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.6;
+}
+html[lang='ur'] .harvest-brand small {
+  line-height: 2.2;
+}
+.harvest-nav-link {
+  white-space: nowrap;
+}
+.harvest-site .harvest-nav {
+  gap: 1rem;
+}
+@media (min-width: 1024px) {
+  .harvest-desktop-links {
+    display: flex;
+    gap: clamp(0.65rem, 1.25vw, 1.75rem);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .harvest-header .harvest-button {
+    display: none;
+  }
+  .harvest-brand small {
+    display: none;
+  }
+}
+.quote-basket-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+@media (max-width: 390px) {
+  .quote-basket-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 639px) {
+  .harvest-site .harvest-brand strong {
+    max-width: 11rem;
+    font-size: 0.8rem;
+    overflow-wrap: break-word;
+  }
+  .harvest-site .harvest-brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .harvest-nav-actions .quote-nav {
+    font-size: 0.65rem;
+    padding-inline: 0.45rem;
+  }
+}
+html[lang='ur'] .site-footer :is(h3, h4, h5) {
+  line-height: 2.2;
+  letter-spacing: 0;
+}
+html[lang='ur'] .site-footer :is(p, li) {
+  line-height: 2.3;
+}
+html[lang='ur'] .harvest-site .harvest-brand strong {
+  line-height: 2.1;
+}
+html[dir='rtl'] .harvest-site .harvest-field-note > svg {
+  margin-left: 0;
+  margin-inline-start: auto;
+}
+html[dir='rtl'] .harvest-site .harvest-proof > div {
+  border-left: 0;
+  border-inline-start: 1px solid #d8e1cf;
+  padding-left: 0;
+  padding-inline-start: 1rem;
+}
+.harvest-site .stock-badge,
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+.harvest-site .stock-badge.stock-badge-available,
+.stock-badge-available {
+  background: rgb(var(--theme-primary-rgb, 26 60 42));
+  color: var(--theme-on-primary, white);
+}
+.harvest-site .stock-badge.stock-badge-low,
+.stock-badge-low {
+  background: rgb(var(--theme-accent-rgb, 233 168 37));
+  color: var(--theme-on-accent, #17251c);
+}
+.harvest-site .stock-badge.stock-badge-unavailable,
+.stock-badge-unavailable {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+.harvest-site .stock-badge.stock-badge-unknown,
+.stock-badge-unknown {
+  background: #f3f4f6;
+  color: #374151;
+}
+html[lang='ur'] .stock-badge {
+  line-height: 2.3;
+}

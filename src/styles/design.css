@@ -1,0 +1,330 @@
+/* Shared scale for public pages and the admin workspace. */
+:root {
+  --site-header-height: 76px;
+  --section-space: clamp(2.5rem, 5vw, 4.5rem);
+  --control-height: 44px;
+  --radius-card: 14px;
+}
+
+.harvest-site .harvest-nav {
+  height: var(--site-header-height);
+}
+.harvest-site .section-padding {
+  padding-block: var(--section-space);
+}
+.harvest-site main h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.25;
+}
+.harvest-site main h3 {
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.4;
+}
+.harvest-site :is(.harvest-button, .btn-primary, .btn-secondary, .btn-dark, .site-action) {
+  min-height: var(--control-height);
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  gap: 0.625rem;
+}
+
+.harvest-site .harvest-hero {
+  padding-top: var(--site-header-height);
+}
+.harvest-site .harvest-hero-grid {
+  gap: 3rem;
+  padding-block: 2.75rem 2rem;
+}
+.harvest-site .harvest-hero h1 {
+  font-size: clamp(2.125rem, 3.8vw, 3.5rem);
+  line-height: 1.1;
+  margin-top: 1rem;
+}
+.harvest-site .harvest-hero-description {
+  margin-top: 1.25rem;
+  line-height: 1.75;
+}
+.harvest-site .harvest-hero-visual > img {
+  height: 420px;
+  border-radius: 1rem 1rem 3rem 1rem;
+}
+.harvest-site .harvest-search {
+  margin-top: 1.5rem;
+  box-shadow: none;
+}
+.harvest-site .harvest-proof {
+  padding-block: 1.75rem;
+}
+.harvest-site .harvest-proof > div strong {
+  font-size: 1.75rem;
+}
+.harvest-site .harvest-field-note {
+  padding: 1rem;
+  border-radius: var(--radius-card);
+}
+.harvest-site .harvest-image-label {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-card);
+}
+.harvest-site .farm-categories {
+  padding-block: 2rem;
+}
+.harvest-site .farm-category {
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+}
+.harvest-site .farm-advice {
+  padding-block: var(--section-space);
+}
+.harvest-site .farm-advice-grid {
+  gap: 2.5rem;
+}
+
+.page-header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: calc(var(--site-header-height) + 2.25rem) 2.5rem;
+  background: rgb(var(--theme-primary-rgb));
+  color: var(--theme-on-primary);
+}
+.page-header-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+}
+.page-header-content {
+  position: relative;
+}
+.page-header-breadcrumb,
+.page-header-breadcrumb a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.page-header-breadcrumb {
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  font-size: 0.8125rem;
+  color: inherit;
+}
+.page-header-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page-header-breadcrumb > svg {
+  flex-shrink: 0;
+}
+html[dir='rtl'] .page-header-breadcrumb > svg {
+  transform: rotate(180deg);
+}
+.page-header-breadcrumb > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page-header-eyebrow {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.harvest-site .page-header h1 {
+  max-width: 30ch;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+.page-header-description {
+  max-width: 68ch;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+.page-header-details {
+  margin-top: 1.5rem;
+}
+.page-header-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.page-header-chips > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid currentColor;
+  border-color: rgb(255 255 255 / 0.2);
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+}
+.page-header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+}
+.page-header-stats > div {
+  display: grid;
+  gap: 0.3rem;
+}
+.page-header-stats strong {
+  font-size: 1.25rem;
+}
+.page-header-stats small {
+  font-size: 0.75rem;
+}
+.page-header-support {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.page-header-support strong {
+  font-size: 0.8125rem;
+}
+.page-header-support p {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.75;
+  opacity: 0.85;
+}
+.page-header-search {
+  max-width: 38rem;
+}
+.page-header-search > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem;
+  padding-inline-start: 0.875rem;
+  background: white;
+  color: var(--theme-ink);
+  border-radius: 0.75rem;
+}
+.page-header-search input {
+  min-width: 0;
+  flex: 1;
+  min-height: var(--control-height);
+  border: 0;
+  padding: 0.5rem 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+}
+.page-header-search > p {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+.harvest-site .harvest-product {
+  border-radius: var(--radius-card);
+}
+.harvest-site .pd-summary h1 {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.3;
+}
+.harvest-site .product-detail-page {
+  padding-top: var(--site-header-height);
+}
+.harvest-site .pd-image-button {
+  height: clamp(320px, 35vw, 460px);
+  padding: 2rem 1.5rem;
+}
+.harvest-product .product-image-canvas {
+  height: 220px;
+}
+.harvest-product .product-image-canvas img {
+  padding: 1.25rem;
+}
+
+.admin-shell {
+  background: #f5f7f5;
+}
+.admin-shell .admin-page {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.admin-shell .admin-header button,
+.admin-shell .admin-header a.quote-nav {
+  min-height: var(--control-height);
+}
+.admin-shell .workflow-stack > header > button {
+  min-height: var(--control-height);
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 0.625rem;
+  background: white;
+  font-size: 0.8125rem;
+}
+.admin-shell main h1 {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.admin-shell main h2 {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.admin-shell main h3 {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.admin-shell .workflow-card {
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  border-radius: var(--radius-card);
+}
+.admin-shell .metric strong {
+  font-size: 1.75rem;
+}
+.admin-shell .shadow-card {
+  box-shadow: 0 2px 8px rgb(23 59 45 / 0.035);
+}
+.admin-shell .admin-product-image {
+  object-fit: contain;
+  padding: 0.25rem;
+}
+
+html[lang='ur'] .page-header h1,
+html[lang='ur'] .harvest-site main :is(h2, h3),
+html[lang='ur'] .admin-shell main :is(h1, h2, h3) {
+  line-height: 1.9;
+  letter-spacing: 0;
+  font-family: 'Noto Nastaliq Urdu', serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --site-header-height: 68px;
+  }
+  .harvest-site .harvest-hero-grid {
+    gap: 1.75rem;
+    padding-block: 1.75rem;
+  }
+  .harvest-site .harvest-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+  .harvest-site .harvest-hero-visual > img {
+    height: 300px;
+  }
+  .harvest-site .harvest-field-note {
+    padding: 0.75rem;
+  }
+  .page-header {
+    padding-block: calc(var(--site-header-height) + 1.5rem) 1.75rem;
+  }
+  .harvest-site .page-header h1 {
+    font-size: clamp(1.75rem, 6.5vw, 2.125rem);
+  }
+  .page-header-support {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

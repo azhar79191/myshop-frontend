@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dev-dist/
+test-artifacts/
+package-lock.json
+public/
