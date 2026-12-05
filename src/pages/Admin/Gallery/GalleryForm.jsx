@@ -33,6 +33,7 @@ const GalleryForm = () => {
     order: 0,
     isActive: true,
     mediaType: 'image',
+    videoUrl: '',
   })
   const [existing, setExisting] = useState(null)
   const [file, setFile] = useState(null)
@@ -62,6 +63,7 @@ const GalleryForm = () => {
             order: item.order || 0,
             isActive: item.isActive,
             mediaType: item.mediaType || 'image',
+            videoUrl: item.video || '',
           })
         }
       })
@@ -77,13 +79,17 @@ const GalleryForm = () => {
   }, [id])
   useEffect(() => {
     if (!file) {
-      setPreview(existing?.mediaType === 'video' ? existing.video : existing?.image || '')
+      setPreview(
+        existing?.mediaType === 'video'
+          ? form.videoUrl || existing.video || ''
+          : existing?.image || '',
+      )
       return
     }
     const url = URL.createObjectURL(file)
     setPreview(url)
     return () => URL.revokeObjectURL(url)
-  }, [file, existing])
+  }, [file, existing, form.videoUrl])
   useEffect(() => {
     if (!poster) {
       setPosterPreview(removePoster ? '' : existing?.poster || '')
@@ -113,11 +119,17 @@ const GalleryForm = () => {
   }
   const submit = async (event) => {
     event.preventDefault()
-    if (!file && (!existing || (existing.mediaType || 'image') !== form.mediaType))
-      return toast.error('Choose a media file to upload.')
+    const hasVideoUrl = form.mediaType === 'video' && form.videoUrl.trim()
+    if (!file && !hasVideoUrl && (!existing || (existing.mediaType || 'image') !== form.mediaType))
+      return toast.error('Choose a media file or paste a Cloudinary video URL.')
     const payload = new FormData()
     Object.entries(form).forEach(([key, value]) => payload.append(key, String(value)))
-    if (file) payload.append('file', file)
+    if (form.mediaType === 'video') {
+      if (hasVideoUrl) payload.append('video', form.videoUrl.trim())
+      else if (file) payload.append('file', file)
+    } else if (file) {
+      payload.append('file', file)
+    }
     if (poster && form.mediaType === 'video') payload.append('poster', poster)
     if (removePoster) payload.append('removePoster', 'true')
     setSaving(true)
@@ -141,7 +153,7 @@ const GalleryForm = () => {
         event.target.type === 'checkbox' ? event.target.checked : event.target.value,
     }))
   const changeType = (type) => {
-    setForm((previous) => ({ ...previous, mediaType: type }))
+    setForm((previous) => ({ ...previous, mediaType: type, videoUrl: '' }))
     setFile(null)
     setPoster(null)
     setRemovePoster(false)
@@ -277,6 +289,24 @@ const GalleryForm = () => {
                 </small>
               </label>
             </div>
+            {form.mediaType === 'video' && (
+              <label className="block space-y-2">
+                <span className="text-sm font-medium">
+                  <T>Video URL (Cloudinary)</T>
+                </span>
+                <input
+                  placeholder="https://res.cloudinary.com/your-cloud/video/upload/your-video.mp4"
+                  type="url"
+                  name="videoUrl"
+                  value={form.videoUrl}
+                  onChange={update}
+                  className={inputClass}
+                />
+                <small className="text-primary-300">
+                  <T>Paste a Cloudinary video link to store only the URL in the database (no file upload).</T>
+                </small>
+              </label>
+            )}
             <label className="flex items-center gap-3 text-sm">
               <input type="checkbox" name="isActive" checked={form.isActive} onChange={update} />
               <T>Visible on the website</T>

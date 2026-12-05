@@ -91,7 +91,7 @@ export default function ContactDock() {
           <span className="contact-launcher-icon">
             {expanded ? <X aria-hidden="true" /> : <Headphones aria-hidden="true" />}
           </span>
-          <span>
+          <span className="contact-launcher-copy">
             <T>Talk to us</T>
             <span className="contact-launcher-caption">
               <T>Voice & WhatsApp</T>
