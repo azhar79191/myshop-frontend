@@ -14,7 +14,7 @@ export default function PageGuidance() {
   const blocks = pageGuidance(settings, path, locale)
   if (!blocks.length) return null
   return (
-    <section className="page-guidance container-premium">
+    <section className="page-guidance">
       {blocks.map((row) => (
         <section key={row.heading}>
           <h2>{row.heading}</h2>

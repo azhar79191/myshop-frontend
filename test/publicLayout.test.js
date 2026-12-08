@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { readFile } from 'node:fs/promises'
+import postcss from 'postcss'
+
+const readSource = (path) => readFile(new URL(path, import.meta.url), 'utf8')
+
+test('public routes share a centered, responsive page-guidance layout', async () => {
+  const [routes, layout, stylesheet] = await Promise.all([
+    readSource('../src/routes/AppRoutes.jsx'),
+    readSource('../src/layouts/MainLayout.jsx'),
+    readSource('../src/styles/searchReadiness.css'),
+  ])
+  assert.match(routes, /element=\{<MainLayout \/>/)
+  assert.match(layout, /<PageGuidance \/>/)
+
+  const css = postcss.parse(stylesheet)
+  const guidance = css.nodes.find(
+    (node) => node.type === 'rule' && node.selector === '.page-guidance',
+  )
+  const properties = Object.fromEntries(guidance.nodes.map(({ prop, value }) => [prop, value]))
+  assert.equal(properties['grid-template-columns'], 'minmax(0, 1fr)')
+  assert.equal(properties.width, '100%')
+  assert.equal(properties['max-width'], '72rem')
+  assert.equal(properties['margin-inline'], 'auto')
+
+  const desktop = css.nodes.find(
+    (node) => node.type === 'atrule' && node.params === '(min-width: 1024px)',
+  )
+  const desktopGrid = desktop.nodes.find(
+    (node) => node.type === 'rule' && node.selector === '.page-guidance',
+  )
+  assert.equal(
+    desktopGrid.nodes.find(({ prop }) => prop === 'grid-template-columns').value,
+    'repeat(2, minmax(0, 1fr))',
+  )
+})

@@ -1,10 +1,18 @@
 .page-guidance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  width: 100%;
   padding-block: 3rem;
   max-width: 72rem;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  margin-inline: auto;
 }
 .page-guidance > section {
+  width: 100%;
   max-width: 65ch;
-  margin-block-end: 1.8rem;
+  min-width: 0;
+  margin-inline: auto;
 }
 .page-guidance h2 {
   font-size: clamp(1.25rem, 2.5vw, 1.65rem);
@@ -20,6 +28,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
+}
+.page-guidance nav {
+  justify-content: center;
 }
 .page-guidance a,
 .public-shell-nav a {
@@ -103,6 +114,16 @@
   }
   .page-guidance {
     padding-block: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .page-guidance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 4vw, 3rem);
+  }
+  .page-guidance > section:last-of-type:nth-of-type(odd),
+  .page-guidance nav {
+    grid-column: 1 / -1;
   }
 }
 @media print {
