@@ -1,6 +1,12 @@
 // Urdu copy for the public website, including policies and accessibility labels.
 export default {
   'Media items': 'میڈیا کی اشیاء',
+  'Load more media': 'مزید میڈیا دیکھیں',
+  'Loading media…': 'میڈیا لوڈ ہو رہا ہے…',
+  'Could not load more media.': 'مزید میڈیا لوڈ نہیں ہوسکا۔',
+  'Video URL (Cloudinary)': 'ویڈیو یو آر ایل (کلاؤڈینری)',
+  'Paste a Cloudinary video link to store only the URL in the database (no file upload).':
+    'کلاؤڈینری ویڈیو کا لنک چسپاں کریں؛ صرف یو آر ایل ڈیٹابیس میں محفوظ ہوگا، فائل اپ لوڈ نہیں ہوگی۔',
   'For sharp photos, use an original image at least 1200 pixels on its longest side.':
     'واضح تصاویر کے لیے ایسی اصل تصویر استعمال کریں جس کی لمبی سمت کم از کم ۱۲۰۰ پکسل ہو۔',
   'Browser favicon': 'براؤزر کا فیوآئیکن',

@@ -35,6 +35,8 @@ const GalleryImage = memo(({ image, onClick, index = 0 }) => {
             <Localized
               as="img"
               {...responsiveImage(image.poster)}
+              width={640}
+              height={480}
               decoding="async"
               alt=""
               loading="lazy"
@@ -47,6 +49,8 @@ const GalleryImage = memo(({ image, onClick, index = 0 }) => {
           <Localized
             as="img"
             {...responsiveImage(image.image)}
+            width={640}
+            height={480}
             decoding="async"
             alt={image.title}
             loading="lazy"

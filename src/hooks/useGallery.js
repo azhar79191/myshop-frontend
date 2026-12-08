@@ -7,7 +7,7 @@ import { useContentData, useDataActions } from '../contexts/DataContext'
  */
 export const useGallery = (initialFilters = {}) => {
   const dataContext = useContentData()
-  const { refreshData } = useDataActions()
+  const { refreshData, loadMoreGallery } = useDataActions()
   const [filters, setFilters] = useState(initialFilters)
 
   // Use preloaded gallery data
@@ -50,6 +50,9 @@ export const useGallery = (initialFilters = {}) => {
     galleryImages,
     loading: dataContext.resourceLoading.gallery ?? dataContext.secondaryLoading,
     error: dataContext.resourceErrors.gallery || dataContext.error,
+    hasMore: dataContext.galleryPagination.currentPage < dataContext.galleryPagination.totalPages,
+    loadingMore: dataContext.galleryPageLoading,
+    loadMore: loadMoreGallery,
     filters,
     updateFilters,
     resetFilters,

@@ -58,10 +58,67 @@ test('every public page has one heading, unique metadata, reciprocal language UR
       assert.ok(res.body.includes(`lang="${locale}"`))
       assert.ok(res.body.includes(`href="${localizedPath('/products', locale)}"`))
       assert.ok(res.body.includes(`href="${localizedPath('/contact', locale)}"`))
+      for (const publicPath of Object.keys(publicPages))
+        assert.ok(
+          res.body.includes(`href="${localizedPath(publicPath, locale)}"`),
+          `${locale}${publicPath} is linked from the public shell`,
+        )
+      assert.match(
+        res.body,
+        /<img src="\/favicon\.svg" alt="" width="48" height="48" loading="eager"/,
+      )
+      assert.match(res.body, /property="og:image:width" content="1200"/)
+      assert.match(res.body, /property="og:image:height" content="630"/)
+      const schemaScript = res.body.match(
+        /<script data-rh="true" type="application\/ld\+json">([\s\S]*?)<\/script>/,
+      )
+      const graph = JSON.parse(schemaScript[1])['@graph']
+      assert.equal(
+        graph.find((item) => item['@type'] === 'WebPage').breadcrumb['@id'],
+        graph.find((item) => item['@type'] === 'BreadcrumbList')['@id'],
+      )
       assert.doesNotMatch(res.body, /noindex/)
     }
   }
   assert.equal(seoTitle('About Custom Farm', 'Custom Farm'), 'About Custom Farm')
+})
+
+test('media server HTML and bootstrap stay bounded while exposing remaining pages', async () => {
+  const media = Array.from({ length: 60 }, (_, index) => ({
+    _id: `media-${index + 1}`,
+    title: `SSR media item ${index + 1}`,
+    image: `https://cdn.example/media-${index + 1}.jpg`,
+    description: `Media description ${index + 1} `.repeat(200),
+  }))
+  const requests = []
+  const res = response()
+  await createPublicPageHandler({
+    siteBase: 'https://shop.example',
+    loadTemplate: async () => template,
+    fetcher: async (url) => {
+      requests.push(url)
+      return {
+        ok: true,
+        json: async () =>
+          url.includes('/site-settings')
+            ? { data: DEFAULT_SITE_SETTINGS }
+            : {
+                data: media,
+                pagination: { currentPage: 1, totalPages: 5, totalItems: 60 },
+              },
+      }
+    },
+  })({ method: 'GET', query: { route: 'media', lang: 'en' } }, res)
+
+  assert.match(
+    requests.find((url) => url.includes('/media')),
+    /page=1&limit=12/,
+  )
+  assert.match(res.body, /SSR media item 12/)
+  assert.doesNotMatch(res.body, /SSR media item 13/)
+  assert.match(res.body, /width="640" height="480" loading="lazy"/)
+  assert.match(res.body, /galleryPagination/)
+  assert.ok(res.body.length < 200_000, `media HTML was ${res.body.length} characters`)
 })
 
 test('catalog HTML escapes names, preserves filters in crawlable pagination, and rejects injected filter shapes', () => {
@@ -107,6 +164,7 @@ test('search and empty catalogs are excluded from indexing while outages remain 
 
 test('deployment blocks executable inline scripts, plugins and framing outside the same origin', async () => {
   const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
+  assert.ok(config.headers.some(({ source }) => source === '/llms-full.txt'))
   const headers = Object.fromEntries(
     config.headers[0].headers.map(({ key, value }) => [key, value]),
   )

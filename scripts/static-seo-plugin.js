@@ -38,15 +38,31 @@ export function staticSeoPlugin() {
             })),
           }),
         })
+        const pageLinks = Object.entries(publicPages)
+          .map(([path, page]) => `- [${page.title}](${origin}${path}): ${page.description}`)
+          .join('\n')
+        const fullPageLinks = Object.entries(publicPages)
+          .flatMap(([path, page]) => [
+            `- [${page.title} — English](${origin}${path})`,
+            `- [${page.title} — Urdu](${origin}${path === '/' ? '/ur' : '/ur' + path})`,
+          ])
+          .join('\n')
         this.emitFile({
           type: 'asset',
           fileName: 'llms.txt',
           source:
             '# Bismillah Spray Center\n\n> Agricultural products and crop-care enquiries in Minchinabad, Bahawalnagar, Punjab, Pakistan.\n\n## Website pages\n\n' +
-            Object.entries(publicPages)
-              .map(([path, page]) => `- [${page.title}](${origin}${path}): ${page.description}`)
-              .join('\n') +
-            '\n\n## Reading product information\n\nPrices, stock and product suitability must be confirmed with the shop. Follow the manufacturer label. English pages have Urdu alternatives linked in the page metadata.\n',
+            pageLinks +
+            `\n\n## Full page index\n\n[English and Urdu page links](${origin}/llms-full.txt)\n\n## Reading product information\n\nPrices, stock and product suitability must be confirmed with the shop. Follow the manufacturer label. English pages have Urdu alternatives linked in the page metadata.\n`,
+        })
+        this.emitFile({
+          type: 'asset',
+          fileName: 'llms-full.txt',
+          source:
+            '# Bismillah Spray Center — public page index\n\n' +
+            'Canonical public pages and their Urdu alternatives. The sitemap lists the current product URLs.\n\n' +
+            fullPageLinks +
+            `\n\n- [Sitemap](${origin}/sitemap.xml)\n`,
         })
         for (const path of [
           '/quote',

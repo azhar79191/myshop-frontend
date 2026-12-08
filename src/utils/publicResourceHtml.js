@@ -2,6 +2,7 @@ import { escapeHtml } from './seoMetadata.js'
 import { localizedPath } from './localePaths.js'
 import { contentText } from './siteContent.js'
 import { responsiveImage } from './responsiveImages.js'
+import { PUBLIC_MEDIA_PAGE_SIZE } from '../data/publicMedia.js'
 
 export function publicResourceHtml(items, kind, settings, locale) {
   const e = (value) => escapeHtml(contentText(value, locale, settings))
@@ -15,7 +16,7 @@ export function publicResourceHtml(items, kind, settings, locale) {
   }
   return (
     '<section>' +
-    items
+    (kind === 'gallery' ? items.slice(0, PUBLIC_MEDIA_PAGE_SIZE) : items)
       .filter((item) => item.isActive !== false)
       .map((item) =>
         kind === 'brandList'

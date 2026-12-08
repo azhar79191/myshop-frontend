@@ -4,6 +4,7 @@ import { canonicalUrl, openingHours, structuredData, jsonLd } from '../src/utils
 import { routeHtml } from '../src/utils/staticSeo.js'
 import { productHtml } from '../src/utils/productHtml.js'
 import { sitemapXml } from '../api/sitemap.js'
+import { staticSeoPlugin } from '../scripts/static-seo-plugin.js'
 
 test('canonicals consolidate tracking and filters, preserve pagination, and cannot change origin', () => {
   assert.equal(
@@ -44,12 +45,36 @@ test('schema uses configured business details and excludes unknown zero-price of
   assert.equal(stores[0].address.streetAddress, 'Actual address')
   assert.equal(stores[0].openingHoursSpecification[0].closes, '19:00')
   assert.equal(schema['@graph'].find((item) => item['@type'] === 'WebPage').inLanguage, 'ur-PK')
+  const webPage = schema['@graph'].find((item) => item['@type'] === 'WebPage')
+  const breadcrumbs = schema['@graph'].find((item) => item['@type'] === 'BreadcrumbList')
+  assert.equal(webPage.breadcrumb['@id'], breadcrumbs['@id'])
   assert.equal(
     schema['@graph'].some((item) => item['@type'] === 'Product'),
     false,
   )
   assert.deepEqual(openingHours([{ day: 'Peak Season', hours: '7:00 AM - 7:00 PM' }]), [])
   assert.ok(!jsonLd({ text: '</script><script>alert(1)</script>' }).includes('</script>'))
+})
+
+test('build emits linked full English and Urdu page indexes for AI discovery', () => {
+  const plugin = staticSeoPlugin()
+  plugin.configResolved({ env: { VITE_SITE_URL: 'https://shop.example' } })
+  const assets = {}
+  plugin.generateBundle.handler.call(
+    { emitFile: ({ fileName, source }) => (assets[fileName] = source) },
+    {},
+    {
+      'index.html': {
+        source:
+          '<html><head><!-- seo-head --><!-- /seo-head --></head><body><!-- page-content --><!-- /page-content --></body></html>',
+      },
+    },
+  )
+
+  assert.match(assets['llms.txt'], /https:\/\/shop\.example\/llms-full\.txt/)
+  assert.match(assets['llms-full.txt'], /https:\/\/shop\.example\/about/)
+  assert.match(assets['llms-full.txt'], /https:\/\/shop\.example\/ur\/about/)
+  assert.match(assets['llms-full.txt'], /https:\/\/shop\.example\/sitemap\.xml/)
 })
 
 test('product snippets use real offers and visible customer ratings and reviews', () => {

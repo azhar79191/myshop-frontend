@@ -1,3 +1,4 @@
+import { PUBLIC_MEDIA_PAGE_SIZE } from '../src/data/publicMedia.js'
 import { publicResourceHtml } from '../src/utils/publicResourceHtml.js'
 import { policyRoutes } from '../src/data/searchReadiness.js'
 import { guidanceHtml, pageGuidance } from '../src/utils/pageGuidance.js'
@@ -65,7 +66,7 @@ export function createPublicPageHandler({
           : plain === '/brands'
             ? ['brandList', '/brands?limit=50&isActive=true']
             : plain === '/media'
-              ? ['gallery', '/media?limit=50&isActive=true']
+              ? ['gallery', `/media?page=1&limit=${PUBLIC_MEDIA_PAGE_SIZE}&isActive=true`]
               : filters
                 ? ['catalog', '/products?' + filters]
                 : null
@@ -97,11 +98,44 @@ export function createPublicPageHandler({
             detail = catalogHtml(result, filters, locale, settings)
             emptyCatalog = result.data.length === 0
           } else {
-            publicData[resource[0]] = result.data
+            const resourceData =
+              resource[0] === 'gallery'
+                ? result.data
+                    .slice(0, PUBLIC_MEDIA_PAGE_SIZE)
+                    .map(
+                      ({
+                        _id,
+                        category,
+                        description,
+                        image,
+                        isActive,
+                        mediaType,
+                        poster,
+                        title,
+                        videoUrl,
+                      }) => ({
+                        _id,
+                        category,
+                        description,
+                        image,
+                        isActive,
+                        mediaType,
+                        poster,
+                        title,
+                        videoUrl,
+                      }),
+                    )
+                : result.data
+            publicData[resource[0]] = resourceData
+            if (resource[0] === 'gallery')
+              publicData.galleryPagination = {
+                currentPage: result.pagination?.currentPage || 1,
+                totalPages: result.pagination?.totalPages || 1,
+              }
             detail =
               resource[0] === 'featuredProducts'
                 ? catalogHtml(result, new URLSearchParams({ limit: '6' }), locale, settings)
-                : publicResourceHtml(result.data, resource[0], settings, locale)
+                : publicResourceHtml(resourceData, resource[0], settings, locale)
           }
         } else if (plain !== '/') throw new Error('Invalid page content')
       }

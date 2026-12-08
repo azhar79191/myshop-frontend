@@ -15,7 +15,7 @@ const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null)
   const [activeFilter, setActiveFilter] = useState('All')
   const [mediaFilter, setMediaFilter] = useState('all')
-  const { galleryImages, loading } = useGallery()
+  const { galleryImages, loading, error, hasMore, loadingMore, loadMore } = useGallery()
   const categories = useMemo(
     () => ['All', ...new Set(galleryImages.map((img) => img.category).filter(Boolean))],
     [galleryImages],
@@ -157,6 +157,23 @@ const Gallery = () => {
               <GalleryGrid filteredImages={filteredImages} setSelectedImage={setSelectedImage} />
             )}
           </T>
+          {hasMore && (
+            <div className="mt-8 flex flex-col items-center gap-3">
+              {error && (
+                <p role="alert" className="text-sm text-red-700">
+                  <T>Could not load more media.</T>
+                </p>
+              )}
+              <button
+                type="button"
+                className="btn-secondary min-h-11 min-w-44"
+                onClick={loadMore}
+                disabled={loadingMore}
+              >
+                <T>{loadingMore ? 'Loading media…' : 'Load more media'}</T>
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

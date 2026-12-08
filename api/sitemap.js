@@ -41,13 +41,8 @@ export async function sitemapXml({ base, apiBase, fetcher = fetch }) {
     const at = new Date(value)
     return Number.isFinite(at.getTime()) && at.getTime() <= Date.now() ? at.toISOString() : null
   }
-  // Source content was revised on this date; never substitute the request time.
-  const sourceDate = '2026-11-16T00:00:00.000Z'
   const paths = new Map(
-    Object.keys(publicPages).map((path) => [
-      path,
-      validDate(settings.pageUpdatedAt?.[path]) || sourceDate,
-    ]),
+    Object.keys(publicPages).map((path) => [path, validDate(settings.pageUpdatedAt?.[path])]),
   )
   for (const product of products) {
     if (product.isActive === false) continue
@@ -57,7 +52,7 @@ export async function sitemapXml({ base, apiBase, fetcher = fetch }) {
     if (DEFAULT_SITE_SETTINGS.categories.products.includes(product.category))
       paths.set(
         '/products?' + new URLSearchParams({ category: product.category }),
-        validDate(settings.pageUpdatedAt?.['/products']) || sourceDate,
+        validDate(settings.pageUpdatedAt?.['/products']),
       )
   }
   return (

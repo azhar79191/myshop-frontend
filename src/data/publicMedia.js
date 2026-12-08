@@ -1,0 +1,1 @@
+export const PUBLIC_MEDIA_PAGE_SIZE = 12

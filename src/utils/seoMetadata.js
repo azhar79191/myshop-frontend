@@ -219,6 +219,7 @@ export function structuredData({
       description,
       inLanguage: locale === 'ur' ? 'ur-PK' : 'en-PK',
       isPartOf: { '@id': `${siteUrl}/#website` },
+      breadcrumb: { '@id': `${canonical}#breadcrumb` },
       dateModified: contentModified(
         settings.pageUpdatedAt?.[unlocalizedPath(new URL(canonical).pathname)],
       ),
@@ -226,6 +227,7 @@ export function structuredData({
     },
     {
       '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',

@@ -5,6 +5,7 @@ import { contentText } from './siteContent.js'
 export function publicShell(content, settings = {}, locale = 'en') {
   const e = escapeHtml
   const name = settings.siteName || 'Bismillah Spray Center'
+  const logo = /^https:\/\//i.test(settings.siteLogo || '') ? settings.siteLogo : '/favicon.svg'
   const labels =
     locale === 'ur'
       ? [
@@ -66,7 +67,7 @@ export function publicShell(content, settings = {}, locale = 'en') {
     new Date(),
   )
   return (
-    `<a class="public-skip" href="#main-content">${locale === 'ur' ? 'اصل مواد پر جائیں' : 'Skip to content'}</a><header class="public-shell public-shell-header"><a class="public-shell-brand" href="${localizedPath('/', locale)}">${e(name)}</a><nav class="public-shell-nav" aria-label="${locale === 'ur' ? 'مرکزی صفحات' : 'Main navigation'}">${links.slice(0, 7).join(' ')}</nav></header>` +
+    `<a class="public-skip" href="#main-content">${locale === 'ur' ? 'اصل مواد پر جائیں' : 'Skip to content'}</a><header class="public-shell public-shell-header"><a class="public-shell-brand" href="${localizedPath('/', locale)}"><img src="${e(logo)}" alt="" width="48" height="48" loading="eager" decoding="async">${e(name)}</a><nav class="public-shell-nav" aria-label="${locale === 'ur' ? 'مرکزی صفحات' : 'Main navigation'}">${links.slice(0, 7).join(' ')}</nav></header>` +
     content.replace(/<main\b([^>]*)>/i, '<main id="main-content" tabindex="-1"$1>') +
     `<footer class="public-shell public-shell-footer"><p>${e(name)} · ${e(settings.contact?.address || '')}</p>${trust.serviceArea ? `<p>${e(contentText(trust.serviceArea, locale, settings))}</p>` : ''}${phone ? `<p><a href="tel:${e(phone.replace(/[^+\d]/g, ''))}">${e(phone)}</a></p>` : ''}${legal ? `<p>${legal}</p>` : ''}<nav class="public-shell-nav" aria-label="${locale === 'ur' ? 'دیگر صفحات' : 'Footer navigation'}">${links.join(' ')} ${google} ${socials}</nav><p>© ${year} ${e(name)}</p></footer>`
   )

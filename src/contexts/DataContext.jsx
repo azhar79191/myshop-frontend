@@ -6,6 +6,7 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef, us
 import apiClient, { clearCache, uploadFile } from '../api/axios'
 import { DEFAULT_SITE_SETTINGS } from '../data/defaultSiteSettings'
 import { useSiteDocument } from '../hooks/useSiteDocument'
+import { PUBLIC_MEDIA_PAGE_SIZE } from '../data/publicMedia'
 
 const CatalogDataContext = createContext(null)
 const ContentDataContext = createContext(null)
@@ -20,6 +21,18 @@ const getArrayData = (response) => {
 const mergeSiteSettings = (settings = {}) =>
   normalizeBusinessSettings(mergeSettings(DEFAULT_SITE_SETTINGS, settings))
 
+const normalizeGalleryPagination = (pagination, fallbackPage = 1) => {
+  const requestedPage = Number(pagination?.currentPage)
+  const requestedTotal = Number(pagination?.totalPages)
+  const currentPage =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : fallbackPage
+  const totalPages =
+    Number.isSafeInteger(requestedTotal) && requestedTotal >= currentPage
+      ? requestedTotal
+      : currentPage
+  return { currentPage, totalPages }
+}
+
 // FETCHERS — used for refreshData and invalidateAndRefresh (always fresh)
 // Initial preload uses cache-enabled calls separately
 const FETCHERS = {
@@ -30,7 +43,10 @@ const FETCHERS = {
   brandList: () =>
     apiClient.get('/brands', { params: { limit: 50, isActive: true }, _skipCache: true }),
   gallery: () =>
-    apiClient.get('/media', { params: { limit: 50, isActive: true }, _skipCache: true }),
+    apiClient.get('/media', {
+      params: { page: 1, limit: PUBLIC_MEDIA_PAGE_SIZE, isActive: true },
+      _skipCache: true,
+    }),
   faqs: () => apiClient.get('/faqs', { params: { limit: 100 }, _skipCache: true }),
   faqCategories: () => apiClient.get('/faqs/categories/all', { _skipCache: true }),
   testimonials: () =>
@@ -43,7 +59,8 @@ const PRELOAD = {
   categories: () => apiClient.get('/products/categories/all'),
   brands: () => apiClient.get('/products/brands/all'),
   brandList: () => apiClient.get('/brands', { params: { limit: 50, isActive: true } }),
-  gallery: () => apiClient.get('/media', { params: { limit: 50, isActive: true } }),
+  gallery: () =>
+    apiClient.get('/media', { params: { page: 1, limit: PUBLIC_MEDIA_PAGE_SIZE, isActive: true } }),
   faqs: () => apiClient.get('/faqs', { params: { limit: 100 } }),
   faqCategories: () => apiClient.get('/faqs/categories/all'),
   testimonials: () => apiClient.get('/testimonials/approved', { params: { limit: 20 } }),
@@ -79,6 +96,10 @@ export const DataProvider = ({ children }) => {
       theme: publicSettings.theme || cachedTheme || DEFAULT_SITE_SETTINGS.theme,
     },
   }))
+  const [galleryPagination, setGalleryPagination] = useState(() =>
+    normalizeGalleryPagination(publicResources.galleryPagination),
+  )
+  const [galleryPageLoading, setGalleryPageLoading] = useState(false)
   const [loading, setLoading] = useState(true)
   const [secondaryLoading, setSecondaryLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -101,7 +122,12 @@ export const DataProvider = ({ children }) => {
         Object.entries(PRELOAD).map(([key, fetcher]) => [
           key,
           reuseBootstrap && Array.isArray(publicResources[key])
-            ? async () => ({ data: { data: publicResources[key] } })
+            ? async () => ({
+                data: {
+                  data: publicResources[key],
+                  ...(key === 'gallery' ? { pagination: publicResources.galleryPagination } : {}),
+                },
+              })
             : fetcher,
         ]),
       )
@@ -118,6 +144,8 @@ export const DataProvider = ({ children }) => {
             key === 'siteSettings'
               ? mergeSiteSettings(result.value.data?.data)
               : getArrayData(result.value)
+          if (key === 'gallery' && result.value.data?.pagination)
+            setGalleryPagination(normalizeGalleryPagination(result.value.data.pagination))
           setData((previous) => ({
             ...previous,
             [key]:
@@ -150,6 +178,8 @@ export const DataProvider = ({ children }) => {
     try {
       const response = await fetcher()
       setData((prev) => ({ ...prev, [dataType]: getArrayData(response) }))
+      if (dataType === 'gallery')
+        setGalleryPagination(normalizeGalleryPagination(response.data?.pagination))
       setResourceErrors((previous) => ({ ...previous, [dataType]: null }))
     } catch (err) {
       setResourceErrors((previous) => ({ ...previous, [dataType]: err.message }))
@@ -157,6 +187,41 @@ export const DataProvider = ({ children }) => {
       setResourceLoading((previous) => ({ ...previous, [dataType]: false }))
     }
   }, [])
+
+  const loadMoreGallery = useCallback(async () => {
+    if (galleryPageLoading || galleryPagination.currentPage >= galleryPagination.totalPages) return
+    const page = galleryPagination.currentPage + 1
+    setGalleryPageLoading(true)
+    setResourceErrors((previous) => ({ ...previous, gallery: null }))
+    try {
+      const response = await apiClient.get('/media', {
+        params: { page, limit: PUBLIC_MEDIA_PAGE_SIZE, isActive: true },
+        _skipCache: true,
+      })
+      const items = getArrayData(response)
+      setData((previous) => {
+        const existingIds = new Set(previous.gallery.map((item) => item._id).filter(Boolean))
+        const nextItems = items.filter((item) => {
+          if (!item._id) return true
+          if (existingIds.has(item._id)) return false
+          existingIds.add(item._id)
+          return true
+        })
+        return {
+          ...previous,
+          gallery: [...previous.gallery, ...nextItems],
+        }
+      })
+      setGalleryPagination(normalizeGalleryPagination(response.data?.pagination, page))
+    } catch (err) {
+      setResourceErrors((previous) => ({
+        ...previous,
+        gallery: err.message || 'Could not load this content.',
+      }))
+    } finally {
+      setGalleryPageLoading(false)
+    }
+  }, [galleryPageLoading, galleryPagination])
 
   // Invalidate ALL cache + refresh ALL data — call this after any mutation
   const invalidateAndRefresh = useCallback(
@@ -250,6 +315,8 @@ export const DataProvider = ({ children }) => {
   const contentValue = useMemo(
     () => ({
       gallery: data.gallery,
+      galleryPagination,
+      galleryPageLoading,
       faqs: data.faqs,
       faqCategories: data.faqCategories,
       testimonials: data.testimonials,
@@ -261,6 +328,8 @@ export const DataProvider = ({ children }) => {
     }),
     [
       data.gallery,
+      galleryPagination,
+      galleryPageLoading,
       data.faqs,
       data.faqCategories,
       data.testimonials,
@@ -276,10 +345,11 @@ export const DataProvider = ({ children }) => {
     () => ({
       preloadData,
       refreshData,
+      loadMoreGallery,
       invalidateAndRefresh,
       clearCache: clearCacheCtx,
     }),
-    [preloadData, refreshData, invalidateAndRefresh, clearCacheCtx],
+    [preloadData, refreshData, loadMoreGallery, invalidateAndRefresh, clearCacheCtx],
   )
 
   const siteSettingsValue = useMemo(

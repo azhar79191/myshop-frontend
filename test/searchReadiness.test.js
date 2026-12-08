@@ -108,7 +108,7 @@ test('sitemap dates use stored revisions, omit unknown product dates and never p
         data: url.endsWith('/site-settings')
           ? { pageUpdatedAt: { '/about': '2026-11-10T00:00:00Z' } }
           : [
-              { slug: 'known', updatedAt: '2026-11-11T12:00:00Z' },
+              { slug: 'known', category: 'Seeds', updatedAt: '2026-11-11T12:00:00Z' },
               { slug: 'unknown' },
               { slug: 'private', isActive: false },
             ],
@@ -118,6 +118,9 @@ test('sitemap dates use stored revisions, omit unknown product dates and never p
   assert.match(xml, /\/about<\/loc><lastmod>2026-11-10T00:00:00.000Z<\/lastmod>/)
   assert.match(xml, /\/products\/known<\/loc><lastmod>2026-11-11T12:00:00.000Z<\/lastmod>/)
   assert.match(xml, /\/products\/unknown<\/loc><xhtml:link/)
+  assert.match(xml, /\/contact<\/loc><xhtml:link/)
+  assert.match(xml, /\/products\?category=Seeds<\/loc><xhtml:link/)
+  assert.doesNotMatch(xml, /<lastmod>2026-11-16T00:00:00\.000Z<\/lastmod>/)
   assert.doesNotMatch(xml, /\/products\/private/)
 })
 
