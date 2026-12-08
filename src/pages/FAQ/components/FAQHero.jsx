@@ -80,7 +80,7 @@ const FAQHero = memo(({ searchQuery, setSearchQuery }) => {
           <div className="max-w-xl mx-auto">
             <div className="relative">
               <FaSearch
-                className="absolute start-5 top-1/2 -translate-y-1/2 text-white/75 w-4 h-4"
+                className="absolute start-5 top-1/2 z-10 -translate-y-1/2 text-white/75 w-4 h-4 pointer-events-none"
                 aria-hidden="true"
               />
               <LocalizedInput
