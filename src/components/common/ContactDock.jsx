@@ -86,12 +86,12 @@ export default function ContactDock() {
           aria-label={t(expanded ? 'Close contact options' : 'Open contact options')}
           aria-expanded={expanded}
           aria-controls="contact-options"
-          className="contact-launcher"
+          className="contact-launcher !p-2 lg:!p-[0.5rem_1.25rem_0.5rem_0.5rem] !min-h-[3rem] lg:!min-h-[3.75rem] !rounded-full lg:!rounded-[999px] !gap-0 lg:!gap-3"
         >
-          <span className="contact-launcher-icon">
+          <span className="contact-launcher-icon !w-9 !h-9 lg:!w-11 lg:!h-11">
             {expanded ? <X aria-hidden="true" /> : <Headphones aria-hidden="true" />}
           </span>
-          <span className="contact-launcher-copy">
+          <span className="contact-launcher-copy hidden lg:flex lg:flex-col">
             <T>Talk to us</T>
             <span className="contact-launcher-caption">
               <T>Voice & WhatsApp</T>
