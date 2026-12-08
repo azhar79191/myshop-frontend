@@ -198,6 +198,16 @@ const contentDefaults = {
         ur: 'ہماری دکان، مصنوعات اور کھیت میں کام کی تصاویر اور ویڈیوز۔',
       },
     },
+    '/faq': {
+      heading: {
+        en: 'Frequently Asked Questions',
+        ur: 'عام سوالات',
+      },
+      intro: {
+        en: 'Browse common questions and answers using the search and category filters.',
+        ur: 'تلاش اور زمرہ فلٹرز کے ذریعے عام سوالات اور جوابات دیکھیں۔',
+      },
+    },
     '/contact': {
       heading: {
         en: 'Contact {{businessName}}',
@@ -286,6 +296,17 @@ const contentDefaults = {
       image: '',
     },
     '/media': {
+      title: {
+        en: '',
+        ur: '',
+      },
+      description: {
+        en: '',
+        ur: '',
+      },
+      image: '',
+    },
+    '/faq': {
       title: {
         en: '',
         ur: '',

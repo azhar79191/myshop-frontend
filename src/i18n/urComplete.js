@@ -1,6 +1,14 @@
 // Urdu copy for the public website, including policies and accessibility labels.
 export default {
   'Media items': 'میڈیا کی اشیاء',
+  'Sort by': 'ترتیب دیں',
+  'Newest first': 'نئے پہلے',
+  'Oldest first': 'پرانے پہلے',
+  'Name A to Z': 'نام الف سے ی تک',
+  'Name Z to A': 'نام ی سے الف تک',
+  'Price: low to high': 'قیمت کم سے زیادہ',
+  'Price: high to low': 'قیمت زیادہ سے کم',
+  'Could not load media.': 'میڈیا لوڈ نہیں ہوسکا۔',
   'Load more media': 'مزید میڈیا دیکھیں',
   'Loading media…': 'میڈیا لوڈ ہو رہا ہے…',
   'Could not load more media.': 'مزید میڈیا لوڈ نہیں ہوسکا۔',

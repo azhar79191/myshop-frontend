@@ -1,62 +1,90 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { useContentData, useDataActions } from '../contexts/DataContext'
 
-/**
- * Custom hook for gallery operations
- * Uses preloaded data from DataContext for instant loading
- */
+const EMPTY_FILTER_KEY = JSON.stringify(['', ''])
+
 export const useGallery = (initialFilters = {}) => {
   const dataContext = useContentData()
-  const { refreshData, loadMoreGallery } = useDataActions()
-  const [filters, setFilters] = useState(initialFilters)
+  const { filterGallery, loadMoreGallery, refreshData } = useDataActions()
+  const category = initialFilters.category || ''
+  const type =
+    initialFilters.type === 'image' || initialFilters.type === 'video' ? initialFilters.type : ''
+  const filterKey = JSON.stringify([category, type])
+  const requestedFilterKey = useRef(EMPTY_FILTER_KEY)
+  const [resolvedFilterKey, setResolvedFilterKey] = useState(EMPTY_FILTER_KEY)
 
-  // Use preloaded gallery data
-  const allGalleryImages = dataContext.gallery
-
-  // Apply filters
-  const galleryImages = useMemo(() => {
-    let filtered = [...allGalleryImages]
-
-    // Always filter out inactive gallery images
-    filtered = filtered.filter((img) => img.isActive !== false)
-
-    if (filters.category) {
-      filtered = filtered.filter((img) => img.category === filters.category)
+  useEffect(() => {
+    if (!dataContext.galleryReady) return
+    if (dataContext.galleryFilterMode === 'unknown') return
+    if (dataContext.galleryFilterMode === 'client') {
+      setResolvedFilterKey(filterKey)
+      return
     }
-
-    if (filters.limit) {
-      filtered = filtered.slice(0, filters.limit)
+    if (requestedFilterKey.current === filterKey) return
+    requestedFilterKey.current = filterKey
+    let active = true
+    filterGallery({ category, type }).finally(() => {
+      if (active) setResolvedFilterKey(filterKey)
+    })
+    return () => {
+      active = false
     }
+  }, [
+    category,
+    dataContext.galleryFilterMode,
+    dataContext.galleryReady,
+    filterGallery,
+    filterKey,
+    type,
+  ])
 
-    return filtered
-  }, [allGalleryImages, filters])
-
-  // Update filters
-  const updateFilters = useCallback((newFilters) => {
-    setFilters((prev) => ({ ...prev, ...newFilters }))
-  }, [])
-
-  // Reset filters
-  const resetFilters = useCallback(() => {
-    setFilters(initialFilters)
-  }, [initialFilters])
-
-  // Refresh gallery data
-  const refreshGallery = useCallback(() => {
-    refreshData('gallery')
-  }, [refreshData])
+  const loadMore = useCallback(
+    () => loadMoreGallery({ category, type }),
+    [loadMoreGallery, category, type],
+  )
+  const refreshGallery = useCallback(
+    () =>
+      dataContext.galleryFilterMode === 'server'
+        ? filterGallery({ category, type })
+        : refreshData('gallery'),
+    [dataContext.galleryFilterMode, filterGallery, refreshData, category, type],
+  )
+  const allGalleryImages = useMemo(
+    () => dataContext.gallery.filter((image) => image.isActive !== false),
+    [dataContext.gallery],
+  )
+  const galleryImages = useMemo(
+    () =>
+      dataContext.galleryFilterMode === 'client'
+        ? allGalleryImages.filter(
+            (image) =>
+              (!category || image.category === category) &&
+              (!type || (image.mediaType || 'image') === type),
+          )
+        : allGalleryImages,
+    [allGalleryImages, category, dataContext.galleryFilterMode, type],
+  )
+  const serverFiltering = dataContext.galleryFilterMode === 'server'
+  const filterPending = serverFiltering && resolvedFilterKey !== filterKey
 
   return {
     galleryImages,
-    loading: dataContext.resourceLoading.gallery ?? dataContext.secondaryLoading,
+    allGalleryImages,
+    pagination: dataContext.galleryPagination,
+    galleryTotal: serverFiltering ? dataContext.galleryPagination.total : allGalleryImages.length,
+    filteredTotal: serverFiltering
+      ? dataContext.galleryPagination.filteredTotal
+      : allGalleryImages.length,
+    loading:
+      (dataContext.resourceLoading.gallery ?? dataContext.secondaryLoading) ||
+      !dataContext.galleryReady ||
+      filterPending,
     error: dataContext.resourceErrors.gallery || dataContext.error,
-    hasMore: dataContext.galleryPagination.currentPage < dataContext.galleryPagination.totalPages,
+    hasMore: dataContext.galleryPagination.hasMore,
     loadingMore: dataContext.galleryPageLoading,
-    loadMore: loadMoreGallery,
-    filters,
-    updateFilters,
-    resetFilters,
+    loadMore,
     refreshGallery,
+    filterPending,
   }
 }
 

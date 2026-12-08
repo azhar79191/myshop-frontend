@@ -99,6 +99,7 @@ const Products = () => {
       behavior: reducedMotion ? 'instant' : 'smooth',
     })
   }
+  const handleSortChange = (sort) => changeParams({ sort, page: 1 })
   const clearSearch = () => {
     setSearchQuery('')
     setSearchParams({})
@@ -153,6 +154,8 @@ const Products = () => {
               <ProductsToolbar
                 productsCount={products.length}
                 totalItems={pagination.totalItems}
+                sort={filters.sort}
+                onSortChange={handleSortChange}
                 viewMode={viewMode}
                 setViewMode={setViewMode}
                 setShowFilters={setShowFilters}

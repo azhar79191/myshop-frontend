@@ -6,7 +6,7 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef, us
 import apiClient, { clearCache, uploadFile } from '../api/axios'
 import { DEFAULT_SITE_SETTINGS } from '../data/defaultSiteSettings'
 import { useSiteDocument } from '../hooks/useSiteDocument'
-import { PUBLIC_MEDIA_PAGE_SIZE } from '../data/publicMedia'
+import { publicMediaParams, supportsPublicMediaFilters } from '../data/publicMedia'
 
 const CatalogDataContext = createContext(null)
 const ContentDataContext = createContext(null)
@@ -21,7 +21,7 @@ const getArrayData = (response) => {
 const mergeSiteSettings = (settings = {}) =>
   normalizeBusinessSettings(mergeSettings(DEFAULT_SITE_SETTINGS, settings))
 
-const normalizeGalleryPagination = (pagination, fallbackPage = 1) => {
+const normalizeGalleryPagination = (pagination, fallbackPage = 1, fallbackItems = 0) => {
   const requestedPage = Number(pagination?.currentPage)
   const requestedTotal = Number(pagination?.totalPages)
   const currentPage =
@@ -30,7 +30,19 @@ const normalizeGalleryPagination = (pagination, fallbackPage = 1) => {
     Number.isSafeInteger(requestedTotal) && requestedTotal >= currentPage
       ? requestedTotal
       : currentPage
-  return { currentPage, totalPages }
+  const totalItems = Number(pagination?.totalItems ?? pagination?.filteredTotal ?? fallbackItems)
+  const filteredTotal = Number(pagination?.filteredTotal ?? totalItems)
+  const total = Number(pagination?.total ?? totalItems)
+  return {
+    currentPage,
+    totalPages,
+    totalItems: Number.isSafeInteger(totalItems) && totalItems >= 0 ? totalItems : fallbackItems,
+    filteredTotal:
+      Number.isSafeInteger(filteredTotal) && filteredTotal >= 0 ? filteredTotal : fallbackItems,
+    total: Number.isSafeInteger(total) && total >= 0 ? total : fallbackItems,
+    hasMore:
+      typeof pagination?.hasMore === 'boolean' ? pagination.hasMore : currentPage < totalPages,
+  }
 }
 
 // FETCHERS — used for refreshData and invalidateAndRefresh (always fresh)
@@ -44,7 +56,7 @@ const FETCHERS = {
     apiClient.get('/brands', { params: { limit: 50, isActive: true }, _skipCache: true }),
   gallery: () =>
     apiClient.get('/media', {
-      params: { page: 1, limit: PUBLIC_MEDIA_PAGE_SIZE, isActive: true },
+      params: publicMediaParams(),
       _skipCache: true,
     }),
   faqs: () => apiClient.get('/faqs', { params: { limit: 100 }, _skipCache: true }),
@@ -59,8 +71,7 @@ const PRELOAD = {
   categories: () => apiClient.get('/products/categories/all'),
   brands: () => apiClient.get('/products/brands/all'),
   brandList: () => apiClient.get('/brands', { params: { limit: 50, isActive: true } }),
-  gallery: () =>
-    apiClient.get('/media', { params: { page: 1, limit: PUBLIC_MEDIA_PAGE_SIZE, isActive: true } }),
+  gallery: () => apiClient.get('/media', { params: publicMediaParams() }),
   faqs: () => apiClient.get('/faqs', { params: { limit: 100 } }),
   faqCategories: () => apiClient.get('/faqs/categories/all'),
   testimonials: () => apiClient.get('/testimonials/approved', { params: { limit: 20 } }),
@@ -97,8 +108,20 @@ export const DataProvider = ({ children }) => {
     },
   }))
   const [galleryPagination, setGalleryPagination] = useState(() =>
-    normalizeGalleryPagination(publicResources.galleryPagination),
+    normalizeGalleryPagination(
+      publicResources.galleryPagination,
+      1,
+      publicResources.gallery?.length || 0,
+    ),
   )
+  const [galleryFilterMode, setGalleryFilterMode] = useState(() =>
+    Array.isArray(publicResources.gallery)
+      ? supportsPublicMediaFilters(publicResources.galleryPagination)
+        ? 'server'
+        : 'client'
+      : 'unknown',
+  )
+  const [galleryReady, setGalleryReady] = useState(false)
   const [galleryPageLoading, setGalleryPageLoading] = useState(false)
   const [loading, setLoading] = useState(true)
   const [secondaryLoading, setSecondaryLoading] = useState(true)
@@ -107,10 +130,13 @@ export const DataProvider = ({ children }) => {
   const [resourceLoading, setResourceLoading] = useState({})
   const isMountedRef = useRef(false)
   const preloadId = useRef(0)
+  const galleryRequestId = useRef(0)
 
   const preloadData = useCallback(
     async ({ reuseBootstrap = false } = {}) => {
       const currentPreload = ++preloadId.current
+      const galleryRequestAtStart = galleryRequestId.current
+      setGalleryReady(false)
       setLoading(true)
       setSecondaryLoading(true)
       setError(null)
@@ -133,10 +159,23 @@ export const DataProvider = ({ children }) => {
       )
       await loadPublicResources(fetchers, (key, result) => {
         if (!isMountedRef.current || currentPreload !== preloadId.current) return
+        if (key === 'gallery' && galleryRequestId.current !== galleryRequestAtStart) {
+          setGalleryReady(true)
+          secondary.delete(key)
+          if (!secondary.size) setSecondaryLoading(false)
+          return
+        }
         const failure =
           result.status === 'rejected'
             ? result.reason?.message || 'Could not load this content.'
             : null
+        if (key === 'gallery')
+          setGalleryFilterMode(
+            !failure && supportsPublicMediaFilters(result.value.data?.pagination)
+              ? 'server'
+              : 'client',
+          )
+        if (key === 'gallery') setGalleryReady(true)
         setResourceErrors((previous) => ({ ...previous, [key]: failure }))
         setResourceLoading((previous) => ({ ...previous, [key]: false }))
         if (!failure) {
@@ -145,7 +184,9 @@ export const DataProvider = ({ children }) => {
               ? mergeSiteSettings(result.value.data?.data)
               : getArrayData(result.value)
           if (key === 'gallery' && result.value.data?.pagination)
-            setGalleryPagination(normalizeGalleryPagination(result.value.data.pagination))
+            setGalleryPagination(
+              normalizeGalleryPagination(result.value.data.pagination, 1, value.length),
+            )
           setData((previous) => ({
             ...previous,
             [key]:
@@ -177,9 +218,15 @@ export const DataProvider = ({ children }) => {
     setResourceLoading((previous) => ({ ...previous, [dataType]: true }))
     try {
       const response = await fetcher()
-      setData((prev) => ({ ...prev, [dataType]: getArrayData(response) }))
-      if (dataType === 'gallery')
-        setGalleryPagination(normalizeGalleryPagination(response.data?.pagination))
+      const items = getArrayData(response)
+      setData((prev) => ({ ...prev, [dataType]: items }))
+      if (dataType === 'gallery') {
+        setGalleryReady(true)
+        setGalleryFilterMode(
+          supportsPublicMediaFilters(response.data?.pagination) ? 'server' : 'client',
+        )
+        setGalleryPagination(normalizeGalleryPagination(response.data?.pagination, 1, items.length))
+      }
       setResourceErrors((previous) => ({ ...previous, [dataType]: null }))
     } catch (err) {
       setResourceErrors((previous) => ({ ...previous, [dataType]: err.message }))
@@ -188,40 +235,81 @@ export const DataProvider = ({ children }) => {
     }
   }, [])
 
-  const loadMoreGallery = useCallback(async () => {
-    if (galleryPageLoading || galleryPagination.currentPage >= galleryPagination.totalPages) return
-    const page = galleryPagination.currentPage + 1
-    setGalleryPageLoading(true)
+  const filterGallery = useCallback(async (filters = {}) => {
+    const requestId = ++galleryRequestId.current
+    const params = publicMediaParams(filters)
+    setGalleryPageLoading(false)
+    setResourceLoading((previous) => ({ ...previous, gallery: true }))
     setResourceErrors((previous) => ({ ...previous, gallery: null }))
+    setData((previous) => ({ ...previous, gallery: [] }))
+    setGalleryPagination(normalizeGalleryPagination({ currentPage: 1, totalPages: 1 }))
     try {
-      const response = await apiClient.get('/media', {
-        params: { page, limit: PUBLIC_MEDIA_PAGE_SIZE, isActive: true },
-        _skipCache: true,
-      })
+      const response = await apiClient.get('/media', { params, _skipCache: true })
+      if (requestId !== galleryRequestId.current) return false
       const items = getArrayData(response)
-      setData((previous) => {
-        const existingIds = new Set(previous.gallery.map((item) => item._id).filter(Boolean))
-        const nextItems = items.filter((item) => {
-          if (!item._id) return true
-          if (existingIds.has(item._id)) return false
-          existingIds.add(item._id)
-          return true
-        })
-        return {
-          ...previous,
-          gallery: [...previous.gallery, ...nextItems],
-        }
-      })
-      setGalleryPagination(normalizeGalleryPagination(response.data?.pagination, page))
+      setGalleryFilterMode(
+        supportsPublicMediaFilters(response.data?.pagination) ? 'server' : 'client',
+      )
+      setData((previous) => ({ ...previous, gallery: items }))
+      setGalleryPagination(normalizeGalleryPagination(response.data?.pagination, 1, items.length))
+      return true
     } catch (err) {
-      setResourceErrors((previous) => ({
-        ...previous,
-        gallery: err.message || 'Could not load this content.',
-      }))
+      if (requestId === galleryRequestId.current)
+        setResourceErrors((previous) => ({
+          ...previous,
+          gallery: err.message || 'Could not load this content.',
+        }))
+      return false
     } finally {
-      setGalleryPageLoading(false)
+      if (requestId === galleryRequestId.current)
+        setResourceLoading((previous) => ({ ...previous, gallery: false }))
     }
-  }, [galleryPageLoading, galleryPagination])
+  }, [])
+
+  const loadMoreGallery = useCallback(
+    async (filters = {}) => {
+      if (galleryPageLoading || !galleryPagination.hasMore) return false
+      const requestId = ++galleryRequestId.current
+      const page = galleryPagination.currentPage + 1
+      setGalleryPageLoading(true)
+      setResourceErrors((previous) => ({ ...previous, gallery: null }))
+      try {
+        const response = await apiClient.get('/media', {
+          params: publicMediaParams(galleryFilterMode === 'server' ? filters : {}, page),
+          _skipCache: true,
+        })
+        if (requestId !== galleryRequestId.current) return false
+        const items = getArrayData(response)
+        setData((previous) => {
+          const existingIds = new Set(previous.gallery.map((item) => item._id).filter(Boolean))
+          const nextItems = items.filter((item) => {
+            if (!item._id) return true
+            if (existingIds.has(item._id)) return false
+            existingIds.add(item._id)
+            return true
+          })
+          return {
+            ...previous,
+            gallery: [...previous.gallery, ...nextItems],
+          }
+        })
+        setGalleryPagination(
+          normalizeGalleryPagination(response.data?.pagination, page, items.length),
+        )
+        return true
+      } catch (err) {
+        if (requestId === galleryRequestId.current)
+          setResourceErrors((previous) => ({
+            ...previous,
+            gallery: err.message || 'Could not load this content.',
+          }))
+        return false
+      } finally {
+        if (requestId === galleryRequestId.current) setGalleryPageLoading(false)
+      }
+    },
+    [galleryPageLoading, galleryPagination, galleryFilterMode],
+  )
 
   // Invalidate ALL cache + refresh ALL data — call this after any mutation
   const invalidateAndRefresh = useCallback(
@@ -316,6 +404,8 @@ export const DataProvider = ({ children }) => {
     () => ({
       gallery: data.gallery,
       galleryPagination,
+      galleryFilterMode,
+      galleryReady,
       galleryPageLoading,
       faqs: data.faqs,
       faqCategories: data.faqCategories,
@@ -329,6 +419,8 @@ export const DataProvider = ({ children }) => {
     [
       data.gallery,
       galleryPagination,
+      galleryFilterMode,
+      galleryReady,
       galleryPageLoading,
       data.faqs,
       data.faqCategories,
@@ -345,11 +437,12 @@ export const DataProvider = ({ children }) => {
     () => ({
       preloadData,
       refreshData,
+      filterGallery,
       loadMoreGallery,
       invalidateAndRefresh,
       clearCache: clearCacheCtx,
     }),
-    [preloadData, refreshData, loadMoreGallery, invalidateAndRefresh, clearCacheCtx],
+    [preloadData, refreshData, filterGallery, loadMoreGallery, invalidateAndRefresh, clearCacheCtx],
   )
 
   const siteSettingsValue = useMemo(

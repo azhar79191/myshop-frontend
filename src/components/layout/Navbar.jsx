@@ -13,6 +13,7 @@ const links = [
   ['Services', '/services'],
   ['Brands', '/brands'],
   ['Media', '/media'],
+  ['FAQ', '/faq'],
 ]
 const Navbar = () => {
   const { items } = useQuote()

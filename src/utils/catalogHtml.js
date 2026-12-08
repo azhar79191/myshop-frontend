@@ -2,10 +2,15 @@ import { escapeHtml } from './seoMetadata.js'
 import { localizedPath } from './localePaths.js'
 import { localizedProduct, productTextLanguage } from './productPresentation.js'
 import { translate } from '../i18n/translate.js'
+import { DEFAULT_PRODUCT_SORT, PRODUCT_SORT_OPTIONS } from './productFilters.js'
 
 export const catalogParams = (query) => {
-  const params = new URLSearchParams({ limit: '12', available: 'true' })
-  for (const key of ['page', 'search', 'category', 'brand', 'crop']) {
+  const params = new URLSearchParams({
+    limit: '12',
+    available: 'true',
+    sort: DEFAULT_PRODUCT_SORT,
+  })
+  for (const key of ['page', 'search', 'category', 'brand', 'crop', 'sort']) {
     const value = query[key]
     if (value === undefined) continue
     if (typeof value !== 'string' || value.length > 200)
@@ -15,6 +20,8 @@ export const catalogParams = (query) => {
       (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1)
     )
       throw Object.assign(new Error('Invalid catalog page'), { statusCode: 400 })
+    if (key === 'sort' && !PRODUCT_SORT_OPTIONS.includes(value))
+      throw Object.assign(new Error('Invalid catalog sort'), { statusCode: 400 })
     if (value) params.set(key, value)
   }
   return params
@@ -49,14 +56,12 @@ export function catalogHtml(result, query, locale, settings) {
       ? `<nav aria-label="${e(t('Pagination'))}">${current > 1 ? pageLink(current - 1, 'Prev') : ''} ${current < total ? pageLink(current + 1, 'Next') : ''}</nav>`
       : ''
   const categories = (settings.categories?.products || [])
-    .map(
-      (category) =>
-        '<a href="' +
-        e(path + '?' + new URLSearchParams({ category })) +
-        '">' +
-        e(t(category)) +
-        '</a>',
-    )
+    .map((category) => {
+      const params = new URLSearchParams({ category })
+      const sort = query.get('sort')
+      if (sort && sort !== DEFAULT_PRODUCT_SORT) params.set('sort', sort)
+      return '<a href="' + e(path + '?' + params) + '">' + e(t(category)) + '</a>'
+    })
     .join(' · ')
   return (
     (categories

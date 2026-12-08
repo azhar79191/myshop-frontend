@@ -19,6 +19,7 @@ const ProductDetails = lazy(() => import('../pages/ProductDetails/ProductDetails
 const Services = lazy(() => import('../pages/Services'))
 const Brands = lazy(() => import('../pages/Brands'))
 const Gallery = lazy(() => import('../pages/Gallery'))
+const FAQ = lazy(() => import('../pages/FAQ'))
 const Contact = lazy(() => import('../pages/Contact'))
 const PrivacyPolicy = lazy(() => import('../pages/PrivacyPolicy'))
 const TermsAndConditions = lazy(() => import('../pages/Terms'))
@@ -131,6 +132,14 @@ const AppRoutes = () => {
             element={
               <PageTransition>
                 <Gallery />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="faq"
+            element={
+              <PageTransition>
+                <FAQ />
               </PageTransition>
             }
           />

@@ -1,4 +1,4 @@
-import { PUBLIC_MEDIA_PAGE_SIZE } from '../src/data/publicMedia.js'
+import { PUBLIC_MEDIA_PAGE_SIZE, publicMediaParams } from '../src/data/publicMedia.js'
 import { publicResourceHtml } from '../src/utils/publicResourceHtml.js'
 import { policyRoutes } from '../src/data/searchReadiness.js'
 import { guidanceHtml, pageGuidance } from '../src/utils/pageGuidance.js'
@@ -42,8 +42,10 @@ export function createPublicPageHandler({
     const locale = request.query.lang === 'ur' ? 'ur' : 'en'
     const path = localizedPath(plain, locale)
     let filters
+    let mediaFilters
     try {
       filters = plain === '/products' ? catalogParams(request.query) : null
+      mediaFilters = plain === '/media' ? publicMediaParams() : null
     } catch {
       response.setHeader('Cache-Control', 'no-store')
       response.setHeader('X-Robots-Tag', 'noindex, follow')
@@ -66,7 +68,7 @@ export function createPublicPageHandler({
           : plain === '/brands'
             ? ['brandList', '/brands?limit=50&isActive=true']
             : plain === '/media'
-              ? ['gallery', `/media?page=1&limit=${PUBLIC_MEDIA_PAGE_SIZE}&isActive=true`]
+              ? ['gallery', '/media?' + mediaFilters]
               : filters
                 ? ['catalog', '/products?' + filters]
                 : null
@@ -88,7 +90,11 @@ export function createPublicPageHandler({
       const text = (value) => escapeHtml(contentText(value, locale, settings))
       let detail = ''
       let emptyCatalog = false
-      const publicData = { pathname: path, query: filters?.toString() || '', createdAt: Date.now() }
+      const publicData = {
+        pathname: path,
+        query: filters?.toString() || mediaFilters?.toString() || '',
+        createdAt: Date.now(),
+      }
       if (resource) {
         if (!resourceResult?.ok && plain !== '/') throw new Error('Page content unavailable')
         const result = resourceResult?.ok ? await resourceResult.json() : null
@@ -128,9 +134,9 @@ export function createPublicPageHandler({
                 : result.data
             publicData[resource[0]] = resourceData
             if (resource[0] === 'gallery')
-              publicData.galleryPagination = {
-                currentPage: result.pagination?.currentPage || 1,
-                totalPages: result.pagination?.totalPages || 1,
+              publicData.galleryPagination = result.pagination || {
+                currentPage: 1,
+                totalPages: 1,
               }
             detail =
               resource[0] === 'featuredProducts'

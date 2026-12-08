@@ -6,6 +6,8 @@ const ProductsToolbar = memo(
   ({
     productsCount,
     totalItems,
+    sort,
+    onSortChange,
     viewMode,
     setViewMode,
     setShowFilters,
@@ -18,6 +20,36 @@ const ProductsToolbar = memo(
           <T>{`Showing ${productsCount} of ${totalItems} products`}</T>
         </p>
         <div className="flex items-center gap-3">
+          <label className="flex items-center gap-2 text-sm text-primary-300 font-sans">
+            <span>
+              <T>Sort by</T>
+            </span>
+            <select
+              id="product-sort"
+              value={sort}
+              onChange={(event) => onSortChange(event.target.value)}
+              className="min-h-11 rounded-lg border border-primary-700 bg-white px-3 text-forest"
+            >
+              <option value="-createdAt">
+                <T>Newest first</T>
+              </option>
+              <option value="createdAt">
+                <T>Oldest first</T>
+              </option>
+              <option value="name">
+                <T>Name A to Z</T>
+              </option>
+              <option value="-name">
+                <T>Name Z to A</T>
+              </option>
+              <option value="sizes.price">
+                <T>Price: low to high</T>
+              </option>
+              <option value="-sizes.price">
+                <T>Price: high to low</T>
+              </option>
+            </select>
+          </label>
           <Localized
             as="button"
             onClick={() => setShowFilters(!showFilters)}

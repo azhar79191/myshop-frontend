@@ -5,6 +5,8 @@ import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import SEO from '../../components/common/SEO'
 import { useGallery } from '../../hooks/useGallery'
+import { useSiteSettings } from '../../hooks/useSiteSettings'
+import { useSearchParams } from '../../routing/localizedRouter'
 import GalleryHero from './components/GalleryHero'
 import GalleryFilter from './components/GalleryFilter'
 import GalleryGrid from './components/GalleryGrid'
@@ -13,26 +15,53 @@ import GalleryLightbox from './components/GalleryLightbox'
 import { FaImages, FaLayerGroup, FaCamera } from 'react-icons/fa'
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null)
-  const [activeFilter, setActiveFilter] = useState('All')
-  const [mediaFilter, setMediaFilter] = useState('all')
-  const { galleryImages, loading, error, hasMore, loadingMore, loadMore } = useGallery()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const settings = useSiteSettings()
+  const activeFilter = searchParams.get('category') || 'All'
+  const requestedType = searchParams.get('type')
+  const mediaFilter = ['image', 'video'].includes(requestedType) ? requestedType : 'all'
+  const {
+    galleryImages,
+    allGalleryImages,
+    galleryTotal,
+    filteredTotal,
+    loading,
+    error,
+    hasMore,
+    loadingMore,
+    loadMore,
+    refreshGallery,
+  } = useGallery({
+    category: activeFilter === 'All' ? '' : activeFilter,
+    type: mediaFilter === 'all' ? '' : mediaFilter,
+  })
+  const updateGalleryFilters = (category, type) => {
+    const next = new URLSearchParams(searchParams)
+    if (category && category !== 'All') next.set('category', category)
+    else next.delete('category')
+    if (type && type !== 'all') next.set('type', type)
+    else next.delete('type')
+    setSearchParams(next)
+  }
+  const setActiveFilter = (category) => updateGalleryFilters(category, mediaFilter)
+  const setMediaFilter = (type) => updateGalleryFilters(activeFilter, type)
   const categories = useMemo(
-    () => ['All', ...new Set(galleryImages.map((img) => img.category).filter(Boolean))],
-    [galleryImages],
-  )
-  const filteredImages = useMemo(
-    () =>
-      galleryImages.filter(
-        (item) =>
-          (activeFilter === 'All' || item.category === activeFilter) &&
-          (mediaFilter === 'all' || (item.mediaType || 'image') === mediaFilter),
+    () => [
+      'All',
+      ...new Set(
+        [
+          ...(Array.isArray(settings.categories?.gallery) ? settings.categories.gallery : []),
+          ...allGalleryImages.map((img) => img.category),
+          activeFilter === 'All' ? '' : activeFilter,
+        ].filter(Boolean),
       ),
-    [galleryImages, activeFilter, mediaFilter],
+    ],
+    [settings.categories, allGalleryImages, activeFilter],
   )
   const stats = [
     {
       icon: FaImages,
-      value: galleryImages.length,
+      value: galleryTotal,
       label: 'Media Items',
     },
     {
@@ -42,7 +71,7 @@ const Gallery = () => {
     },
     {
       icon: FaCamera,
-      value: filteredImages.length,
+      value: galleryImages.length,
       label: 'Showing',
     },
   ]
@@ -93,13 +122,13 @@ const Gallery = () => {
 
           {/* Filter */}
           <T>
-            {!loading && galleryImages.length > 0 && (
+            {!loading && (galleryTotal > 0 || activeFilter !== 'All' || mediaFilter !== 'all') && (
               <GalleryFilter
                 categories={categories}
                 activeFilter={activeFilter}
                 setActiveFilter={setActiveFilter}
-                totalCount={galleryImages.length}
-                filteredCount={filteredImages.length}
+                totalCount={filteredTotal}
+                filteredCount={galleryImages.length}
               />
             )}
           </T>
@@ -131,7 +160,19 @@ const Gallery = () => {
           <T>
             {loading ? (
               <GalleryGridSkeleton count={12} />
-            ) : galleryImages.length === 0 ? (
+            ) : error && galleryImages.length === 0 ? (
+              <div className="text-center py-16">
+                <p role="alert" className="text-red-700 mb-4">
+                  <T>Could not load media.</T>
+                </p>
+                <button type="button" className="btn-secondary" onClick={refreshGallery}>
+                  <T>Retry</T>
+                </button>
+              </div>
+            ) : galleryImages.length === 0 &&
+              galleryTotal === 0 &&
+              activeFilter === 'All' &&
+              mediaFilter === 'all' ? (
               <motion.div
                 initial={{
                   opacity: 0,
@@ -154,16 +195,16 @@ const Gallery = () => {
                 </p>
               </motion.div>
             ) : (
-              <GalleryGrid filteredImages={filteredImages} setSelectedImage={setSelectedImage} />
+              <GalleryGrid filteredImages={galleryImages} setSelectedImage={setSelectedImage} />
             )}
           </T>
+          {error && galleryImages.length > 0 && (
+            <p role="alert" className="text-sm text-red-700 text-center mt-6">
+              <T>Could not load more media.</T>
+            </p>
+          )}
           {hasMore && (
             <div className="mt-8 flex flex-col items-center gap-3">
-              {error && (
-                <p role="alert" className="text-sm text-red-700">
-                  <T>Could not load more media.</T>
-                </p>
-              )}
               <button
                 type="button"
                 className="btn-secondary min-h-11 min-w-44"
@@ -180,7 +221,7 @@ const Gallery = () => {
       <GalleryLightbox
         selectedImage={selectedImage}
         setSelectedImage={setSelectedImage}
-        images={filteredImages}
+        images={galleryImages}
       />
     </>
   )

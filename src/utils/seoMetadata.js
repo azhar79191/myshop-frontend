@@ -33,6 +33,11 @@ export const publicPages = {
     description:
       'See photos and videos from Bismillah Spray Center, its products, shop and agricultural field work.',
   },
+  '/faq': {
+    title: 'Frequently Asked Questions',
+    description:
+      'Find answers to common questions about agricultural products, pesticides, fertilizers, seeds, ordering, delivery, product usage, safety guidelines at Bismillah Spray Center Minchinabad. Expert farming advice.',
+  },
   '/contact': {
     title: 'Contact Bismillah Spray Center',
     description:
