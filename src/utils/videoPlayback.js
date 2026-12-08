@@ -19,11 +19,3 @@ export function getVideoSources(source) {
     return [source]
   }
 }
-
-export function shouldCacheCloudinaryImage({ request, url }) {
-  return (
-    url.hostname === 'res.cloudinary.com' &&
-    request.destination === 'image' &&
-    !request.headers.has('range')
-  )
-}

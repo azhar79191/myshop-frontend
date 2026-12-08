@@ -68,7 +68,7 @@ Some lazy images had not completed by a snapshot; a separately checked flagged U
 | `src/components/layout/PageHeader.jsx` and six page header callers | Shared structure replaces duplicated background, breadcrumb, title and transition markup                                                  |
 | `src/styles/design.css`                                            | Named scale and layout rules make future sizing changes deliberate                                                                        |
 | `src/api/config.js`, Axios and endpoint definitions                | One API base; development endpoint helpers no longer fall back to production while Axios uses the local proxy                             |
-| `src/hooks/useSiteDocument.js`                                     | Theme, favicon, manifest and browser-color effects separated from catalog loading and mutation state                                      |
+| `src/hooks/useSiteDocument.js`                                     | Theme, favicon and browser-color effects separated from catalog loading and mutation state                                               |
 | `src/services/catalogImageService.js`                              | One image-upload preparation path for product and brand metadata                                                                          |
 | `src/utils/responsiveImages.js`, `LogoImage`, `LazyImage`          | Image delivery, fitting and load state have explicit responsibilities                                                                     |
 | Frontend/backend source, tests and scripts                         | Consistent Prettier configuration and `format` / `format:check` commands; dense JSX and CSS expanded for reading                          |
@@ -89,7 +89,7 @@ The broad diff includes formatting changes. The table above identifies the funct
 These are npm package-path findings, not counts of independent exploitable defects. A parent and its dependency may represent the same advisory.
 
 - **Backend:** the old Cloudinary SDK and `multer-storage-cloudinary` remain flagged. Plan a tested upgrade to the current Cloudinary SDK and a compatible storage adapter. The two high entries share a dependency relationship.
-- **Frontend:** Vite 5 remains the high development-tool finding. Vite/toolchain migration must be tested with React, PWA generation and the Vercel handlers. Do not expose the development server as a production service.
+- **Frontend:** Vite remains a development-tool finding. Vite/toolchain migration must be tested with React and the Vercel handlers. Do not expose the development server as a production service.
 - **Frontend runtime:** React Router still has moderate advisories requiring a major-version migration. Test localized navigation, redirects, search/filter URLs and history behavior as part of that migration.
 - Remaining moderate findings include legacy build/lint glob dependencies and backend `qs`/nodemon dependency paths.
 

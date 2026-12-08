@@ -32,7 +32,7 @@ flowchart TD
 | `src/pages/`                           | Page composition and local interaction state                                                          |
 | `src/hooks/`                           | Domain queries, page content, document effects and browser behavior                                   |
 | `src/contexts/DataContext.jsx`         | Shared content/settings state and mutation refresh actions; split contexts reduce unrelated consumers |
-| `src/hooks/useSiteDocument.js`         | Theme, favicon, manifest and browser-color effects                                                    |
+| `src/hooks/useSiteDocument.js`         | Theme, favicon and browser-color effects                                                               |
 | `src/api/config.js`                    | Single API base for development, production and explicit overrides                                    |
 | `src/api/axios.js`                     | Authentication headers, error normalization and bounded public memory cache                           |
 | `src/services/catalogImageService.js`  | Converts a selected image into a hosted URL before metadata persistence                               |
@@ -72,7 +72,9 @@ Image upload and metadata save are separate operations. Staged/unreferenced asse
 
 ## Settings and browser identity
 
-The backend merges saved settings with defaults and enforces revisions to prevent overwriting a newer draft. The logo, browser favicon, installed-app icons and theme have separate roles. Settings saves update shared state; document effects apply the favicon and browser color. Vercel-rendered pages include their saved favicon in initial HTML where settings are available.
+The backend merges saved settings with defaults and enforces revisions to prevent overwriting a newer draft. The logo, browser favicon and theme have separate roles. Settings saves update shared state; document effects apply the favicon and browser color. Vercel-rendered pages include their saved favicon in initial HTML where settings are available.
+
+The PWA has been retired. `index.html` loads `public/legacy-service-worker-cleanup.js` early for a one-time migration that unregisters the site's root worker and removes only its known Workbox/PWA caches, including exact Workbox cache names for this worker's root scope. `public/sw.js` is a no-cache retirement worker for existing installations: it takes over, notifies clients to reload, cleans those caches and unregisters itself. Keep both paths available in the Vercel deployment so returning installations can migrate; normal app code does not register a worker.
 
 ## Changes worth isolating next
 
@@ -82,7 +84,7 @@ The backend merges saved settings with defaults and enforces revisions to preven
 - Replace shared unconditional preloading with page-owned resource loading and cancellation.
 - Add a versioned shared contract/parity tests for frontend/backend settings and business rules.
 - Retire import-graph candidates only after confirming requirements and test use.
-- Plan dependency migrations independently: Cloudinary/storage adapter, Vite/PWA tooling and React Router.
+- Plan dependency migrations independently: Cloudinary/storage adapter, Vite and React Router.
 
 ## Development checks
 

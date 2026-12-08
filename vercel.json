@@ -212,7 +212,7 @@
       ]
     },
     {
-      "source": "/sw-cleanup.js",
+      "source": "/legacy-service-worker-cleanup.js",
       "headers": [
         {
           "key": "Cache-Control",

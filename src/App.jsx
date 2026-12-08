@@ -1,4 +1,3 @@
-import AppUpdateNotice from './components/common/AppUpdateNotice'
 import AdminLoading from './components/admin/AdminLoading'
 import './styles/adminPages.css'
 import { Suspense, lazy } from 'react'
@@ -22,7 +21,6 @@ function App({ initialPage }) {
     )
   return (
     <AppErrorBoundary>
-      <AppUpdateNotice />
       <Suspense fallback={null}>
         <GoogleAnalytics />
         <ScrollToTop />

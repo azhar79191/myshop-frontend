@@ -188,14 +188,15 @@ test('pagination has distinct bilingual titles and descriptions remain readable 
   assert.ok(metadataDescription('Long description '.repeat(100)).length <= 160)
 })
 
-test('startup preserves useful server HTML and PWA builds wait for visitor approval', async () => {
+test('startup preserves useful server HTML without registering a service worker', async () => {
   const [entry, main, config] = await Promise.all(
     ['../index.html', '../src/main.jsx', '../vite.config.js'].map((path) =>
       readFile(new URL(path, import.meta.url), 'utf8'),
     ),
   )
   assert.doesNotMatch(entry, /app-starting|visibility:hidden/)
+  assert.doesNotMatch(entry, /rel=["']manifest["']/)
   assert.match(main, /bsc-site-settings/)
-  assert.match(config, /registerType: 'prompt'/)
-  assert.match(config, /skipWaiting: false/)
+  assert.doesNotMatch(config, /VitePWA|vite-plugin-pwa|workbox/i)
+  assert.doesNotMatch(main, /serviceWorker\.register/)
 })

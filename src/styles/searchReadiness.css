@@ -133,36 +133,3 @@
     break-inside: avoid;
   }
 }
-.app-update-notice {
-  position: fixed;
-  z-index: 100;
-  bottom: 6rem;
-  inset-inline: 1rem;
-  width: min(28rem, calc(100% - 2rem));
-  margin-inline: auto;
-  padding: 1rem;
-  border: 1px solid #b8c6be;
-  border-radius: 1rem;
-  background: #fff;
-  color: #173b2d;
-  box-shadow: 0 8px 30px #173b2d26;
-}
-.app-update-notice div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block-start: 0.75rem;
-}
-.app-update-notice button {
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  border: 1px solid #173b2d;
-  border-radius: 0.5rem;
-}
-.app-update-notice button:first-child {
-  background: #173b2d;
-  color: white;
-}
-.app-update-notice button:disabled {
-  opacity: 0.6;
-}
