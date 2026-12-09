@@ -31,7 +31,7 @@
 }
 .page-guidance nav {
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.5rem 1.5rem;
 }
 .page-guidance a,
 .public-shell-nav a {
@@ -42,51 +42,54 @@
   text-underline-offset: 0.2em;
 }
 .page-guidance nav .page-guidance-link {
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 48px;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid rgb(var(--theme-primary-rgb) / 0.14);
-  border-radius: 0.85rem;
-  background: white;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--theme-ink);
-  text-decoration: none;
-  box-shadow: 0 2px 8px rgb(var(--theme-primary-rgb) / 0.04);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--theme-primary-rgb) / 0.4);
+  text-underline-offset: 0.25em;
+  box-shadow: none;
   transition:
     color 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease,
+    text-decoration-color 180ms ease,
     translate 180ms ease;
 }
 .page-guidance-link-icon {
   flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0.3rem;
+  border: 1px solid rgb(var(--theme-accent-rgb) / 0.25);
+  border-radius: 50%;
+  background: rgb(var(--theme-accent-rgb) / 0.12);
   color: var(--theme-accent-ink);
-  opacity: 0;
-  translate: -0.3rem 0;
+  opacity: 1;
+  translate: 0 0;
   transition:
-    opacity 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
     translate 180ms ease;
 }
 .page-guidance-link:is(:hover, :focus-visible) {
-  border-color: var(--theme-accent-ink);
-  background: rgb(var(--theme-accent-rgb) / 0.08);
-  color: var(--theme-ink);
-  box-shadow: 0 8px 20px rgb(var(--theme-primary-rgb) / 0.1);
-  translate: 0 -2px;
+  color: var(--theme-accent-ink);
+  text-decoration-color: currentColor;
+  translate: 0 -1px;
 }
 .page-guidance-link:is(:hover, :focus-visible) .page-guidance-link-icon {
-  opacity: 1;
-  translate: 0 0;
+  border-color: rgb(var(--theme-accent-rgb) / 0.45);
+  background: rgb(var(--theme-accent-rgb) / 0.2);
+  translate: 0.15rem 0;
 }
 html[dir='rtl'] .page-guidance-link-icon {
   rotate: 180deg;
 }
-@media (hover: none) {
-  .page-guidance-link-icon {
-    opacity: 1;
-    translate: 0 0;
-  }
+html[dir='rtl'] .page-guidance-link:is(:hover, :focus-visible) .page-guidance-link-icon {
+  translate: -0.15rem 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-guidance nav .page-guidance-link,
@@ -94,7 +97,10 @@ html[dir='rtl'] .page-guidance-link-icon {
     transition: none;
   }
   .page-guidance-link:is(:hover, :focus-visible) {
-    translate: none;
+    translate: 0 0;
+  }
+  .page-guidance-link:is(:hover, :focus-visible) .page-guidance-link-icon {
+    translate: 0 0;
   }
 }
 .public-shell {

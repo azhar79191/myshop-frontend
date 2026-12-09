@@ -893,12 +893,14 @@ const ProductDetails = () => {
               </div>
             </Localized>
           </div>
-          <PurchaseTerms />
-          <TestimonialForm
-            key={product._id || id}
-            productId={product._id || id}
-            productName={displayProduct.name}
-          />
+          <div className="pd-feedback-response">
+            <PurchaseTerms />
+            <TestimonialForm
+              key={product._id || id}
+              productId={product._id || id}
+              productName={displayProduct.name}
+            />
+          </div>
         </section>
         <T>
           {relatedProducts.length > 0 && (

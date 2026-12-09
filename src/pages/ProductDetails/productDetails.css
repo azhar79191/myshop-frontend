@@ -587,8 +587,28 @@
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 4rem;
+  align-items: start;
   padding: 3rem 0 4rem;
   border-top: 1px solid var(--pd-line);
+}
+.product-detail-page .pd-feedback-response {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.product-detail-page .pd-feedback-response > .page-guidance {
+  max-width: none;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--pd-line);
+  border-radius: 1rem;
+  background: var(--pd-soft);
+  gap: 0.75rem;
+  text-align: start;
+}
+.product-detail-page .pd-feedback-response > .page-guidance nav {
+  justify-content: flex-start;
 }
 .product-detail-page .pd-feedback-intro > p:not(.pd-eyebrow) {
   color: var(--pd-muted);
@@ -596,7 +616,7 @@
   line-height: 1.9;
   margin-block: 1rem 1.5rem;
 }
-.product-detail-page .pd-feedback > .shadow-card {
+.product-detail-page .pd-feedback-response > .shadow-card {
   box-shadow: none;
   border: 1px solid var(--pd-line);
   border-radius: 1rem;
@@ -854,7 +874,7 @@
 .product-detail-page .pd-feedback-guide {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  align-self: start;
   padding: 1.5rem;
   background: var(--pd-soft);
   border: 1px solid var(--pd-line);
@@ -888,8 +908,7 @@
 .product-detail-page .pd-feedback-guide ol {
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  flex: 1;
+  gap: 0;
 }
 .product-detail-page .pd-feedback-guide li {
   display: flex;
