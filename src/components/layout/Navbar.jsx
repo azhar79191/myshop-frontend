@@ -1,14 +1,14 @@
 import BrandMark from '../ui/BrandMark'
 import { Localized } from '../../i18n/Language'
 import { LanguageSwitch, T } from '../../i18n/Language'
-import { useQuote } from '../../contexts/QuoteContext'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '../../routing/localizedRouter'
-import { ArrowUpRight, Search, ClipboardList, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, Search, ChevronDown } from 'lucide-react'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import { getServiceEntries, groupServiceEntries } from '../../utils/servicePages'
 import { getServiceIcon } from '../../data/serviceIcons'
 import '../../styles/serviceNavigation.css'
+
 const links = [
   ['Home', '/'],
   ['About', '/about'],
@@ -31,16 +31,14 @@ const ServicesMenu = ({ services, pathname }) => {
 
   useEffect(() => {
     if (!open) return undefined
-
-    const closeOnOutsideClick = (event) => {
-      if (!menuRef.current?.contains(event.target)) setOpen(false)
+    const closeOnOutsideClick = (e) => {
+      if (!menuRef.current?.contains(e.target)) setOpen(false)
     }
-    const closeOnEscape = (event) => {
-      if (event.key !== 'Escape') return
+    const closeOnEscape = (e) => {
+      if (e.key !== 'Escape') return
       setOpen(false)
       toggleRef.current?.focus()
     }
-
     document.addEventListener('pointerdown', closeOnOutsideClick)
     document.addEventListener('keydown', closeOnEscape)
     return () => {
@@ -56,8 +54,8 @@ const ServicesMenu = ({ services, pathname }) => {
       onMouseLeave={() => {
         if (!menuRef.current?.contains(document.activeElement)) setOpen(false)
       }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
       }}
     >
       <div className="harvest-service-menu-controls">
@@ -77,11 +75,12 @@ const ServicesMenu = ({ services, pathname }) => {
           aria-label="Toggle services menu"
           aria-expanded={open}
           aria-controls="harvest-service-mega-menu"
-          onClick={() => setOpen((current) => !current)}
+          onClick={() => setOpen((c) => !c)}
         >
           <ChevronDown size={14} aria-hidden="true" />
         </Localized>
       </div>
+
       <div
         id="harvest-service-mega-menu"
         className={`harvest-mega-menu ${open ? 'is-open' : ''}`}
@@ -103,6 +102,7 @@ const ServicesMenu = ({ services, pathname }) => {
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
+
           {groups.length > 0 ? (
             <div className="harvest-mega-groups">
               {groups.map(({ category, services: groupServices }) => (
@@ -157,18 +157,17 @@ const ServicesMenu = ({ services, pathname }) => {
 }
 
 const Navbar = () => {
-  const { items } = useQuote()
   const { siteName, tagline, services = [] } = useSiteSettings()
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
+
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 12)
     update()
-    window.addEventListener('scroll', update, {
-      passive: true,
-    })
+    window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
   }, [])
+
   return (
     <header className={`harvest-header ${scrolled ? 'harvest-header-scrolled' : ''}`}>
       <div className="container-premium harvest-nav">
@@ -183,6 +182,7 @@ const Navbar = () => {
             </small>
           </span>
         </Localized>
+
         <Localized
           as="nav"
           aria-label="Main navigation"
@@ -209,20 +209,9 @@ const Navbar = () => {
             )}
           </T>
         </Localized>
+
         <div className="harvest-nav-actions flex items-center gap-3">
           <LanguageSwitch />
-          <Localized
-            as={Link}
-            className="quote-nav quote-basket-link"
-            to="/quote"
-            aria-label={`Quote (${items.reduce((sum, item) => sum + item.quantity, 0)})`}
-          >
-            <ClipboardList size={16} aria-hidden="true" />
-            <span className="quote-basket-label">
-              <T>Quote</T>
-            </span>{' '}
-            <bdi dir="ltr">({items.reduce((sum, item) => sum + item.quantity, 0)})</bdi>
-          </Localized>
           <Localized
             as={Link}
             to="/products"
@@ -232,7 +221,7 @@ const Navbar = () => {
             <Search size={20} />
           </Localized>
           <Link to="/contact" className="harvest-button hidden sm:inline-flex">
-            <T>Let’s talk </T>
+            <T>Let's talk</T>
             <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -240,4 +229,5 @@ const Navbar = () => {
     </header>
   )
 }
+
 export default Navbar

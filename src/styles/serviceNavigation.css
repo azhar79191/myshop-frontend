@@ -1,3 +1,4 @@
+/* ─── Services menu trigger ───────────────────────────────────────────────── */
 .harvest-service-menu {
   position: static;
 }
@@ -55,12 +56,13 @@
   transform: rotate(180deg);
 }
 
+/* ─── Mega menu — desktop absolute panel ─────────────────────────────────── */
 .harvest-mega-menu {
   position: absolute;
   z-index: 60;
   inset-inline: 0;
   top: 100%;
-  padding: 0 1rem 1rem;
+  padding: 0 1rem 1.25rem;
 }
 
 .harvest-mega-menu[hidden] {
@@ -68,9 +70,9 @@
 }
 
 .harvest-mega-menu-inner {
-  max-height: min(72vh, 42rem);
+  max-height: min(72vh, 44rem);
   overflow: auto;
-  padding: 1.5rem;
+  padding: 1.75rem 1.75rem 1.5rem;
   border: 1px solid #dfe6d9;
   border-top: 0;
   border-radius: 0 0 1.25rem 1.25rem;
@@ -80,24 +82,24 @@
 
 .harvest-mega-menu-heading {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1.5rem;
   border-bottom: 1px solid #e6ebdf;
 }
 
 .harvest-mega-menu-heading .farm-eyebrow {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .harvest-mega-menu-heading h2 {
   max-width: 32rem;
   margin: 0;
   color: #173d2a;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   font-weight: 750;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .harvest-mega-all-link {
@@ -112,6 +114,7 @@
   text-decoration: underline;
   text-decoration-color: #b7c5ad;
   text-underline-offset: 0.25rem;
+  white-space: nowrap;
 }
 
 .harvest-mega-all-link:hover,
@@ -122,17 +125,17 @@
 
 .harvest-mega-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1.5rem;
-  padding-top: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2rem;
+  padding-top: 1.5rem;
 }
 
 .harvest-mega-group h3 {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.75rem;
   color: #657766;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -143,11 +146,11 @@
 
 .harvest-mega-service-link {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 1rem;
   align-items: center;
-  gap: 0.7rem;
-  min-height: 4.25rem;
-  padding: 0.55rem 0.6rem;
+  gap: 0.65rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 0.6rem;
   border: 1px solid transparent;
   border-radius: 0.75rem;
   color: #173d2a;
@@ -168,16 +171,17 @@
 .harvest-mega-service-icon {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.7rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
   background: #eef4e4;
   color: #315e34;
+  flex-shrink: 0;
 }
 
 .harvest-mega-service-icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .harvest-mega-service-copy {
@@ -189,20 +193,21 @@
 .harvest-mega-service-copy strong {
   overflow: hidden;
   color: #173d2a;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.4;
 }
 
 .harvest-mega-service-copy > span {
   display: -webkit-box;
   overflow: hidden;
   color: #68786a;
-  font-size: 0.72rem;
-  line-height: 1.45;
+  font-size: 0.7rem;
+  line-height: 1.5;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
 }
 
 .harvest-mega-service-arrow {
@@ -223,6 +228,7 @@
   color: #68786a;
 }
 
+/* ─── Service card title link ─────────────────────────────────────────────── */
 .service-card-title-link {
   display: flex;
   align-items: flex-start;
@@ -251,24 +257,62 @@
   transform: translate(2px, -2px);
 }
 
-@media (max-width: 767px) {
+/* ─── Mobile quote badge ──────────────────────────────────────────────────── */
+.mobile-bottom-nav-quote {
+  position: relative;
+}
+
+.mobile-quote-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.mobile-quote-badge {
+  position: absolute;
+  top: -5px;
+  inset-inline-end: -7px;
+  display: grid;
+  place-items: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding-inline: 0.2rem;
+  border-radius: 999px;
+  background: #173d2a;
+  color: #d4ef80;
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+/* On screens narrower than the desktop nav breakpoint the mega menu is never
+   shown — Services links are handled by the mobile bottom nav instead. */
+@media (max-width: 1023px) {
+  /* Hide the desktop mega menu entirely on mobile/tablet */
   .harvest-mega-menu {
-    padding: 0 0.5rem 0.5rem;
+    display: none !important;
+  }
+}
+
+/* Tablet tweak: tighten the panel when viewport is mid-size */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .harvest-mega-menu {
+    padding: 0 0.5rem 1rem;
   }
 
   .harvest-mega-menu-inner {
-    padding: 1rem;
-  }
-
-  .harvest-mega-menu-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.75rem;
+    padding: 1.5rem;
   }
 
   .harvest-mega-groups {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .harvest-mega-menu-heading h2 {
+    font-size: 1.2rem;
   }
 }
 

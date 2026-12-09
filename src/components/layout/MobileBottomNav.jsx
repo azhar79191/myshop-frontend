@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Home, Info, Box, Tags, Images, Mail, Settings, MoreHorizontal } from 'lucide-react'
+import { Home, Box, Settings, Mail, ClipboardList, MoreHorizontal } from 'lucide-react'
 import { Localized, T } from '../../i18n/Language'
 import { Link, useLocation } from '../../routing/localizedRouter'
+import { useQuote } from '../../contexts/QuoteContext'
 import Modal from '../ui/Modal'
+import { Info, Tags, Images } from 'lucide-react'
 
 const mainItems = [
   { name: 'Home', path: '/', icon: Home },
@@ -10,19 +12,26 @@ const mainItems = [
   { name: 'Services', path: '/services', icon: Settings },
   { name: 'Contact', path: '/contact', icon: Mail },
 ]
+
 const moreItems = [
   { name: 'About Us', path: '/about', icon: Info },
   { name: 'Brands', path: '/brands', icon: Tags },
   { name: 'Media', path: '/media', icon: Images },
 ]
+
 export default function MobileBottomNav() {
   const location = useLocation()
+  const { items } = useQuote()
   const [showMore, setShowMore] = useState(false)
+  const quoteCount = items.reduce((sum, item) => sum + item.quantity, 0)
+
   useEffect(() => {
     setShowMore(false)
   }, [location.pathname, location.search, location.hash, location.key])
+
   const active = (path) =>
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)
+
   return (
     <>
       <Modal
@@ -46,6 +55,7 @@ export default function MobileBottomNav() {
           ))}
         </div>
       </Modal>
+
       <Localized
         as="nav"
         className="mobile-bottom-nav site-bottom-nav lg:hidden"
@@ -59,6 +69,27 @@ export default function MobileBottomNav() {
             </span>
           </Link>
         ))}
+
+        {/* Quote tab with badge */}
+        <Link
+          to="/quote"
+          aria-label={`Quote (${quoteCount})`}
+          aria-current={active('/quote') ? 'page' : undefined}
+          className="mobile-bottom-nav-quote"
+        >
+          <span className="mobile-quote-icon-wrap">
+            <ClipboardList size={21} />
+            {quoteCount > 0 && (
+              <span className="mobile-quote-badge" aria-hidden="true">
+                {quoteCount > 9 ? '9+' : quoteCount}
+              </span>
+            )}
+          </span>
+          <span>
+            <T>Quote</T>
+          </span>
+        </Link>
+
         <Localized
           as="button"
           type="button"

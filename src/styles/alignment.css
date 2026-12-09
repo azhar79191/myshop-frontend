@@ -130,7 +130,7 @@ html[lang='ur'] .harvest-brand small {
 @media (min-width: 1024px) {
   .harvest-desktop-links {
     display: flex;
-    gap: clamp(0.65rem, 1.25vw, 1.75rem);
+    gap: clamp(0.5rem, 1vw, 1.5rem);
   }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
