@@ -39,6 +39,9 @@ export default {
   'Service page details (optional)': 'خدمت کے صفحے کی تفصیلات (اختیاری)',
   'Displayed in the service menu, homepage and service pages.':
     'خدمات کے مینو، ہوم پیج اور خدمات کے صفحات پر دکھایا جاتا ہے۔',
+  'Selected products': 'منتخب مصنوعات',
+  'Adjust quantities or add more products before requesting your quote.':
+    'قیمت کی درخواست سے پہلے مقدار تبدیل کریں یا مزید مصنوعات شامل کریں۔',
   'What does your crop need?': 'آپ کی فصل کو کیا چاہیے؟',
   'Search agricultural products': 'زرعی مصنوعات تلاش کریں',
   'Find products': 'مصنوعات تلاش کریں',

@@ -1,0 +1,212 @@
+.quote-page {
+  padding-block: clamp(2rem, 4vw, 3.25rem) 5rem;
+}
+
+.quote-page > .site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #dfe6d9;
+  border-radius: 999px;
+  background: #f5f8f0;
+  color: #315e34;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.quote-page > h1 {
+  max-width: 18ch;
+  margin: 0;
+  color: #173d2a;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.quote-page > p {
+  max-width: 48rem;
+  margin: 0.85rem 0 0;
+  color: #637363;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.quote-page .quote-layout {
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.quote-items-heading {
+  margin-bottom: 1rem;
+}
+
+.quote-items-heading h2 {
+  margin: 0;
+  color: #173d2a;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.quote-items-heading p {
+  margin: 0.35rem 0 0;
+  color: #68786a;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.quote-page .quote-items {
+  gap: 0.9rem;
+  padding: 0;
+}
+
+.quote-page .quote-row {
+  grid-template-columns: 76px minmax(0, 1fr) minmax(110px, 132px) auto;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 1.1rem;
+}
+
+.quote-page .quote-row > div {
+  min-width: 0;
+  flex: initial;
+}
+
+.quote-page .quote-product-image {
+  width: 76px;
+  height: 76px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8ede3;
+  background: #f7f9f4;
+}
+
+.quote-page .quote-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
+.quote-page .quote-product-copy {
+  min-width: 0;
+}
+
+.quote-page .quote-product-copy a {
+  color: #173d2a;
+  line-height: 1.5;
+  text-decoration-color: #b7c5ad;
+  text-underline-offset: 0.2rem;
+}
+
+.quote-page .quote-product-copy a:hover,
+.quote-page .quote-product-copy a:focus-visible {
+  color: #7a5908;
+}
+
+.quote-page .quote-product-copy p {
+  margin: 0.4rem 0 0;
+  color: #68786a;
+  font-size: 0.85rem;
+}
+
+.quote-page .quote-row label {
+  min-width: 0;
+  color: #405947;
+  font-weight: 650;
+}
+
+.quote-page .quote-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+}
+
+.quote-page .quote-row button {
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #e4d7d2;
+  border-radius: 0.7rem;
+  background: #fff;
+  color: #8b3a31;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.quote-page .quote-row button:hover,
+.quote-page .quote-row button:focus-visible {
+  border-color: #d3a9a0;
+  background: #fff7f5;
+}
+
+.quote-page .quote-row button:focus-visible,
+.quote-page .quote-product-copy a:focus-visible,
+.quote-page .quote-add-more:focus-visible {
+  outline: 3px solid #d4ef80;
+  outline-offset: 3px;
+}
+
+.quote-page .quote-summary {
+  top: 104px;
+}
+
+.quote-page .quote-summary .workflow-card {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 1.25rem;
+}
+
+.quote-page .quote-summary h2 {
+  margin-bottom: 0.85rem;
+  color: #173d2a;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.quote-page .quote-summary .quote-price-note {
+  margin-block: 0.75rem 1rem;
+  color: #68786a;
+  font-size: 0.9rem;
+}
+
+.quote-page .quote-add-more {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .quote-page .quote-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .quote-page .quote-row {
+    grid-template-columns: 60px minmax(0, 1fr) 82px;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .quote-page .quote-product-image {
+    width: 60px;
+    height: 68px;
+  }
+
+  .quote-page .quote-row button {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-page .quote-row button,
+  .quote-page .quote-product-copy a {
+    transition-duration: 0.01ms;
+  }
+}

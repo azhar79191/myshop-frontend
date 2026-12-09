@@ -19,6 +19,7 @@ import api from '../../api/axios'
 import OrderingInfo from '../../components/common/OrderingInfo'
 import { trackJourney } from '../../utils/journeyAnalytics'
 import SEO from '../../components/common/SEO'
+import './quote.css'
 
 export default function Quote() {
   const { items, update } = useQuote()
@@ -98,7 +99,15 @@ export default function Quote() {
         </div>
       ) : (
         <div className="quote-layout">
-          <section aria-busy={busy}>
+          <section aria-busy={busy} className="quote-items-section">
+            <div className="quote-items-heading">
+              <h2>
+                <T>Selected products</T>
+              </h2>
+              <p>
+                <T>Adjust quantities or add more products before requesting your quote.</T>
+              </p>
+            </div>
             <fieldset disabled={busy} className="workflow-stack quote-items">
               <legend className="sr-only">
                 <T>Your quote basket</T>
