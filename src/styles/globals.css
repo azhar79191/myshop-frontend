@@ -731,11 +731,11 @@
 
 /* Shared public storefront design system. */
 .harvest-site {
-  --harvest-ink: #173d2a;
-  --harvest-muted: #627363;
-  --harvest-line: #dfe6d9;
-  --harvest-lime: #d4ef80;
-  background: #fbfcf7;
+  --harvest-ink: var(--theme-ink);
+  --harvest-muted: var(--theme-muted);
+  --harvest-line: rgb(var(--theme-primary-rgb) / 0.14);
+  --harvest-lime: rgb(var(--theme-accent-rgb));
+  background: rgb(var(--theme-primary-rgb) / 0.015);
 }
 .harvest-site h1,
 .harvest-site h2,
@@ -752,11 +752,11 @@
 }
 .harvest-site .bg-cream,
 .harvest-site .bg-cream-section {
-  background-color: #fbfcf7;
+  background-color: rgb(var(--theme-primary-rgb) / 0.015);
 }
 .harvest-site .bg-wheat,
 .harvest-site .bg-wheat-section {
-  background-color: #eef2e8;
+  background-color: rgb(var(--theme-primary-rgb) / 0.055);
 }
 .harvest-site .bg-texture {
   background-image: none;
@@ -764,16 +764,16 @@
 .harvest-site .shadow-card,
 .harvest-site .card-premium {
   border-color: var(--harvest-line);
-  box-shadow: 0 6px 25px #173d2a06;
+  box-shadow: 0 6px 25px rgb(var(--theme-primary-rgb) / 0.024);
 }
 .harvest-site .input-premium {
-  border-color: #d7e0d1;
+  border-color: rgb(var(--theme-primary-rgb) / 0.18);
   border-radius: 0.75rem;
   font-size: 0.95rem;
   padding: 1rem;
 }
 .harvest-site .input-premium::placeholder {
-  color: #71806c;
+  color: var(--theme-muted);
 }
 .harvest-site .btn-primary,
 .harvest-site .btn-dark {
@@ -783,8 +783,8 @@
   box-shadow: none;
 }
 .harvest-site .btn-primary {
-  background: #d4ef80;
-  color: #173d2a;
+  background: rgb(var(--theme-accent-rgb));
+  color: var(--theme-on-accent);
 }
 .harvest-site .btn-secondary {
   border-radius: 0.65rem;
@@ -794,7 +794,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: #fbfcf7f5;
+  background: rgb(251 252 247 / 0.96);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--harvest-line);
 }
@@ -817,8 +817,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #173d2a;
-  color: #d4ef80;
+  background: rgb(var(--theme-primary-rgb));
+  color: rgb(var(--theme-accent-rgb));
   flex-shrink: 0;
 }
 .harvest-brand strong {
@@ -828,7 +828,7 @@
 }
 .harvest-brand small {
   display: block;
-  color: #627363;
+  color: var(--theme-muted);
   font-size: 0.62rem;
   margin-top: 0.2rem;
   max-width: 200px;
@@ -840,7 +840,7 @@
   font-size: 0.8rem;
   font-weight: 600;
   padding-block: 10px;
-  color: #627363;
+  color: var(--theme-muted);
   border-bottom: 2px solid transparent;
 }
 .harvest-nav-link:hover,
@@ -849,13 +849,6 @@
   color: var(--theme-ink);
   border-bottom-color: currentColor;
 }
-.harvest-nav-search {
-  padding: 10px;
-  border-radius: 50%;
-}
-.harvest-nav-search:hover {
-  background: #eef2e8;
-}
 .harvest-button {
   display: inline-flex;
   align-items: center;
@@ -863,8 +856,8 @@
   gap: 1rem;
   border-radius: 0.6rem;
   padding: 1rem 1.3rem;
-  background: #173d2a;
-  color: white;
+  background: rgb(var(--theme-primary-rgb));
+  color: var(--theme-on-primary);
   font-weight: 600;
   font-size: 0.82rem;
   transition:
@@ -872,20 +865,20 @@
     transform 0.2s;
 }
 .harvest-button:hover {
-  background: #2d563b;
+  background: rgb(var(--theme-primary-500-rgb));
   transform: translateY(-2px);
 }
 .harvest-button-outline {
   background: transparent;
-  color: #173d2a;
-  border: 1px solid #ccd7c7;
+  color: var(--theme-ink);
+  border: 1px solid rgb(var(--theme-primary-rgb) / 0.2);
 }
 .harvest-button-outline:hover {
-  background: #edf2e6;
+  background: rgb(var(--theme-primary-rgb) / 0.05);
 }
 .harvest-hero {
   padding-top: 88px;
-  background: #f4f6ec;
+  background: rgb(var(--theme-primary-rgb) / 0.04);
 }
 .harvest-hero-grid {
   display: grid;
@@ -901,12 +894,12 @@
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   font-weight: 700;
-  color: #4e674a;
+  color: var(--theme-muted);
 }
 .harvest-eyebrow span {
   width: 7px;
   height: 7px;
-  background: #638b39;
+  background: var(--theme-accent-ink);
   border-radius: 50%;
 }
 .harvest-hero h1 {
@@ -914,10 +907,10 @@
   line-height: 1.06;
   font-weight: 600;
   margin-top: 1.5rem;
-  color: #173d2a;
+  color: var(--theme-ink);
 }
 .harvest-hero-description {
-  color: #627363;
+  color: var(--theme-muted);
   font-size: 0.98rem;
   line-height: 1.85;
   max-width: 30rem;
@@ -929,10 +922,10 @@
   gap: 0.75rem;
   margin-top: 2rem;
   background: white;
-  border: 1px solid #dce3d4;
+  border: 1px solid rgb(var(--theme-primary-rgb) / 0.15);
   padding: 0.5rem 0.5rem 0.5rem 1rem;
   border-radius: 0.75rem;
-  color: #627363;
+  color: var(--theme-muted);
   max-width: 31rem;
 }
 .harvest-search:has(input:focus) {
@@ -946,7 +939,7 @@
   font-size: 0.82rem;
   outline: none;
   padding-block: 0.6rem;
-  color: #173d2a;
+  color: var(--theme-ink);
 }
 .harvest-search button {
   display: grid;
@@ -954,8 +947,8 @@
   width: 42px;
   height: 42px;
   flex-shrink: 0;
-  background: #d4ef80;
-  color: #173d2a;
+  background: rgb(var(--theme-accent-rgb));
+  color: var(--theme-on-accent);
   border-radius: 0.5rem;
 }
 .harvest-popular {
@@ -965,13 +958,13 @@
   gap: 0.8rem;
   margin-top: 0.9rem;
   font-size: 0.67rem;
-  color: #627363;
+  color: var(--theme-muted);
 }
 .harvest-popular a {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  border-bottom: 1px solid #bdcbb3;
+  border-bottom: 1px solid rgb(var(--theme-primary-rgb) / 0.2);
   padding-block: 0.2rem;
 }
 .harvest-hero-visual {
@@ -992,8 +985,8 @@
   display: flex;
   gap: 0.7rem;
   align-items: center;
-  border: 1px solid #ffffff40;
-  background: #173d2a88;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(var(--theme-primary-rgb) / 0.55);
   backdrop-filter: blur(12px);
   color: #fff;
   padding: 0.8rem 1rem;
@@ -1002,7 +995,7 @@
   line-height: 1.6;
 }
 .harvest-image-label svg {
-  color: #d4ef80;
+  color: rgb(var(--theme-accent-rgb));
 }
 .harvest-field-note {
   position: absolute;
@@ -1011,15 +1004,15 @@
   right: 2rem;
   padding: 1.3rem;
   border-radius: 1rem;
-  background: #d4ef80;
+  background: rgb(var(--theme-accent-rgb));
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: #173d2a;
-  box-shadow: 0 12px 25px #173d2a12;
+  color: var(--theme-on-accent);
+  box-shadow: 0 12px 25px rgb(var(--theme-primary-rgb) / 0.07);
 }
 .harvest-note-icon {
-  border: 1px solid #173d2a25;
+  border: 1px solid rgb(var(--theme-on-accent) / 0.15);
   padding: 0.7rem;
   border-radius: 0.7rem;
 }
@@ -1052,37 +1045,37 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr 1fr;
   padding-block: 2rem;
-  border-top: 1px solid #d8e1cf;
+  border-top: 1px solid rgb(var(--theme-primary-rgb) / 0.12);
   gap: 1rem;
 }
 .harvest-proof > p {
   font-size: 0.85rem;
   line-height: 1.7;
-  color: #627363;
+  color: var(--theme-muted);
 }
 .harvest-proof > p strong {
-  color: #173d2a;
+  color: var(--theme-ink);
 }
 .harvest-proof > div {
-  border-left: 1px solid #d8e1cf;
+  border-left: 1px solid rgb(var(--theme-primary-rgb) / 0.12);
   padding-left: 2rem;
 }
 .harvest-proof > div strong {
   display: block;
   font-size: 2rem;
   letter-spacing: -0.05em;
-  color: #173d2a;
+  color: var(--theme-ink);
 }
 .harvest-proof > div span {
   display: block;
   margin-top: 0.25rem;
   font-size: 0.7rem;
-  color: #627363;
+  color: var(--theme-muted);
 }
 .harvest-product {
   display: block;
   height: 100%;
-  border: 1px solid #dfe6d9;
+  border: 1px solid rgb(var(--theme-primary-rgb) / 0.12);
   background: white;
   border-radius: 1rem;
   overflow: hidden;
@@ -1092,11 +1085,11 @@
 }
 .harvest-product:hover {
   transform: translateY(-5px);
-  box-shadow: 0 18px 40px #173d2a0d;
+  box-shadow: 0 18px 40px rgb(var(--theme-primary-rgb) / 0.05);
 }
 .harvest-product-image {
   position: relative;
-  background: #edf1e9;
+  background: rgb(var(--theme-primary-rgb) / 0.04);
   margin: 0.5rem;
   border-radius: 0.7rem;
   overflow: hidden;
@@ -1113,19 +1106,19 @@
 .harvest-category {
   left: 0.75rem;
   background: white;
-  color: #173d2a;
+  color: var(--theme-ink);
 }
 .harvest-featured {
   right: 0.75rem;
-  background: #d4ef80;
-  color: #173d2a;
+  background: rgb(var(--theme-accent-rgb));
+  color: var(--theme-on-accent);
 }
 .harvest-product-brand {
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #627363;
+  color: var(--theme-muted);
 }
 .harvest-product-bottom {
   display: flex;
@@ -1133,25 +1126,25 @@
   justify-content: space-between;
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #e6ebdf;
+  border-top: 1px solid rgb(var(--theme-primary-rgb) / 0.1);
 }
 .harvest-product-arrow {
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
-  background: #edf2e6;
-  color: #173d2a;
+  background: rgb(var(--theme-primary-rgb) / 0.06);
+  color: var(--theme-ink);
   border-radius: 50%;
   transition: background 0.2s;
 }
 .harvest-product:hover .harvest-product-arrow {
-  background: #d4ef80;
+  background: rgb(var(--theme-accent-rgb));
 }
 .harvest-service {
   position: relative;
   background: white;
-  border: 1px solid #dfe6d9;
+  border: 1px solid rgb(var(--theme-primary-rgb) / 0.12);
   border-radius: 1rem;
   padding: 2rem;
   transition:
@@ -1160,7 +1153,7 @@
 }
 .harvest-service:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 35px #173d2a0c;
+  box-shadow: 0 16px 35px rgb(var(--theme-primary-rgb) / 0.047);
 }
 .harvest-service-icon {
   display: grid;
@@ -1168,8 +1161,8 @@
   height: 56px;
   width: 56px;
   border-radius: 14px;
-  background: #eef4e4;
-  color: #315e34;
+  background: rgb(var(--theme-accent-rgb) / 0.12);
+  color: var(--theme-ink);
   margin-bottom: 2rem;
 }
 .harvest-site footer {
@@ -1178,7 +1171,7 @@
 .harvest-site
   :is(.bg-forest, .bg-primary, .bg-gradient-premium, .bg-gradient-earth)
   :is(.text-primary-300, .text-primary-500) {
-  color: #d1dfcb;
+  color: rgb(var(--theme-primary-800-rgb));
 }
 @media (max-width: 1023px) {
   .harvest-nav {
@@ -1270,8 +1263,8 @@
   }
 }
 .harvest-site nav[aria-label='Mobile bottom navigation'] {
-  background: #fbfcf7f5;
-  border-color: #dfe6d9;
+  background: rgb(251 252 247 / 0.96);
+  border-color: var(--harvest-line);
 }
 
 /* Shared eyebrow label for public section headings (global, works on every page). */

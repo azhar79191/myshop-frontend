@@ -332,7 +332,7 @@ html[lang='ur'] .admin-shell main :is(h1, h2, h3) {
 /* A lighter editorial system shared by every public-facing page. */
 .harvest-site {
   --public-surface: #ffffff;
-  --public-surface-soft: #f7f9f5;
+  --public-surface-soft: rgb(var(--theme-primary-rgb) / 0.025);
   --public-border: rgb(var(--theme-primary-rgb) / 0.13);
   background: var(--public-surface);
   color: var(--theme-ink);
@@ -455,7 +455,7 @@ html[lang='ur'] .admin-shell main :is(h1, h2, h3) {
   box-shadow: 0 3px 14px rgb(var(--theme-primary-rgb) / 0.045);
 }
 .harvest-site .harvest-product-image {
-  background: #f2f5ef;
+  background: rgb(var(--theme-primary-rgb) / 0.04);
 }
 .harvest-site .harvest-product-bottom {
   border-top-color: var(--public-border);

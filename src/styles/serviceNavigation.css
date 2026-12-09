@@ -35,11 +35,27 @@
     border-color 180ms ease;
 }
 
+/* Only show the toggle's own underline when hovered/focused in isolation.
+   When the Services link is already active (is-current), the link itself
+   carries the underline — the toggle should just change colour, not add a
+   second underline. */
 .harvest-service-menu-toggle:hover,
-.harvest-service-menu-toggle:focus-visible,
-.harvest-service-menu-toggle[aria-expanded='true'] {
+.harvest-service-menu-toggle:focus-visible {
+  color: var(--theme-ink);
+}
+
+/* When the menu is open AND the page is NOT on /services, show the underline
+   on the toggle so the pair still looks active together. */
+.harvest-service-menu:not(:has(.is-current)) .harvest-service-menu-toggle[aria-expanded='true'] {
   color: var(--theme-ink);
   border-bottom-color: currentColor;
+}
+
+/* When the Services link is already underlined (is-current), keep the toggle
+   colour in sync but suppress its own underline to avoid the double line. */
+.harvest-service-menu:has(.is-current) .harvest-service-menu-toggle {
+  color: var(--theme-ink);
+  border-bottom-color: transparent;
 }
 
 .harvest-service-menu-toggle:focus-visible,
@@ -258,28 +274,29 @@
 }
 
 /* ─── Mobile quote badge ──────────────────────────────────────────────────── */
-.mobile-bottom-nav-quote {
-  position: relative;
-}
-
+/* The quote tab inherits all styles from the nav's generic link rules.       */
+/* We only need to position the badge dot on top of the icon.                 */
 .mobile-quote-icon-wrap {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mobile-quote-badge {
   position: absolute;
-  top: -5px;
-  inset-inline-end: -7px;
+  top: -4px;
+  inset-inline-end: -6px;
   display: grid;
   place-items: center;
-  min-width: 1.1rem;
-  height: 1.1rem;
-  padding-inline: 0.2rem;
+  min-width: 1rem;
+  height: 1rem;
+  padding-inline: 0.15rem;
   border-radius: 999px;
+  border: 1.5px solid #fbfcf7;
   background: #173d2a;
   color: #d4ef80;
-  font-size: 0.55rem;
+  font-size: 0.5rem;
   font-weight: 800;
   line-height: 1;
   pointer-events: none;

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Home, Box, Settings, Mail, ClipboardList, MoreHorizontal } from 'lucide-react'
+import { Home, Box, Settings, Mail, ClipboardList, MoreHorizontal, Info, Tags, Images } from 'lucide-react'
 import { Localized, T } from '../../i18n/Language'
 import { Link, useLocation } from '../../routing/localizedRouter'
 import { useQuote } from '../../contexts/QuoteContext'
 import Modal from '../ui/Modal'
-import { Info, Tags, Images } from 'lucide-react'
 
 const mainItems = [
   { name: 'Home', path: '/', icon: Home },
@@ -70,7 +69,6 @@ export default function MobileBottomNav() {
           </Link>
         ))}
 
-        {/* Quote tab with badge */}
         <Link
           to="/quote"
           aria-label={`Quote (${quoteCount})`}

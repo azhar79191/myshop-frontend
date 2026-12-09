@@ -3,7 +3,7 @@ import { Localized } from '../../i18n/Language'
 import { LanguageSwitch, T } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '../../routing/localizedRouter'
-import { ArrowUpRight, Search, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import { getServiceEntries, groupServiceEntries } from '../../utils/servicePages'
 import { getServiceIcon } from '../../data/serviceIcons'
@@ -212,14 +212,6 @@ const Navbar = () => {
 
         <div className="harvest-nav-actions flex items-center gap-3">
           <LanguageSwitch />
-          <Localized
-            as={Link}
-            to="/products"
-            aria-label="Search products"
-            className="harvest-nav-search"
-          >
-            <Search size={20} />
-          </Localized>
           <Link to="/contact" className="harvest-button hidden sm:inline-flex">
             <T>Let's talk</T>
             <ArrowUpRight size={17} />
