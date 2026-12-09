@@ -81,3 +81,12 @@ test('public pages share the airy header and responsive editorial service grid',
   assert.match(stylesheet, /@media \(prefers-reduced-motion: reduce\)/)
   assert.match(stylesheet, /@media \(max-width: 767px\)/)
 })
+
+test('public icon and text hover motion respects reduced-motion preferences', async () => {
+  const stylesheet = await readSource('../src/styles/globals.css')
+  assert.match(stylesheet, /prefers-reduced-motion: no-preference/)
+  assert.match(stylesheet, /\.service-book-link[\s\S]*?svg/)
+  assert.match(stylesheet, /\.page-guidance-link[\s\S]*?svg/)
+  assert.match(stylesheet, /:is\(:hover, :focus-within\)[\s\S]*?h3/)
+  assert.match(stylesheet, /@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\)/)
+})

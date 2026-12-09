@@ -1286,7 +1286,6 @@
   color: var(--theme-accent-ink);
 }
 
-
 /* Contrast-safe text roles, independent of decorative palette shades. */
 :root {
   --theme-ink: #173d2a;
@@ -1760,4 +1759,92 @@
 :is(.admin-shell, .harvest-site) label:has(input[type='file']) {
   min-width: 0;
   max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .harvest-site
+    :is(
+      .service-book-link,
+      .page-guidance-link,
+      .brand-catalog-action,
+      .footer-links a,
+      .harvest-nav-link
+    ) {
+    transition:
+      color 180ms ease,
+      translate 180ms ease,
+      text-decoration-color 180ms ease;
+  }
+  .harvest-site
+    :is(
+      .service-book-link,
+      .page-guidance-link,
+      .brand-catalog-action,
+      .footer-links a,
+      .harvest-nav-link
+    )
+    svg {
+    transition:
+      translate 220ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      rotate 220ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      scale 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .harvest-site
+    :is(.harvest-service h3, .harvest-product h3, .service-feature h3, .farm-category h3) {
+    transition:
+      color 180ms ease,
+      translate 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .harvest-site
+    :is(
+      .service-book-link,
+      .page-guidance-link,
+      .brand-catalog-action,
+      .footer-links a,
+      .harvest-nav-link
+    ):is(:hover, :focus-visible) {
+    color: var(--theme-accent-ink);
+  }
+  .harvest-site
+    :is(.service-book-link, .page-guidance-link, .brand-catalog-action, .footer-links a):is(
+      :hover,
+      :focus-visible
+    )
+    svg {
+    translate: 0.2rem 0;
+  }
+  .harvest-site
+    :is(
+      .harvest-service,
+      .harvest-product,
+      .service-feature,
+      .farm-category,
+      .workflow-card,
+      .card-premium
+    ):is(:hover, :focus-within)
+    :is(.harvest-service-icon svg, .harvest-product-arrow svg, .service-feature-icon svg) {
+    scale: 1.06;
+  }
+  .harvest-site
+    :is(.harvest-service, .harvest-product, .service-feature, .farm-category):is(
+      :hover,
+      :focus-within
+    )
+    h3 {
+    color: var(--theme-accent-ink);
+    translate: 0.15rem 0;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[dir='rtl']
+    .harvest-site
+    :is(.service-book-link, .page-guidance-link, .brand-catalog-action, .footer-links a):is(
+      :hover,
+      :focus-visible
+    )
+    svg {
+    translate: -0.2rem 0;
+  }
 }
