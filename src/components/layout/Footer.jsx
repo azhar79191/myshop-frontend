@@ -166,7 +166,7 @@ const Footer = () => {
             <h4 className="mb-4 text-lg font-bold text-gold-200">
               <T>Brands</T>
             </h4>
-            <ul className="space-y-2.5">
+            <ul>
               <T>
                 {brandLinks.map((link) => (
                   <li key={link.name}>

@@ -42,8 +42,13 @@ test('footer quick links stay stacked and the brand heading sits above its links
     readSource('../src/styles/footer.css'),
   ])
   const css = postcss.parse(stylesheet)
+  const brandsMarkup = footer.slice(
+    footer.indexOf('<div className="footer-links footer-brands">'),
+    footer.indexOf('<div className="footer-contact">'),
+  )
   assert.match(footer, /<div className="footer-links">\s*<h4[^>]*>\s*<T>Quick Links<\/T>/)
   assert.match(footer, /<div className="footer-links footer-brands">\s*<h4[^>]*>\s*<T>Brands<\/T>/)
+  assert.match(brandsMarkup, /<ul>\s*<T>/)
   const brands = css.nodes.find(
     (node) => node.type === 'rule' && node.selector === '.site-footer .footer-brands',
   )
@@ -52,6 +57,7 @@ test('footer quick links stay stacked and the brand heading sits above its links
   )
   assert.equal(brands.nodes.find(({ prop }) => prop === 'display').value, 'block')
   assert.equal(brandList.nodes.find(({ prop }) => prop === 'display').value, 'flex')
+  assert.equal(brandList.nodes.find(({ prop }) => prop === 'align-items').value, 'center')
 })
 
 test('related-page links look clickable before interaction and refine on focus or hover', async () => {
