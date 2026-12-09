@@ -11,7 +11,7 @@ export const APP_TAGLINE =
 export const CONTACT = {
   whatsapp: import.meta.env?.VITE_WHATSAPP_NUMBER || '923001331616',
   phone: import.meta.env?.VITE_PHONE_NUMBER || '+923001331616',
-  email: import.meta.env?.VITE_EMAIL || 'zafarwattoo@gmail.com',
+  email: import.meta.env?.VITE_EMAIL || '',
   address: import.meta.env?.VITE_ADDRESS || 'Behramka Hithar Tehsil Minchinabad, Punjab, Pakistan',
   googleMapsEmbed: import.meta.env?.VITE_GOOGLE_MAPS_EMBED || '',
   googleMaps: import.meta.env?.VITE_GOOGLE_MAPS_URL || 'https://maps.app.goo.gl/fQ84ruXiC83vPDm1A',
@@ -19,9 +19,9 @@ export const CONTACT = {
 
 // Social media links
 export const SOCIAL = {
-  facebook: 'https://www.facebook.com/profile.php?id=100012235385727',
-  instagram: 'https://www.instagram.com/muhammadzafarwattoo/',
-  youtube: 'https://youtube.com/bismillahspraycenter',
+  facebook: import.meta.env?.VITE_FACEBOOK_URL || '',
+  instagram: import.meta.env?.VITE_INSTAGRAM_URL || '',
+  youtube: import.meta.env?.VITE_YOUTUBE_URL || '',
 }
 
 // Business hours

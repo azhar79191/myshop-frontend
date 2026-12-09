@@ -106,6 +106,9 @@ export const seedsCategorySchema = generateCategoryProductSchema(
 )
 
 // Organization schema (for all pages)
+// NOTE: Contact details here are publicly listed business information.
+// Personal email addresses and social profile URLs must NOT be hardcoded —
+// they are sourced from site settings (structuredData in seoMetadata.js).
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -116,7 +119,6 @@ export const organizationSchema = {
   logo: `${SITE_URL}/favicon-512x512.png`,
   description: 'Leading agricultural products supplier in Bahawalnagar district, Pakistan.',
   telephone: '+923001331616',
-  email: 'zafarwattoo@gmail.com',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Behramka Hithar, Tehsil Minchinabad',
@@ -130,11 +132,6 @@ export const organizationSchema = {
     latitude: '30.225935',
     longitude: '73.515619',
   },
-  sameAs: [
-    'https://www.facebook.com/profile.php?id=100012235385727',
-    'https://www.instagram.com/muhammadzafarwattoo/',
-    'https://wa.me/923001331616',
-  ],
 }
 
 // Website schema

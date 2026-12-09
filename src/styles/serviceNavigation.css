@@ -60,7 +60,7 @@
 
 .harvest-service-menu-toggle:focus-visible,
 .harvest-mega-menu a:focus-visible {
-  outline: 3px solid #d4ef80;
+  outline: 3px solid rgb(var(--theme-accent-rgb));
   outline-offset: 3px;
 }
 
@@ -89,11 +89,11 @@
   max-height: min(72vh, 44rem);
   overflow: auto;
   padding: 1.75rem 1.75rem 1.5rem;
-  border: 1px solid #dfe6d9;
+  border: 1px solid rgb(var(--theme-primary-rgb) / 0.1);
   border-top: 0;
   border-radius: 0 0 1.25rem 1.25rem;
   background: #fff;
-  box-shadow: 0 24px 60px #102e1d24;
+  box-shadow: 0 24px 60px rgb(var(--theme-primary-rgb) / 0.14);
 }
 
 .harvest-mega-menu-heading {
@@ -102,7 +102,7 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e6ebdf;
+  border-bottom: 1px solid rgb(var(--theme-primary-rgb) / 0.08);
 }
 
 .harvest-mega-menu-heading .farm-eyebrow {
@@ -112,7 +112,7 @@
 .harvest-mega-menu-heading h2 {
   max-width: 32rem;
   margin: 0;
-  color: #173d2a;
+  color: var(--theme-ink);
   font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   font-weight: 750;
   line-height: 1.35;
@@ -124,18 +124,18 @@
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
-  color: #173d2a;
+  color: var(--theme-ink);
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: #b7c5ad;
+  text-decoration-color: rgb(var(--theme-primary-rgb) / 0.25);
   text-underline-offset: 0.25rem;
   white-space: nowrap;
 }
 
 .harvest-mega-all-link:hover,
 .harvest-mega-all-link:focus-visible {
-  color: #7a5908;
+  color: var(--theme-accent-ink);
   text-decoration-color: currentColor;
 }
 
@@ -148,7 +148,7 @@
 
 .harvest-mega-group h3 {
   margin: 0 0 0.75rem;
-  color: #657766;
+  color: var(--theme-muted);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -169,7 +169,7 @@
   padding: 0.5rem 0.6rem;
   border: 1px solid transparent;
   border-radius: 0.75rem;
-  color: #173d2a;
+  color: var(--theme-ink);
   text-decoration: none;
   transition:
     border-color 180ms ease,
@@ -180,8 +180,8 @@
 .harvest-mega-service-link:hover,
 .harvest-mega-service-link:focus-visible {
   transform: translateY(-1px);
-  border-color: #dfe6d9;
-  background: #f5f8f0;
+  border-color: rgb(var(--theme-primary-rgb) / 0.1);
+  background: rgb(var(--theme-primary-rgb) / 0.03);
 }
 
 .harvest-mega-service-icon {
@@ -190,8 +190,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.6rem;
-  background: #eef4e4;
-  color: #315e34;
+  background: rgb(var(--theme-accent-rgb) / 0.12);
+  color: var(--theme-ink);
   flex-shrink: 0;
 }
 
@@ -208,7 +208,7 @@
 
 .harvest-mega-service-copy strong {
   overflow: hidden;
-  color: #173d2a;
+  color: var(--theme-ink);
   font-size: 0.82rem;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -219,7 +219,7 @@
 .harvest-mega-service-copy > span {
   display: -webkit-box;
   overflow: hidden;
-  color: #68786a;
+  color: var(--theme-muted);
   font-size: 0.7rem;
   line-height: 1.5;
   -webkit-box-orient: vertical;
@@ -227,7 +227,7 @@
 }
 
 .harvest-mega-service-arrow {
-  color: #89978a;
+  color: var(--theme-muted);
   transition:
     color 180ms ease,
     transform 180ms ease;
@@ -236,12 +236,12 @@
 .harvest-mega-service-link:hover .harvest-mega-service-arrow,
 .harvest-mega-service-link:focus-visible .harvest-mega-service-arrow {
   transform: translate(2px, -2px);
-  color: #7a5908;
+  color: var(--theme-accent-ink);
 }
 
 .harvest-mega-empty {
   margin: 1.25rem 0 0;
-  color: #68786a;
+  color: var(--theme-muted);
 }
 
 /* ─── Service card title link ─────────────────────────────────────────────── */
@@ -257,14 +257,14 @@
 .service-card-title-link svg {
   flex: 0 0 auto;
   margin-top: 0.25rem;
-  color: #98751d;
+  color: var(--theme-accent-ink);
   transition: transform 180ms ease;
 }
 
 .service-card-title-link:hover,
 .service-card-title-link:focus-visible {
   text-decoration: underline;
-  text-decoration-color: #b7c5ad;
+  text-decoration-color: rgb(var(--theme-primary-rgb) / 0.25);
   text-underline-offset: 0.2rem;
 }
 
@@ -293,9 +293,9 @@
   height: 1rem;
   padding-inline: 0.15rem;
   border-radius: 999px;
-  border: 1.5px solid #fbfcf7;
-  background: #173d2a;
-  color: #d4ef80;
+  border: 1.5px solid rgb(var(--theme-primary-rgb) / 0.06);
+  background: rgb(var(--theme-primary-rgb));
+  color: rgb(var(--theme-accent-rgb));
   font-size: 0.5rem;
   font-weight: 800;
   line-height: 1;
