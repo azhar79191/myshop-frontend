@@ -9,6 +9,23 @@ export default {
   'Price: low to high': 'قیمت کم سے زیادہ',
   'Price: high to low': 'قیمت زیادہ سے کم',
   'Could not load media.': 'میڈیا لوڈ نہیں ہوسکا۔',
+  'Could not load this content. Check your connection and try again.':
+    'یہ مواد لوڈ نہیں ہوسکا۔ اپنا انٹرنیٹ کنکشن چیک کرکے دوبارہ کوشش کریں۔',
+  'Could not load FAQs. Check your connection and try again.':
+    'اکثر پوچھے گئے سوالات لوڈ نہیں ہوسکے۔ اپنا انٹرنیٹ کنکشن چیک کرکے دوبارہ کوشش کریں۔',
+  'Could not load brands. Check your connection and try again.':
+    'برانڈز لوڈ نہیں ہوسکے۔ اپنا انٹرنیٹ کنکشن چیک کرکے دوبارہ کوشش کریں۔',
+  'Could not load products. Check your connection and try again.':
+    'مصنوعات لوڈ نہیں ہوسکیں۔ اپنا انٹرنیٹ کنکشن چیک کرکے دوبارہ کوشش کریں۔',
+  'Could not refresh products. Showing the last results.':
+    'مصنوعات کی تازہ فہرست حاصل نہیں ہوسکی۔ پچھلے نتائج دکھائے جارہے ہیں۔',
+  'Could not refresh FAQs. Showing the last answers.':
+    'سوالات کی تازہ فہرست حاصل نہیں ہوسکی۔ پچھلے جوابات دکھائے جارہے ہیں۔',
+  'Could not refresh brands. Showing the last results.':
+    'برانڈز کی تازہ فہرست حاصل نہیں ہوسکی۔ پچھلے نتائج دکھائے جارہے ہیں۔',
+  'Updating products…': 'مصنوعات کی فہرست تازہ ہورہی ہے…',
+  'Updating FAQs…': 'سوالات تازہ ہورہے ہیں…',
+  'Retrying…': 'دوبارہ کوشش ہورہی ہے…',
   'Load more media': 'مزید میڈیا دیکھیں',
   'Loading media…': 'میڈیا لوڈ ہو رہا ہے…',
   'Could not load more media.': 'مزید میڈیا لوڈ نہیں ہوسکا۔',

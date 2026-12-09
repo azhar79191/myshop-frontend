@@ -4,10 +4,17 @@ import { Link } from '../../../routing/localizedRouter'
 import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import ProductCard from '../../../components/cards/ProductCard'
-import { useCatalogData } from '../../../contexts/DataContext'
+import { useCatalogData, useDataActions } from '../../../contexts/DataContext'
 import { ProductGridSkeleton } from '../../../components/ui/ProductCardSkeleton'
+import ResourceError from '../../../components/common/ResourceError'
 const FeaturedProducts = memo(() => {
-  const { featuredProducts, loading: primaryLoading, resourceLoading } = useCatalogData()
+  const {
+    featuredProducts,
+    loading: primaryLoading,
+    resourceLoading,
+    resourceErrors,
+  } = useCatalogData()
+  const { refreshData } = useDataActions()
   const loading = resourceLoading.featuredProducts ?? primaryLoading
   return (
     <section className="section-padding bg-cream">
@@ -42,9 +49,25 @@ const FeaturedProducts = memo(() => {
         </motion.div>
 
         <T>
-          {loading ? (
+          {resourceErrors.featuredProducts && (
+            <ResourceError
+              message={
+                featuredProducts.length
+                  ? 'Could not refresh products. Showing the last results.'
+                  : 'Could not load products. Check your connection and try again.'
+              }
+              onRetry={() => refreshData('featuredProducts')}
+              loading={loading}
+            />
+          )}
+          {loading && featuredProducts.length > 0 && (
+            <p className="mb-4 text-sm text-primary-500" role="status">
+              <T>Updating products…</T>
+            </p>
+          )}
+          {loading && featuredProducts.length === 0 ? (
             <ProductGridSkeleton count={6} />
-          ) : (
+          ) : featuredProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <T>
                 {featuredProducts.map((product, index) => (
@@ -52,7 +75,7 @@ const FeaturedProducts = memo(() => {
                 ))}
               </T>
             </div>
-          )}
+          ) : null}
         </T>
 
         <div className="text-center mt-12">

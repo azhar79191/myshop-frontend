@@ -175,13 +175,14 @@ test('the retirement worker skips waiting, cleans PWA caches, and unregisters it
 })
 
 test('the shipped site has no PWA manifest or app service-worker registration', async () => {
-  const [entry, main, app, documentHook, config, vercel] = await Promise.all([
+  const [entry, main, app, documentHook, config, vercel, translations] = await Promise.all([
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
     readFile(new URL('../src/main.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/hooks/useSiteDocument.js', import.meta.url), 'utf8'),
     readFile(new URL('../vite.config.js', import.meta.url), 'utf8'),
     readFile(new URL('../vercel.json', import.meta.url), 'utf8'),
+    readFile(new URL('../src/i18n/urAudit.js', import.meta.url), 'utf8'),
   ])
   assert.doesNotMatch(entry, /rel=["']manifest["']/)
   assert.match(entry, /legacy-service-worker-cleanup\.js/)
@@ -189,6 +190,10 @@ test('the shipped site has no PWA manifest or app service-worker registration', 
   assert.doesNotMatch(documentHook, /manifest|createObjectURL|application\/manifest/i)
   assert.match(documentHook, /meta\[name="theme-color"\]/)
   assert.doesNotMatch(config, /VitePWA|vite-plugin-pwa|workbox/i)
+  assert.doesNotMatch(
+    translations,
+    /A new website version is available|Reload when ready|Updating website\.\.\./,
+  )
   assert.match(vercel, /"source": "\/sw\.js"[\s\S]*?"no-cache, no-store, must-revalidate"/)
   await assert.rejects(readFile(new URL('../public/manifest.json', import.meta.url)), {
     code: 'ENOENT',

@@ -6,13 +6,14 @@ import { useFAQs } from '../../hooks/useFAQs'
 import FAQHero from './components/FAQHero'
 import FAQCategories from './components/FAQCategories'
 import FAQList from './components/FAQList'
+import ResourceError from '../../components/common/ResourceError'
 const FAQ = () => {
   const { t } = useLanguage()
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
 
   // Use preloaded data from DataContext - instant loading!
-  const { faqs, categories, loading } = useFAQs()
+  const { faqs, categories, loading, error, refreshFAQs } = useFAQs()
   const allCategories = ['All', ...categories]
   const filteredFAQs = faqs.filter((faq) => {
     const matchesCategory = activeCategory === 'All' || faq.category === activeCategory
@@ -60,7 +61,20 @@ const FAQ = () => {
             activeCategory={activeCategory}
             setActiveCategory={setActiveCategory}
           />
-          <FAQList loading={loading} filteredFAQs={filteredFAQs} clearFilters={clearFilters} />
+          {error && filteredFAQs.length > 0 && (
+            <ResourceError
+              message="Could not refresh FAQs. Showing the last answers."
+              onRetry={refreshFAQs}
+              loading={loading}
+            />
+          )}
+          <FAQList
+            loading={loading}
+            error={error}
+            onRetry={refreshFAQs}
+            filteredFAQs={filteredFAQs}
+            clearFilters={clearFilters}
+          />
         </div>
       </section>
     </>

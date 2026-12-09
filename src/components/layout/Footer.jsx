@@ -120,7 +120,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="footer-links footer-brands">
+          <div className="footer-links">
             <h4 className="mb-4 text-lg font-bold text-gold-200">
               <T>Quick Links</T>
             </h4>
@@ -162,7 +162,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="footer-links footer-brands">
             <h4 className="mb-4 text-lg font-bold text-gold-200">
               <T>Brands</T>
             </h4>

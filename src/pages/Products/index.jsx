@@ -44,6 +44,7 @@ const Products = () => {
     error,
     pagination,
     filters,
+    fetchProducts,
   } = useProducts(urlFilters, {
     filters: urlFilters,
   })
@@ -188,6 +189,8 @@ const Products = () => {
                 products={products}
                 loading={loading}
                 error={error}
+                onRetry={fetchProducts}
+                hasCurrentResults={resolvedFilterKey === JSON.stringify(filters)}
                 viewMode={viewMode}
                 clearSearch={clearSearch}
                 suggestions={suggestions}

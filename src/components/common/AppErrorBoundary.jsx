@@ -4,7 +4,14 @@ import { Component } from 'react'
 class AppErrorBoundary extends Component {
   constructor(props) {
     super(props)
-    this.state = { hasError: false }
+    this.state = { hasError: false, resetKey: props.resetKey }
+  }
+
+  static getDerivedStateFromProps(props, state) {
+    if (props.resetKey !== state.resetKey) {
+      return { hasError: false, resetKey: props.resetKey }
+    }
+    return null
   }
 
   static getDerivedStateFromError() {
@@ -24,7 +31,10 @@ class AppErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <section className="min-h-screen bg-surface flex items-center justify-center px-4">
+        <section
+          className="min-h-screen bg-surface flex items-center justify-center px-4"
+          role="alert"
+        >
           <div className="max-w-lg w-full bg-white rounded-2xl shadow-card p-8 text-center">
             <h1 className="text-3xl font-display font-bold text-primary mb-4">
               <T>Something went wrong</T>

@@ -3,8 +3,9 @@ import { memo } from 'react'
 import { FaQuestionCircle } from 'react-icons/fa'
 import FAQItem from '../../../components/ui/FAQItem'
 import { SkeletonText } from '../../../components/loaders/SkeletonLoader'
-const FAQList = memo(({ loading, filteredFAQs, clearFilters }) => {
-  if (loading) {
+import ResourceError from '../../../components/common/ResourceError'
+const FAQList = memo(({ loading, error, onRetry, filteredFAQs, clearFilters }) => {
+  if (loading && filteredFAQs.length === 0) {
     return (
       <div className="max-w-3xl mx-auto space-y-4">
         <T>
@@ -17,6 +18,15 @@ const FAQList = memo(({ loading, filteredFAQs, clearFilters }) => {
           ))}
         </T>
       </div>
+    )
+  }
+  if (error && filteredFAQs.length === 0) {
+    return (
+      <ResourceError
+        message="Could not load FAQs. Check your connection and try again."
+        onRetry={onRetry}
+        loading={loading}
+      />
     )
   }
   if (filteredFAQs.length === 0) {
@@ -33,13 +43,20 @@ const FAQList = memo(({ loading, filteredFAQs, clearFilters }) => {
     )
   }
   return (
-    <div className="max-w-3xl mx-auto space-y-4">
-      <T>
-        {filteredFAQs.map((faq) => (
-          <FAQItem key={faq._id} faq={faq} />
-        ))}
-      </T>
-    </div>
+    <>
+      {loading && (
+        <p className="mx-auto mb-4 max-w-3xl text-sm text-primary-500" role="status">
+          <T>Updating FAQs…</T>
+        </p>
+      )}
+      <div className="max-w-3xl mx-auto space-y-4">
+        <T>
+          {filteredFAQs.map((faq) => (
+            <FAQItem key={faq._id} faq={faq} />
+          ))}
+        </T>
+      </div>
+    </>
   )
 })
 FAQList.displayName = 'FAQList'

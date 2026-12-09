@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { build } from 'esbuild'
 import { createRequire } from 'node:module'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -25,6 +26,7 @@ const bundle = await build({
     export { default as SettingsActions } from './src/components/admin/SettingsActions.jsx';
     export { default as PageHeader } from './src/components/layout/PageHeader.jsx';
     export { default as Pagination } from './src/pages/Products/components/Pagination.jsx';
+    export { default as AppErrorBoundary } from './src/components/common/AppErrorBoundary.jsx';
   `,
     resolveDir: root,
     loader: 'jsx',
@@ -236,6 +238,94 @@ test('empty catalog results offer explicit spelling suggestions without changing
     error: null,
     suggestions: ['wheat seed'],
     onSuggestion: () => {},
+  })
+
+  test('catalog failures offer retry while preserving matching results during refresh', () => {
+    const product = {
+      _id: 'wheat-seed',
+      name: 'Wheat seed',
+      category: 'Seeds',
+      description: 'Certified wheat seed',
+      sizes: [],
+    }
+    const staleResults = render(screens.ProductsGrid, {
+      products: [product],
+      loading: true,
+      error: null,
+      onRetry() {},
+      hasCurrentResults: true,
+      viewMode: 'grid',
+      clearSearch() {},
+    })
+    assert.match(staleResults, /Wheat seed/)
+    assert.match(staleResults, /Updating products/)
+    const failedRefresh = render(screens.ProductsGrid, {
+      products: [product],
+      loading: false,
+      error: 'Network error. Please check your internet connection.',
+      onRetry() {},
+      hasCurrentResults: true,
+      viewMode: 'grid',
+      clearSearch() {},
+    })
+    assert.match(failedRefresh, /Wheat seed/)
+    assert.match(failedRefresh, /Showing the last results/)
+    assert.match(failedRefresh, /role="alert"/)
+    assert.match(failedRefresh, />Retry</)
+  })
+
+  test('catalog does not show results for a different filter while its request is pending', () => {
+    const html = render(screens.ProductsGrid, {
+      products: [{ _id: 'old', name: 'Old filtered result' }],
+      loading: false,
+      error: null,
+      hasCurrentResults: false,
+      viewMode: 'grid',
+      clearSearch() {},
+    })
+    assert.doesNotMatch(html, /Old filtered result/)
+  })
+
+  test('a failed filtered search shows recovery instead of stale results or endless loading', () => {
+    const html = render(screens.ProductsGrid, {
+      products: [{ _id: 'old', name: 'Old filtered result' }],
+      loading: false,
+      error: 'Network error. Please check your internet connection.',
+      hasCurrentResults: false,
+      viewMode: 'grid',
+      clearSearch() {},
+      onRetry() {},
+    })
+    assert.match(html, /role="alert"/)
+    assert.match(html, />Retry</)
+    assert.doesNotMatch(html, /Old filtered result/)
+  })
+
+  test('route changes reset a captured error so navigation can recover without a full reload', () => {
+    const boundary = screens.AppErrorBoundary
+    assert.deepEqual(
+      boundary.getDerivedStateFromProps(
+        { resetKey: '/contact' },
+        { hasError: true, resetKey: '/products' },
+      ),
+      { hasError: false, resetKey: '/contact' },
+    )
+    assert.equal(
+      boundary.getDerivedStateFromProps(
+        { resetKey: '/products' },
+        { hasError: true, resetKey: '/products' },
+      ),
+      null,
+    )
+  })
+
+  test('the app scopes error recovery to the current route', async () => {
+    const [app, main] = await Promise.all([
+      readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
+      readFile(new URL('../src/main.jsx', import.meta.url), 'utf8'),
+    ])
+    assert.match(app, /<AppErrorBoundary resetKey=/)
+    assert.match(main, /<AppErrorBoundary resetKey=/)
   })
   assert.match(html, /Try a similar search/)
   assert.match(html, /wheat seed/)

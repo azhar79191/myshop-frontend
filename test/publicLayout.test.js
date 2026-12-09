@@ -35,3 +35,9 @@ test('public routes share a centered, responsive page-guidance layout', async ()
     'repeat(2, minmax(0, 1fr))',
   )
 })
+
+test('footer quick links stay stacked while the brand strip uses its horizontal layout', async () => {
+  const footer = await readSource('../src/components/layout/Footer.jsx')
+  assert.match(footer, /<div className="footer-links">\s*<h4[^>]*>\s*<T>Quick Links<\/T>/)
+  assert.match(footer, /<div className="footer-links footer-brands">\s*<h4[^>]*>\s*<T>Brands<\/T>/)
+})

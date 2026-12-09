@@ -2,7 +2,7 @@ import { LanguageProvider } from './i18n/Language'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { HelmetProvider } from 'react-helmet-async'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider, useLocation } from 'react-router-dom'
 import App from './App.jsx'
 import AppErrorBoundary from './components/common/AppErrorBoundary.jsx'
 import { DataProvider } from './contexts/DataContext.jsx'
@@ -34,6 +34,20 @@ const initialPage =
 
 let stopKeepAlive = null
 
+const RootApp = () => {
+  const { pathname, search } = useLocation()
+  return (
+    <AppErrorBoundary resetKey={`${pathname}${search}`}>
+      <DataProvider>
+        <LanguageProvider>
+          <App initialPage={initialPage} />
+          <AsyncToastProvider />
+        </LanguageProvider>
+      </DataProvider>
+    </AppErrorBoundary>
+  )
+}
+
 const initializeKeepAlive = () => {
   if (import.meta.env.DEV) return
 
@@ -58,16 +72,7 @@ const router = createBrowserRouter(
   [
     {
       path: '*',
-      element: (
-        <AppErrorBoundary>
-          <DataProvider>
-            <LanguageProvider>
-              <App initialPage={initialPage} />
-              <AsyncToastProvider />
-            </LanguageProvider>
-          </DataProvider>
-        </AppErrorBoundary>
-      ),
+      element: <RootApp />,
     },
   ],
   { future: { v7_relativeSplatPath: true } },

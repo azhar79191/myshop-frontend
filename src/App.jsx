@@ -20,7 +20,7 @@ function App({ initialPage }) {
       <LoadingScreen label="Loading page content..." />
     )
   return (
-    <AppErrorBoundary>
+    <AppErrorBoundary resetKey={`${pathname}${search}`}>
       <Suspense fallback={null}>
         <GoogleAnalytics />
         <ScrollToTop />

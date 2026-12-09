@@ -1,10 +1,4 @@
 export default {
-  'A new website version is available.': 'ویب سائٹ کا نیا ورژن دستیاب ہے۔',
-  'Finish or save your form before reloading.':
-    'صفحہ دوبارہ کھولنے سے پہلے فارم مکمل یا محفوظ کریں۔',
-  'Reload when ready': 'تیار ہوں تو صفحہ دوبارہ کھولیں',
-  'Updating website...': 'ویب سائٹ اپ ڈیٹ ہورہی ہے۔۔۔',
-  Later: 'بعد میں',
   'Business identity, policies and search visibility':
     'کاروباری شناخت، پالیسیاں اور سرچ میں موجودگی',
   'Publish only confirmed public business details. Leave unknown fields blank. These settings appear on the website and in search metadata. Notification recipients belong in Integrations.':
