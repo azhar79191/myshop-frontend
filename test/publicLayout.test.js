@@ -36,10 +36,22 @@ test('public routes share a centered, responsive page-guidance layout', async ()
   )
 })
 
-test('footer quick links stay stacked while the brand strip uses its horizontal layout', async () => {
-  const footer = await readSource('../src/components/layout/Footer.jsx')
+test('footer quick links stay stacked and the brand heading sits above its links', async () => {
+  const [footer, stylesheet] = await Promise.all([
+    readSource('../src/components/layout/Footer.jsx'),
+    readSource('../src/styles/footer.css'),
+  ])
+  const css = postcss.parse(stylesheet)
   assert.match(footer, /<div className="footer-links">\s*<h4[^>]*>\s*<T>Quick Links<\/T>/)
   assert.match(footer, /<div className="footer-links footer-brands">\s*<h4[^>]*>\s*<T>Brands<\/T>/)
+  const brands = css.nodes.find(
+    (node) => node.type === 'rule' && node.selector === '.site-footer .footer-brands',
+  )
+  const brandList = css.nodes.find(
+    (node) => node.type === 'rule' && node.selector === '.site-footer .footer-brands ul',
+  )
+  assert.equal(brands.nodes.find(({ prop }) => prop === 'display').value, 'block')
+  assert.equal(brandList.nodes.find(({ prop }) => prop === 'display').value, 'flex')
 })
 
 test('related-page links reveal a directional icon on hover and keyboard focus', async () => {
