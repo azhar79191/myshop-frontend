@@ -5,6 +5,7 @@ import { useSiteSettings } from '../../hooks/useSiteSettings'
 import { pageGuidance, guidanceLinks } from '../../utils/pageGuidance'
 import { unlocalizedPath } from '../../utils/localePaths'
 import { contentText } from '../../utils/siteContent'
+import { ArrowUpRight } from 'lucide-react'
 
 export default function PageGuidance() {
   const { pathname } = useLocation()
@@ -25,8 +26,9 @@ export default function PageGuidance() {
         {guidanceLinks
           .filter(([url]) => url !== path)
           .map(([url, label]) => (
-            <Link key={url} to={url}>
-              {contentText(label, locale, settings)}
+            <Link key={url} to={url} className="page-guidance-link">
+              <span>{contentText(label, locale, settings)}</span>
+              <ArrowUpRight className="page-guidance-link-icon" size={17} aria-hidden="true" />
             </Link>
           ))}
       </nav>

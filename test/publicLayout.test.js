@@ -41,3 +41,15 @@ test('footer quick links stay stacked while the brand strip uses its horizontal 
   assert.match(footer, /<div className="footer-links">\s*<h4[^>]*>\s*<T>Quick Links<\/T>/)
   assert.match(footer, /<div className="footer-links footer-brands">\s*<h4[^>]*>\s*<T>Brands<\/T>/)
 })
+
+test('related-page links reveal a directional icon on hover and keyboard focus', async () => {
+  const [component, stylesheet] = await Promise.all([
+    readSource('../src/components/common/PageGuidance.jsx'),
+    readSource('../src/styles/searchReadiness.css'),
+  ])
+  assert.match(component, /className="page-guidance-link"/)
+  assert.match(component, /page-guidance-link-icon/)
+  assert.match(stylesheet, /\.page-guidance-link:is\(:hover, :focus-visible\)/)
+  assert.match(stylesheet, /prefers-reduced-motion: reduce/)
+  assert.match(stylesheet, /@media \(hover: none\)/)
+})
