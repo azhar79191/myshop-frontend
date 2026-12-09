@@ -5,8 +5,10 @@ import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import ServiceCard from '../../../components/cards/ServiceCard'
 import { useSiteSettings } from '../../../hooks/useSiteSettings'
+import { getServiceEntries } from '../../../utils/servicePages'
 const ServicesPreview = memo(() => {
   const { services } = useSiteSettings()
+  const entries = getServiceEntries(services).slice(0, 6)
   return (
     <section className="section-padding bg-wheat">
       <div className="container-premium">
@@ -43,8 +45,8 @@ const ServicesPreview = memo(() => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <T>
-            {services.slice(0, 6).map((service, index) => (
-              <ServiceCard key={service.title} service={service} index={index} />
+            {entries.map(({ service, slug }, index) => (
+              <ServiceCard key={slug} service={service} slug={slug} index={index} />
             ))}
           </T>
         </div>

@@ -1,0 +1,283 @@
+.harvest-service-menu {
+  position: static;
+}
+
+.harvest-service-menu-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.harvest-service-menu-controls .harvest-nav-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.harvest-service-menu-controls .harvest-nav-link.is-current {
+  color: var(--theme-ink);
+  border-bottom-color: currentColor;
+}
+
+.harvest-service-menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 2.4rem;
+  padding: 0;
+  color: var(--theme-muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.harvest-service-menu-toggle:hover,
+.harvest-service-menu-toggle:focus-visible,
+.harvest-service-menu-toggle[aria-expanded='true'] {
+  color: var(--theme-ink);
+  border-bottom-color: currentColor;
+}
+
+.harvest-service-menu-toggle:focus-visible,
+.harvest-mega-menu a:focus-visible {
+  outline: 3px solid #d4ef80;
+  outline-offset: 3px;
+}
+
+.harvest-service-menu-toggle svg {
+  transition: transform 180ms ease;
+}
+
+.harvest-service-menu-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.harvest-mega-menu {
+  position: absolute;
+  z-index: 60;
+  inset-inline: 0;
+  top: 100%;
+  padding: 0 1rem 1rem;
+}
+
+.harvest-mega-menu[hidden] {
+  display: none;
+}
+
+.harvest-mega-menu-inner {
+  max-height: min(72vh, 42rem);
+  overflow: auto;
+  padding: 1.5rem;
+  border: 1px solid #dfe6d9;
+  border-top: 0;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: #fff;
+  box-shadow: 0 24px 60px #102e1d24;
+}
+
+.harvest-mega-menu-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e6ebdf;
+}
+
+.harvest-mega-menu-heading .farm-eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.harvest-mega-menu-heading h2 {
+  max-width: 32rem;
+  margin: 0;
+  color: #173d2a;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.harvest-mega-all-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: #173d2a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #b7c5ad;
+  text-underline-offset: 0.25rem;
+}
+
+.harvest-mega-all-link:hover,
+.harvest-mega-all-link:focus-visible {
+  color: #7a5908;
+  text-decoration-color: currentColor;
+}
+
+.harvest-mega-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.harvest-mega-group h3 {
+  margin: 0 0 0.65rem;
+  color: #657766;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.harvest-mega-service-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.harvest-mega-service-link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 4.25rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  color: #173d2a;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.harvest-mega-service-link:hover,
+.harvest-mega-service-link:focus-visible {
+  transform: translateY(-1px);
+  border-color: #dfe6d9;
+  background: #f5f8f0;
+}
+
+.harvest-mega-service-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: #eef4e4;
+  color: #315e34;
+}
+
+.harvest-mega-service-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.harvest-mega-service-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.harvest-mega-service-copy strong {
+  overflow: hidden;
+  color: #173d2a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.harvest-mega-service-copy > span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #68786a;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.harvest-mega-service-arrow {
+  color: #89978a;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.harvest-mega-service-link:hover .harvest-mega-service-arrow,
+.harvest-mega-service-link:focus-visible .harvest-mega-service-arrow {
+  transform: translate(2px, -2px);
+  color: #7a5908;
+}
+
+.harvest-mega-empty {
+  margin: 1.25rem 0 0;
+  color: #68786a;
+}
+
+.service-card-title-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-card-title-link svg {
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+  color: #98751d;
+  transition: transform 180ms ease;
+}
+
+.service-card-title-link:hover,
+.service-card-title-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: #b7c5ad;
+  text-underline-offset: 0.2rem;
+}
+
+.service-card-title-link:hover svg,
+.service-card-title-link:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 767px) {
+  .harvest-mega-menu {
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .harvest-mega-menu-inner {
+    padding: 1rem;
+  }
+
+  .harvest-mega-menu-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .harvest-mega-groups {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harvest-service-menu-toggle,
+  .harvest-service-menu-toggle svg,
+  .harvest-mega-service-link,
+  .harvest-mega-service-arrow,
+  .service-card-title-link svg {
+    transition-duration: 0.01ms;
+  }
+}

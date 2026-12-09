@@ -3,8 +3,10 @@ import { memo } from 'react'
 import { motion } from 'framer-motion'
 import ServiceCard from '../../../components/cards/ServiceCard'
 import { useSiteSettings } from '../../../hooks/useSiteSettings'
+import { getServiceEntries } from '../../../utils/servicePages'
 const ServicesGrid = memo(() => {
   const { services } = useSiteSettings()
+  const entries = getServiceEntries(services)
   return (
     <section className="section-padding bg-cream">
       <div className="container-premium">
@@ -41,8 +43,8 @@ const ServicesGrid = memo(() => {
 
         <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           <T>
-            {services.map((service, index) => (
-              <ServiceCard key={service.title} service={service} index={index} />
+            {entries.map(({ service, slug }, index) => (
+              <ServiceCard key={slug} service={service} slug={slug} index={index} />
             ))}
           </T>
         </div>

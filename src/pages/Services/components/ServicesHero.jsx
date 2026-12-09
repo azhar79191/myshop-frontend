@@ -4,19 +4,12 @@ import { T, useLanguage } from '../../../i18n/Language'
 import { useSiteSettings } from '../../../hooks/useSiteSettings'
 import { getWhatsAppLink } from '../../../utils/helpers'
 import { whatsappMessage } from '../../../utils/whatsappMessage'
-
-const services = [
-  'Crop Consultation',
-  'Pest Identification',
-  'Spray Services',
-  'Soil Testing',
-  'Seed Selection',
-  'Equipment Repair',
-]
+import { getServiceEntries } from '../../../utils/servicePages'
 
 export default function ServicesHero() {
   const settings = useSiteSettings()
-  const { contact } = settings
+  const { contact, services } = settings
+  const serviceEntries = getServiceEntries(services)
   const { locale } = useLanguage()
   return (
     <PageHeader
@@ -26,9 +19,9 @@ export default function ServicesHero() {
       eyebrow={<T>Expert Agricultural Services</T>}
     >
       <div className="page-header-chips mb-5">
-        {services.map((label) => (
-          <span key={label}>
-            <T>{label}</T>
+        {serviceEntries.slice(0, 6).map(({ service, slug }) => (
+          <span key={slug}>
+            <T>{service.title}</T>
           </span>
         ))}
       </div>

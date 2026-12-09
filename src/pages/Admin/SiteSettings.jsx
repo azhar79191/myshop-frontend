@@ -815,13 +815,20 @@ const SiteSettings = () => {
                     <T>Services</T>
                   </h2>
                   <p className="mt-1 text-sm text-primary-300">
-                    <T>Displayed on the homepage and Services page.</T>
+                    <T>Displayed in the service menu, homepage and service pages.</T>
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() =>
-                    addListItem('services', { title: '', description: '', icon: 'GiSpray' })
+                    addListItem('services', {
+                      title: '',
+                      slug: '',
+                      category: 'Farm services',
+                      description: '',
+                      details: '',
+                      icon: 'GiSpray',
+                    })
                   }
                   className="inline-flex items-center gap-1 rounded-lg border border-primary-700 px-3 py-2 text-sm"
                 >
@@ -854,6 +861,26 @@ const SiteSettings = () => {
                     <Trash2 size={17} />
                   </Localized>
                   <Localized
+                    as="input"
+                    className={inputClass}
+                    aria-label="Service category"
+                    placeholder="Service category"
+                    value={service.category || ''}
+                    onChange={(event) =>
+                      updateListItem('services', index, 'category', event.target.value)
+                    }
+                  />
+                  <Localized
+                    as="input"
+                    className={inputClass}
+                    aria-label="Service URL slug"
+                    placeholder="URL slug (optional)"
+                    value={service.slug || ''}
+                    onChange={(event) =>
+                      updateListItem('services', index, 'slug', event.target.value)
+                    }
+                  />
+                  <Localized
                     as="textarea"
                     className={`${inputClass} sm:col-span-3`}
                     aria-label="Service description"
@@ -862,6 +889,17 @@ const SiteSettings = () => {
                     value={service.description}
                     onChange={(event) =>
                       updateListItem('services', index, 'description', event.target.value)
+                    }
+                  />
+                  <Localized
+                    as="textarea"
+                    className={`${inputClass} sm:col-span-3`}
+                    aria-label="Service page details"
+                    rows={3}
+                    placeholder="Service page details (optional)"
+                    value={service.details || ''}
+                    onChange={(event) =>
+                      updateListItem('services', index, 'details', event.target.value)
                     }
                   />
                   <ServiceIconPicker

@@ -65,36 +65,48 @@ export const BRANDS = [
 // Services offered
 export const SERVICES = [
   {
+    slug: 'crop-consultation',
+    category: 'Advice & Diagnosis',
     title: 'Crop Consultation',
     description:
       'Sit down with our agronomists and get a season-long plan built around your soil, your crop, and the pests you actually face — not generic advice.',
     icon: 'GiFarmer',
   },
   {
+    slug: 'pest-identification',
+    category: 'Advice & Diagnosis',
     title: 'Pest Identification',
     description:
       'Bring in a leaf, a photo, or a sample and we’ll name the pest or disease on the spot, then hand you the exact product and dose to stop it.',
     icon: 'GiMicroscope',
   },
   {
+    slug: 'spraying-services',
+    category: 'Field Support',
     title: 'Spraying Services',
     description:
       'Skip the guesswork and the rented gear. Our trained team sprays your field with calibrated machines for even coverage and zero waste.',
     icon: 'GiSpray',
   },
   {
+    slug: 'soil-testing',
+    category: 'Advice & Diagnosis',
     title: 'Soil Testing',
     description:
       'Know before you sow. We analyse your soil for nutrient gaps and tell you precisely which fertilizer your land needs this season.',
     icon: 'GiTestTubes',
   },
   {
+    slug: 'equipment-repair',
+    category: 'Equipment & Supply',
     title: 'Equipment Repair',
     description:
       'Broken sprayer before peak season? We service and repair all types of spray machines and farm equipment to keep you running.',
     icon: 'GiWrench',
   },
   {
+    slug: 'bulk-orders',
+    category: 'Equipment & Supply',
     title: 'Bulk Orders',
     description:
       'Farming at scale or buying for the whole village? Get wholesale pricing, priority stock, and delivery arranged to your doorstep.',
