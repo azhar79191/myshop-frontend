@@ -328,3 +328,160 @@ html[lang='ur'] .admin-shell main :is(h1, h2, h3) {
     gap: 1rem;
   }
 }
+
+/* A lighter editorial system shared by every public-facing page. */
+.harvest-site {
+  --public-surface: #ffffff;
+  --public-surface-soft: #f7f9f5;
+  --public-border: rgb(var(--theme-primary-rgb) / 0.13);
+  background: var(--public-surface);
+  color: var(--theme-ink);
+}
+.harvest-site main {
+  background: var(--public-surface);
+}
+.harvest-site main :is(h1, h2, h3, h4, h5, h6) {
+  font-family: Inter, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+.harvest-site main .section-padding {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.harvest-site main :is(.bg-cream, .bg-wheat) {
+  background-color: var(--public-surface-soft);
+}
+.harvest-site .page-header {
+  padding-block: calc(var(--site-header-height) + 2.25rem) 3.25rem;
+  border-bottom: 1px solid var(--public-border);
+  background:
+    radial-gradient(ellipse at 92% 0%, rgb(var(--theme-accent-rgb) / 0.1), transparent 32rem),
+    var(--public-surface-soft);
+  color: var(--theme-ink);
+}
+.harvest-site .page-header-image {
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+.harvest-site .page-header-breadcrumb {
+  color: var(--theme-muted);
+}
+.harvest-site .page-header-breadcrumb a {
+  text-decoration: none;
+}
+.harvest-site .page-header-eyebrow {
+  color: var(--theme-accent-ink);
+  opacity: 1;
+}
+.harvest-site .page-header-description {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+.harvest-site .page-header-chips > span {
+  border-color: var(--public-border);
+  background: white;
+  color: var(--theme-ink);
+}
+.harvest-site .page-header-support {
+  gap: 0;
+  border-block: 1px solid var(--public-border);
+}
+.harvest-site .page-header-support > div {
+  padding: 1.1rem 1rem;
+  border-inline-start: 1px solid var(--public-border);
+}
+.harvest-site .page-header-support > div:first-child {
+  border-inline-start: 0;
+}
+.harvest-site .page-header-support strong {
+  color: var(--theme-ink);
+}
+.harvest-site .page-header-support p {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+.harvest-site .services-grid {
+  overflow: hidden;
+  border-top: 1px solid var(--public-border);
+  border-inline-start: 1px solid var(--public-border);
+  background: transparent;
+}
+.harvest-site .services-grid > .harvest-service {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 0;
+  border-inline-end: 1px solid var(--public-border);
+  border-bottom: 1px solid var(--public-border);
+  border-radius: 0;
+  background: white;
+  box-shadow: none;
+}
+.harvest-site .services-grid .harvest-service-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid rgb(var(--theme-accent-rgb) / 0.18);
+  border-radius: 1rem;
+  background: rgb(var(--theme-accent-rgb) / 0.12);
+  color: var(--theme-ink);
+}
+.harvest-site .services-grid .harvest-service h3 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.35rem);
+}
+.harvest-site .services-grid .harvest-service p {
+  line-height: 1.8;
+  color: var(--theme-muted);
+}
+.harvest-site .services-grid .service-book-link {
+  justify-content: space-between;
+  width: fit-content;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: var(--theme-accent-ink);
+  text-decoration: none;
+}
+.harvest-site .services-grid .service-book-link svg {
+  transition: translate 180ms ease;
+}
+.harvest-site .services-grid .service-book-link:hover svg,
+.harvest-site .services-grid .service-book-link:focus-visible svg {
+  translate: 0.2rem 0;
+}
+.harvest-site :is(.workflow-card, .harvest-product, .harvest-service, .card-premium) {
+  border-color: var(--public-border);
+  box-shadow: 0 3px 14px rgb(var(--theme-primary-rgb) / 0.045);
+}
+.harvest-site .harvest-product-image {
+  background: #f2f5ef;
+}
+.harvest-site .harvest-product-bottom {
+  border-top-color: var(--public-border);
+}
+.harvest-site .harvest-button,
+.harvest-site :is(.btn-primary, .btn-secondary, .btn-dark, .site-action) {
+  border-radius: 0.8rem;
+}
+@media (max-width: 767px) {
+  .harvest-site .page-header {
+    padding-block: calc(var(--site-header-height) + 1.5rem) 2rem;
+  }
+  .harvest-site .page-header-support {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .harvest-site .page-header-support > div {
+    padding-inline: 0;
+    border-inline-start: 0;
+    border-bottom: 1px solid var(--public-border);
+  }
+  .harvest-site .page-header-support > div:last-child {
+    border-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .harvest-site .services-grid .service-book-link svg {
+    transition: none;
+  }
+}

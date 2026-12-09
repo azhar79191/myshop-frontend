@@ -53,3 +53,31 @@ test('related-page links reveal a directional icon on hover and keyboard focus',
   assert.match(stylesheet, /prefers-reduced-motion: reduce/)
   assert.match(stylesheet, /@media \(hover: none\)/)
 })
+
+test('public pages share the airy header and responsive editorial service grid', async () => {
+  const [stylesheet, servicesGrid, serviceCard] = await Promise.all([
+    readSource('../src/styles/design.css'),
+    readSource('../src/pages/Services/components/ServicesGrid.jsx'),
+    readSource('../src/components/cards/ServiceCard.jsx'),
+  ])
+  const css = postcss.parse(stylesheet)
+  const pageHeader = css.nodes.find(
+    (node) => node.type === 'rule' && node.selector === '.harvest-site .page-header',
+  )
+  const heading = css.nodes.find(
+    (node) =>
+      node.type === 'rule' && node.selector === '.harvest-site main :is(h1, h2, h3, h4, h5, h6)',
+  )
+  assert.match(
+    pageHeader.nodes.find(({ prop }) => prop === 'background').value,
+    /public-surface-soft/,
+  )
+  assert.equal(
+    heading.nodes.find(({ prop }) => prop === 'font-family').value,
+    'Inter, system-ui, sans-serif',
+  )
+  assert.match(servicesGrid, /services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3/)
+  assert.match(serviceCard, /className="service-book-link"/)
+  assert.match(stylesheet, /@media \(prefers-reduced-motion: reduce\)/)
+  assert.match(stylesheet, /@media \(max-width: 767px\)/)
+})
