@@ -23,6 +23,7 @@ const bundle = await build({
     export { QuoteEditor } from './src/pages/Admin/Quotes/QuoteList.jsx';
     export { default as OrderingInfo } from './src/components/common/OrderingInfo.jsx';
     export { default as ProductsGrid } from './src/pages/Products/components/ProductsGrid.jsx';
+    export { default as CropSolutions } from './src/pages/Home/components/CropSolutions.jsx';
     export { default as SettingsActions } from './src/components/admin/SettingsActions.jsx';
     export { default as PageHeader } from './src/components/layout/PageHeader.jsx';
     export { default as Pagination } from './src/pages/Products/components/Pagination.jsx';
@@ -282,6 +283,15 @@ test('empty catalog results offer explicit spelling suggestions without changing
       hasCurrentResults: false,
       viewMode: 'grid',
       clearSearch() {},
+    })
+
+    test('crop solutions align the introduction with the top of the crop cards', async () => {
+      const source = await readFile(
+        new URL('../src/pages/Home/components/CropSolutions.jsx', import.meta.url),
+        'utf8',
+      )
+      assert.match(source, /grid items-start gap-8 lg:grid-cols-/)
+      assert.doesNotMatch(source, /grid items-end gap-8 lg:grid-cols-/)
     })
     assert.doesNotMatch(html, /Old filtered result/)
   })
