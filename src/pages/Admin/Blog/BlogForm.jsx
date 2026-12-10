@@ -1,14 +1,15 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Localized, T } from '../../../i18n/Language'
 import AdminLoading from '../../../components/admin/AdminLoading'
 import AdminSelect from '../../../components/admin/AdminSelect'
+import RichTextEditor from '../../../components/admin/RichTextEditor'
 import Spinner from '../../../components/loaders/Spinner'
 import SEO from '../../../components/common/SEO'
 import { blogApi } from '../../../api/blogApi'
 import { BLOG_CATEGORIES } from '../../../data/blogData'
 import { toast } from '../../../i18n/localizedToast'
-import { FaSave, FaTimes, FaPlus, FaTrash, FaEye } from 'react-icons/fa'
+import { FaSave, FaTimes, FaPlus, FaTrash, FaEye, FaImage, FaUpload } from 'react-icons/fa'
 
 const EMPTY_FORM = {
   title: '',
@@ -31,12 +32,7 @@ const EMPTY_FORM = {
 }
 
 const slugify = (text) =>
-  text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 220)
+  text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 220)
 
 const Field = ({ label, required, hint, children }) => (
   <div>
@@ -56,10 +52,12 @@ export default function BlogForm() {
   const isEdit = Boolean(id)
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [uploadingImage, setUploadingImage] = useState(false)
   const [form, setForm] = useState(EMPTY_FORM)
   const [keywordInput, setKeywordInput] = useState('')
   const [relatedInput, setRelatedInput] = useState('')
   const [activeTab, setActiveTab] = useState('content')
+  const imageInputRef = useRef(null)
 
   const fetchArticle = useCallback(async () => {
     setLoading(true)
@@ -114,6 +112,30 @@ export default function BlogForm() {
     if (!isEdit) set('slug', slugify(val))
   }
 
+  // Featured image upload via Cloudinary
+  const handleFeaturedImageUpload = async (file) => {
+    if (!file) return
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      toast.error('Use JPEG, PNG or WebP only')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Image must be under 5MB')
+      return
+    }
+    setUploadingImage(true)
+    try {
+      const res = await blogApi.uploadImage(file)
+      const url = res.data?.data?.url
+      if (url) set('featuredImage', url)
+      toast.success('Image uploaded')
+    } catch {
+      toast.error('Image upload failed')
+    } finally {
+      setUploadingImage(false)
+    }
+  }
+
   const addKeyword = () => {
     const kw = keywordInput.trim()
     if (kw && !form.keywords.includes(kw) && form.keywords.length < 20) {
@@ -131,10 +153,7 @@ export default function BlogForm() {
   }
 
   const addFaq = () => set('faqs', [...form.faqs, { question: '', answer: '' }])
-  const updateFaq = (i, field, val) => {
-    const updated = form.faqs.map((f, idx) => (idx === i ? { ...f, [field]: val } : f))
-    set('faqs', updated)
-  }
+  const updateFaq = (i, field, val) => set('faqs', form.faqs.map((f, idx) => (idx === i ? { ...f, [field]: val } : f)))
   const removeFaq = (i) => set('faqs', form.faqs.filter((_, idx) => idx !== i))
 
   const handleSubmit = async (e, saveStatus) => {
@@ -215,51 +234,95 @@ export default function BlogForm() {
         </div>
 
         <form onSubmit={(e) => handleSubmit(e, null)}>
-          {/* Content Tab */}
+
+          {/* ── Content Tab ── */}
           {activeTab === 'content' && (
             <div className="bg-white rounded-xl p-6 shadow-card space-y-5">
               <Field label="Title" required>
                 <Localized as="input" type="text" value={form.title} onChange={handleTitleChange} maxLength={200} required className={inputCls} placeholder="e.g., Complete Wheat Farming Guide in Pakistan" />
               </Field>
+
               <Field label="URL Slug" required hint="Lowercase letters, numbers and hyphens only">
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-primary-300 whitespace-nowrap">/blog/</span>
                   <Localized as="input" type="text" value={form.slug} onChange={(e) => set('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} maxLength={220} required className={inputCls} placeholder="wheat-farming-guide-pakistan" />
                 </div>
               </Field>
-              <Field label="Introduction" hint="A 1–3 sentence summary shown in article cards and as the article lead paragraph">
+
+              <Field label="Introduction" hint="1–3 sentence summary shown in article cards and as the article lead paragraph">
                 <Localized as="textarea" value={form.introduction} onChange={(e) => set('introduction', e.target.value)} maxLength={1000} rows={3} className={inputCls} placeholder="Brief introduction to the article..." />
               </Field>
-              <Field label="Article Content (HTML)" hint="Use proper H2/H3 headings with id attributes for table of contents. Include accurate agricultural information only.">
-                <textarea
+
+              <Field label="Article Content" hint="Use the toolbar to format headings, lists, links and images. No HTML knowledge needed.">
+                <RichTextEditor
                   value={form.content}
-                  onChange={(e) => set('content', e.target.value)}
-                  maxLength={100000}
-                  rows={20}
-                  className={`${inputCls} font-mono text-xs`}
-                  placeholder="<h2 id='land-preparation'>Land Preparation</h2><p>...</p>"
+                  onChange={(html) => set('content', html)}
+                  placeholder="Start writing your article here..."
                 />
-                <p className="text-xs text-primary-300 mt-1">{form.content.length.toLocaleString()} / 100,000 characters</p>
               </Field>
-              <Field label="Featured Image URL">
-                <Localized as="input" type="url" value={form.featuredImage} onChange={(e) => set('featuredImage', e.target.value)} maxLength={2048} className={inputCls} placeholder="https://res.cloudinary.com/..." />
+
+              {/* Featured Image Upload */}
+              <Field label="Featured Image" hint="Upload directly to Cloudinary — JPEG, PNG or WebP, max 5MB">
+                {form.featuredImage ? (
+                  <div className="space-y-2">
+                    <div className="relative inline-block">
+                      <img src={form.featuredImage} alt="Featured" className="w-full max-w-md h-48 object-cover rounded-lg border border-primary-100" />
+                      <button
+                        type="button"
+                        onClick={() => set('featuredImage', '')}
+                        className="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                      >
+                        <FaTrash className="w-3 h-3" />
+                      </button>
+                    </div>
+                    <p className="text-xs text-primary-300 break-all">{form.featuredImage}</p>
+                  </div>
+                ) : (
+                  <label className="block cursor-pointer">
+                    <input
+                      ref={imageInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="hidden"
+                      onChange={(e) => { handleFeaturedImageUpload(e.target.files?.[0]); e.target.value = '' }}
+                    />
+                    <div className="border-2 border-dashed border-primary-100 rounded-lg p-8 text-center hover:border-gold transition-colors">
+                      {uploadingImage ? (
+                        <div className="flex flex-col items-center gap-2">
+                          <Spinner size="md" />
+                          <p className="text-sm text-primary-300">Uploading to Cloudinary...</p>
+                        </div>
+                      ) : (
+                        <>
+                          <FaImage className="w-10 h-10 text-primary-300 mx-auto mb-3" />
+                          <p className="text-primary-300 font-medium mb-1">Click to upload featured image</p>
+                          <p className="text-primary-300 text-sm">JPEG, PNG, WebP — max 5MB</p>
+                          <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm">
+                            <FaUpload className="w-3 h-3" /> Upload to Cloudinary
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </label>
+                )}
               </Field>
+
               <Field label="Featured Image Alt Text" hint="Describe the image for accessibility and SEO">
                 <Localized as="input" type="text" value={form.featuredImageAlt} onChange={(e) => set('featuredImageAlt', e.target.value)} maxLength={200} className={inputCls} placeholder="Wheat field in Punjab, Pakistan" />
               </Field>
             </div>
           )}
 
-          {/* SEO Tab */}
+          {/* ── SEO Tab ── */}
           {activeTab === 'seo' && (
             <div className="bg-white rounded-xl p-6 shadow-card space-y-5">
               <Field label="SEO Title" hint="Recommended: 50–60 characters. Include primary keyword.">
                 <Localized as="input" type="text" value={form.metaTitle} onChange={(e) => set('metaTitle', e.target.value)} maxLength={200} className={inputCls} placeholder="Complete Wheat Farming Guide in Pakistan | Bismillah Spray Center" />
-                <p className="text-xs text-primary-300 mt-1">{form.metaTitle.length} characters</p>
+                <p className={`text-xs mt-1 ${form.metaTitle.length > 60 ? 'text-amber-500' : 'text-primary-300'}`}>{form.metaTitle.length} / 60 characters</p>
               </Field>
               <Field label="Meta Description" hint="Recommended: 120–160 characters. Include primary keyword naturally.">
                 <Localized as="textarea" value={form.metaDescription} onChange={(e) => set('metaDescription', e.target.value)} maxLength={320} rows={3} className={inputCls} placeholder="Step-by-step wheat farming guide for Pakistan..." />
-                <p className="text-xs text-primary-300 mt-1">{form.metaDescription.length} characters</p>
+                <p className={`text-xs mt-1 ${form.metaDescription.length > 160 ? 'text-amber-500' : 'text-primary-300'}`}>{form.metaDescription.length} / 160 characters</p>
               </Field>
               <Field label="Keywords" hint="Add up to 20 keywords. Press Enter or click Add.">
                 <div className="flex gap-2 mb-2">
@@ -298,7 +361,7 @@ export default function BlogForm() {
             </div>
           )}
 
-          {/* FAQs Tab */}
+          {/* ── FAQs Tab ── */}
           {activeTab === 'faqs' && (
             <div className="bg-white rounded-xl p-6 shadow-card space-y-4">
               <div className="flex items-center justify-between">
@@ -325,7 +388,7 @@ export default function BlogForm() {
             </div>
           )}
 
-          {/* Urdu Tab */}
+          {/* ── Urdu Tab ── */}
           {activeTab === 'urdu' && (
             <div className="bg-white rounded-xl p-6 shadow-card space-y-5" dir="rtl">
               <p className="text-sm text-primary-300 text-right">اردو ترجمہ شامل کریں۔ خالی فیلڈز انگریزی مواد استعمال کریں گی۔</p>
@@ -335,8 +398,15 @@ export default function BlogForm() {
               <Field label="تعارف (اردو)">
                 <textarea value={form.translations.ur.introduction} onChange={(e) => setUr('introduction', e.target.value)} maxLength={1000} rows={3} className={inputCls} placeholder="مختصر تعارف..." style={{ fontFamily: "'Noto Nastaliq Urdu', serif" }} />
               </Field>
-              <Field label="مضمون (HTML اردو)">
-                <textarea value={form.translations.ur.content} onChange={(e) => setUr('content', e.target.value)} maxLength={100000} rows={15} className={`${inputCls} font-mono text-xs`} placeholder="<h2 id='zameen-tayyari'>زمین کی تیاری</h2><p>...</p>" />
+              <Field label="مضمون (اردو)">
+                <div dir="rtl">
+                  <RichTextEditor
+                    value={form.translations.ur.content}
+                    onChange={(html) => setUr('content', html)}
+                    placeholder="اردو میں مضمون لکھیں..."
+                    dir="rtl"
+                  />
+                </div>
               </Field>
               <Field label="SEO عنوان (اردو)">
                 <input type="text" value={form.translations.ur.metaTitle} onChange={(e) => setUr('metaTitle', e.target.value)} maxLength={200} className={inputCls} style={{ fontFamily: "'Noto Nastaliq Urdu', serif" }} />
@@ -347,7 +417,7 @@ export default function BlogForm() {
             </div>
           )}
 
-          {/* Settings Tab */}
+          {/* ── Settings Tab ── */}
           {activeTab === 'settings' && (
             <div className="bg-white rounded-xl p-6 shadow-card space-y-5">
               <Field label="Category" required>

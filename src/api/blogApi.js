@@ -1,4 +1,4 @@
-import apiClient from './axios'
+import apiClient, { uploadFile } from './axios'
 import { ENDPOINTS } from './endpoints'
 
 const b = ENDPOINTS.blog
@@ -14,4 +14,5 @@ export const blogApi = {
   create: (data) => apiClient.post(b.create, data),
   update: (id, data) => apiClient.put(b.update(id), data),
   remove: (id) => apiClient.delete(b.delete(id)),
+  uploadImage: (file, onProgress) => uploadFile('/blog/admin/upload-image', file, onProgress),
 }
