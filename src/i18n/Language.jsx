@@ -75,7 +75,7 @@ export const LanguageSwitch = () => {
   return (
     <button
       type="button"
-      className="quote-nav"
+      className="lang-switch"
       lang={locale === 'en' ? 'ur' : 'en'}
       onClick={() => setLocale(locale === 'en' ? 'ur' : 'en')}
       aria-label={locale === 'en' ? 'Switch to Urdu' : 'انگریزی زبان منتخب کریں'}
