@@ -790,20 +790,58 @@
   border-radius: 0.65rem;
   font-size: 0.9rem;
 }
+/* ─── Top utility bar ─────────────────────────────────────────────────────── */
+.harvest-topbar {
+  background: rgb(var(--theme-primary-rgb));
+  color: rgb(var(--theme-accent-rgb));
+  border-bottom: 1px solid rgb(var(--theme-primary-500-rgb));
+}
+.harvest-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  gap: 1rem;
+}
+.harvest-topbar-left,
+.harvest-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.harvest-topbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgb(var(--theme-accent-200-rgb));
+  white-space: nowrap;
+}
+.harvest-topbar-link {
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.harvest-topbar-link:hover {
+  color: rgb(var(--theme-accent-rgb));
+}
+
+/* ─── Main header shell ───────────────────────────────────────────────────── */
 .harvest-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: rgb(251 252 247 / 0.96);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--harvest-line);
+  background: rgb(255 255 255 / 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid rgb(var(--theme-accent-rgb));
+  box-shadow: 0 1px 0 rgb(var(--theme-primary-rgb) / 0.06);
 }
 .harvest-nav {
-  height: 88px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 .harvest-brand {
   display: flex;

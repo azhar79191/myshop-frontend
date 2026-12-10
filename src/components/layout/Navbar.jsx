@@ -3,7 +3,7 @@ import { Localized } from '../../i18n/Language'
 import { LanguageSwitch, T } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '../../routing/localizedRouter'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Phone, Mail, MapPin, Clock } from 'lucide-react'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import { getServiceEntries, groupServiceEntries } from '../../utils/servicePages'
 import { getServiceIcon } from '../../data/serviceIcons'
@@ -171,6 +171,34 @@ const Navbar = () => {
 
   return (
     <header className={`harvest-header ${scrolled ? 'harvest-header-scrolled' : ''}`}>
+      {/* ── Top utility bar ── */}
+      <div className="harvest-topbar">
+        <div className="container-premium harvest-topbar-inner">
+          <div className="harvest-topbar-left">
+            <span className="harvest-topbar-item">
+              <Clock size={12} aria-hidden="true" />
+              <T>Mon – Sat: 8am – 6pm</T>
+            </span>
+            <span className="harvest-topbar-item">
+              <MapPin size={12} aria-hidden="true" />
+              <T>Pakistan</T>
+            </span>
+          </div>
+          <div className="harvest-topbar-right">
+            <a href="tel:+92300000000" className="harvest-topbar-item harvest-topbar-link">
+              <Phone size={12} aria-hidden="true" />
+              <span>+92 300 000 0000</span>
+            </a>
+            <a href="mailto:info@example.com" className="harvest-topbar-item harvest-topbar-link">
+              <Mail size={12} aria-hidden="true" />
+              <span>info@example.com</span>
+            </a>
+            <LanguageSwitch />
+          </div>
+        </div>
+      </div>
+
+      {/* ── Main nav bar ── */}
       <div className="container-premium harvest-nav">
         <Localized as={Link} to="/" className="harvest-brand" aria-label={`${siteName} home`}>
           <BrandMark />
@@ -212,10 +240,12 @@ const Navbar = () => {
         </Localized>
 
         <div className="harvest-nav-actions flex items-center gap-3">
-          <LanguageSwitch />
-          <Link to="/contact" className="harvest-button hidden sm:inline-flex">
-            <T>Let's talk</T>
-            <ArrowUpRight size={17} />
+          <Link to="/quote" className="harvest-nav-cta-outline hidden lg:inline-flex">
+            <T>Get Quote</T>
+          </Link>
+          <Link to="/contact" className="harvest-nav-cta hidden sm:inline-flex">
+            <T>Contact Us</T>
+            <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </div>
