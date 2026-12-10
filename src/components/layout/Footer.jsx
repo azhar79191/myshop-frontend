@@ -23,34 +23,15 @@ const Footer = () => {
   const { brands } = useBrands()
   const { siteName, tagline, contact, social, businessHours, categories } = settings
   const quickLinks = [
-    {
-      name: 'Home',
-      path: '/',
-    },
-    {
-      name: 'About Us',
-      path: '/about',
-    },
-    {
-      name: 'Products',
-      path: '/products',
-    },
-    {
-      name: 'Services',
-      path: '/services',
-    },
-    {
-      name: 'FAQ',
-      path: '/faq',
-    },
-    {
-      name: 'Blog',
-      path: '/blog',
-    },
-    {
-      name: 'Contact',
-      path: '/contact',
-    },
+    { name: 'Home', path: '/' },
+    { name: 'About Us', path: '/about' },
+    { name: 'Products', path: '/products' },
+    { name: 'Services', path: '/services' },
+    { name: 'Brands', path: '/brands' },
+    { name: 'Media', path: '/media' },
+    { name: 'FAQ', path: '/faq' },
+    { name: 'Blog', path: '/blog' },
+    { name: 'Contact', path: '/contact' },
   ]
   const productLinks = (categories?.products || []).map((name) => ({
     name,

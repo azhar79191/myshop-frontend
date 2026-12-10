@@ -15,9 +15,7 @@ const links = [
   ['Products', '/products'],
   ['Services', '/services'],
   ['Brands', '/brands'],
-  ['Media', '/media'],
   ['Blog', '/blog'],
-  ['FAQ', '/faq'],
 ]
 
 const ServicesMenu = ({ services, pathname }) => {
@@ -239,11 +237,8 @@ const Navbar = () => {
           </T>
         </Localized>
 
-        <div className="harvest-nav-actions flex items-center gap-3">
-          <Link to="/quote" className="harvest-nav-cta-outline hidden lg:inline-flex">
-            <T>Get Quote</T>
-          </Link>
-          <Link to="/contact" className="harvest-nav-cta hidden sm:inline-flex">
+        <div className="harvest-nav-actions">
+          <Link to="/contact" className="harvest-nav-cta">
             <T>Contact Us</T>
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
