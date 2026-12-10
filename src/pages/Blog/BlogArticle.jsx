@@ -17,8 +17,15 @@ import {
   Share2,
   MessageCircle,
   Copy,
-  Linkedin,
 } from 'lucide-react'
+
+const LinkedinIcon = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 14} height={props.size || 14} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+)
 
 const FacebookIcon = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 14} height={props.size || 14} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -259,7 +266,7 @@ export default function BlogArticle() {
                   <FacebookIcon size={14} /> Facebook
                 </a>
                 <a href={liLink} target="_blank" rel="noopener noreferrer" className="blog-share-btn">
-                  <Linkedin size={14} aria-hidden="true" /> LinkedIn
+                  <LinkedinIcon size={14} /> LinkedIn
                 </a>
                 <button type="button" onClick={handleCopy} className="blog-share-btn">
                   <Copy size={14} aria-hidden="true" />
