@@ -215,7 +215,7 @@ const Navbar = () => {
         <Localized
           as="nav"
           aria-label="Main navigation"
-          className="harvest-desktop-links hidden items-center"
+          className="harvest-desktop-links"
         >
           <T>
             {links.map(([label, path]) =>

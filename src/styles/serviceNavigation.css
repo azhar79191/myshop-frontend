@@ -15,24 +15,24 @@
 }
 
 .harvest-service-menu-controls .harvest-nav-link.is-current {
-  color: var(--theme-ink);
-  border-bottom-color: currentColor;
+  color: rgb(var(--theme-primary-rgb));
+  font-weight: 600;
+}
+.harvest-service-menu-controls .harvest-nav-link.is-current::after {
+  transform: scaleX(1);
 }
 
 .harvest-service-menu-toggle {
   display: inline-grid;
   place-items: center;
-  width: 1.75rem;
-  height: 2.4rem;
+  width: 1.5rem;
+  height: 2rem;
   padding: 0;
-  color: var(--theme-muted);
+  color: rgb(var(--theme-primary-rgb));
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   cursor: pointer;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease;
+  transition: color 160ms ease;
 }
 
 /* Only show the toggle's own underline when hovered/focused in isolation.
