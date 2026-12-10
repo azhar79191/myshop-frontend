@@ -382,11 +382,11 @@
   background: rgb(var(--theme-primary-rgb) / 0.06);
 }
 .blog-share-btn--whatsapp {
-  color: #25d366;
-  border-color: #25d366;
+  color: rgb(var(--theme-accent-rgb));
+  border-color: rgb(var(--theme-accent-rgb));
 }
 .blog-share-btn--whatsapp:hover {
-  background: #25d36615;
+  background: rgb(var(--theme-accent-rgb) / 0.08);
 }
 
 /* Sidebar */
@@ -479,15 +479,16 @@
   gap: 0.5rem;
   padding: 0.65rem 1.25rem;
   border-radius: 0.75rem;
-  background: #25d366;
-  color: white;
+  background: rgb(var(--theme-accent-rgb));
+  color: var(--theme-on-accent);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 150ms;
+  transition: background 150ms ease, transform 150ms ease;
 }
 .blog-cta-btn:hover {
-  opacity: 0.9;
+  background: rgb(var(--theme-accent-600-rgb));
+  transform: translateY(-1px);
 }
 
 /* Pagination */
