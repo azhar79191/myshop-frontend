@@ -7,6 +7,11 @@ import PageTransition from '../components/common/PageTransition'
 import ProtectedRoute from '../components/common/ProtectedRoute'
 
 const VoiceInbox = lazy(() => import('../pages/Admin/VoiceInbox'))
+const BlogIndex = lazy(() => import('../pages/Blog'))
+const BlogCategory = lazy(() => import('../pages/Blog/BlogCategory'))
+const BlogArticle = lazy(() => import('../pages/Blog/BlogArticle'))
+const AdminBlogList = lazy(() => import('../pages/Admin/Blog/BlogList'))
+const AdminBlogForm = lazy(() => import('../pages/Admin/Blog/BlogForm'))
 
 // Lazy load public pages
 const Quote = lazy(() => import('../pages/Quote'))
@@ -182,6 +187,30 @@ const AppRoutes = () => {
               </PageTransition>
             }
           />
+          <Route
+            path="blog"
+            element={
+              <PageTransition>
+                <BlogIndex />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="blog/category/:slug"
+            element={
+              <PageTransition>
+                <BlogCategory />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="blog/:slug"
+            element={
+              <PageTransition>
+                <BlogArticle />
+              </PageTransition>
+            }
+          />
         </Route>
       ))}
       <Route path="/en" element={<LegacyPublicRedirect />} />
@@ -226,6 +255,9 @@ const AppRoutes = () => {
         <Route path="staff" element={<Staff />} />
         <Route path="profile" element={<AdminProfile />} />
         <Route path="settings" element={<AdminSiteSettings />} />
+        <Route path="blog" element={<AdminBlogList />} />
+        <Route path="blog/new" element={<AdminBlogForm />} />
+        <Route path="blog/:id/edit" element={<AdminBlogForm />} />
       </Route>
 
       {/* 404 */}

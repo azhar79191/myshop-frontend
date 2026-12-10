@@ -242,112 +242,100 @@ const contentDefaults = {
   seoPages: {
     '/': {
       title: {
-        en: '',
-        ur: '',
+        en: 'Pesticide & Fertilizer Shop in Minchinabad | Bismillah Spray Center',
+        ur: '\u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a \u0627\u0648\u0631 \u06a9\u06be\u0627\u062f \u06a9\u06cc \u062f\u06a9\u0627\u0646 | \u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Bismillah Spray Center \u2013 pesticide shop, fertilizer dealer and seed supplier in Minchinabad, Bahawalnagar. Genuine agricultural products for wheat, cotton and rice farmers in Punjab, Pakistan.',
+        ur: '\u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u2013 \u06af\u0646\u062f\u0645\u060c \u06a9\u067e\u0627\u0633 \u0627\u0648\u0631 \u0686\u0627\u0648\u0644 \u06a9\u06d2 \u06a9\u0633\u0627\u0646\u0648\u06ba \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u0635\u0644 \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a\u060c \u06a9\u06be\u0627\u062f \u0627\u0648\u0631 \u0628\u06cc\u062c\u06d4',
       },
       image: '',
     },
     '/about': {
       title: {
-        en: '',
-        ur: '',
+        en: 'About Bismillah Spray Center \u2013 Agricultural Shop in Minchinabad',
+        ur: '\u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u2013 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u0632\u0631\u0639\u06cc \u062f\u06a9\u0627\u0646',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Learn about Bismillah Spray Center \u2013 your trusted pesticide dealer and fertilizer supplier in Minchinabad and Bahawalnagar, Punjab, Pakistan.',
+        ur: '\u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u062c\u0627\u0646\u06cc\u06ba \u2013 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0627\u0648\u0631 \u0628\u06c1\u0627\u0648\u0644 \u0646\u06af\u0631 \u0645\u06cc\u06ba \u0622\u067e \u06a9\u0627 \u0642\u0627\u0628\u0644 \u0627\u0639\u062a\u0645\u0627\u062f \u0632\u0631\u0639\u06cc \u0645\u0635\u0646\u0648\u0639\u0627\u062a \u0641\u0631\u0627\u06c1\u0645 \u06a9\u0646\u0646\u062f\u06c1\u06d4',
       },
       image: '',
     },
     '/products': {
       title: {
-        en: '',
-        ur: '',
+        en: 'Agricultural Products \u2013 Pesticides, Fertilizers & Seeds | Bismillah Spray Center',
+        ur: '\u0632\u0631\u0639\u06cc \u0645\u0635\u0646\u0648\u0639\u0627\u062a \u2013 \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a\u060c \u06a9\u06be\u0627\u062f \u0627\u0648\u0631 \u0628\u06cc\u062c | \u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Browse pesticides, insecticides, herbicides, fungicides, fertilizers and seeds at Bismillah Spray Center Minchinabad. Request current prices and availability.',
+        ur: '\u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a\u060c \u062c\u0691\u06cc \u0628\u0648\u0679\u06cc \u0645\u0627\u0631\u060c \u067e\u06be\u067e\u06be\u0648\u0646\u062f\u06cc \u06a9\u0634\u060c \u06a9\u06be\u0627\u062f \u0627\u0648\u0631 \u0628\u06cc\u062c \u062f\u06cc\u06a9\u06be\u06cc\u06ba\u06d4',
       },
       image: '',
     },
     '/services': {
       title: {
-        en: '',
-        ur: '',
+        en: 'Agricultural Services in Minchinabad \u2013 Crop Consultation & Spraying | Bismillah Spray Center',
+        ur: '\u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u0632\u0631\u0639\u06cc \u062e\u062f\u0645\u0627\u062a \u2013 \u0641\u0635\u0644 \u0645\u0634\u0627\u0648\u0631\u062a \u0627\u0648\u0631 \u0633\u067e\u0631\u06d2 | \u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Crop consultation, spraying services, soil testing and equipment support at Bismillah Spray Center in Minchinabad, Bahawalnagar district, Punjab.',
+        ur: '\u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u0641\u0635\u0644 \u0645\u0634\u0627\u0648\u0631\u062a\u060c \u0633\u067e\u0631\u06d2\u060c \u0645\u0679\u06cc \u06a9\u0627 \u062a\u062c\u0632\u06cc\u06c1 \u0627\u0648\u0631 \u0622\u0644\u0627\u062a \u06a9\u06cc \u0645\u062f\u062f\u06d4',
       },
       image: '',
     },
     '/brands': {
       title: {
-        en: '',
-        ur: '',
+        en: 'Agricultural Brands \u2013 Pesticide & Fertilizer Dealers in Minchinabad | Bismillah Spray Center',
+        ur: '\u0632\u0631\u0639\u06cc \u0628\u0631\u0627\u0646\u0688\u0632 \u2013 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a \u0627\u0648\u0631 \u06a9\u06be\u0627\u062f \u06a9\u06d2 \u0688\u06cc\u0644\u0631',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Authorized dealer for leading agricultural brands in Minchinabad. Browse pesticide, fertilizer and seed brands available at Bismillah Spray Center.',
+        ur: '\u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u0645\u0639\u0631\u0648\u0641 \u0632\u0631\u0639\u06cc \u0628\u0631\u0627\u0646\u0688\u0632 \u06a9\u06d2 \u0645\u062c\u0627\u0632 \u0688\u06cc\u0644\u0631\u06d4',
       },
       image: '',
     },
     '/media': {
       title: {
-        en: '',
-        ur: '',
+        en: 'Shop Photos & Field Videos \u2013 Bismillah Spray Center Minchinabad',
+        ur: '\u062f\u06a9\u0627\u0646 \u06a9\u06cc \u062a\u0635\u0627\u0648\u06cc\u0631 \u0627\u0648\u0631 \u06a9\u06be\u06cc\u062a \u06a9\u06cc \u0648\u06cc\u0688\u06cc\u0648\u0632 \u2013 \u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Photos and videos from Bismillah Spray Center Minchinabad \u2013 our shop, agricultural products and field work across Bahawalnagar district.',
+        ur: '\u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u06a9\u06cc \u062f\u06a9\u0627\u0646\u060c \u0645\u0635\u0646\u0648\u0639\u0627\u062a \u0627\u0648\u0631 \u06a9\u06be\u06cc\u062a \u06a9\u06d2 \u06a9\u0627\u0645 \u06a9\u06cc \u062a\u0635\u0627\u0648\u06cc\u0631 \u0627\u0648\u0631 \u0648\u06cc\u0688\u06cc\u0648\u0632\u06d4',
       },
       image: '',
     },
     '/faq': {
       title: {
-        en: '',
-        ur: '',
+        en: 'FAQs \u2013 Pesticides, Fertilizers & Crop Care | Bismillah Spray Center Minchinabad',
+        ur: '\u0639\u0627\u0645 \u0633\u0648\u0627\u0644\u0627\u062a \u2013 \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a\u060c \u06a9\u06be\u0627\u062f \u0627\u0648\u0631 \u0641\u0635\u0644 \u06a9\u06cc \u062f\u06cc\u06a9\u06be \u0628\u06be\u0627\u0644 | \u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Answers to common questions about pesticides, fertilizers, seeds, crop protection, ordering and delivery at Bismillah Spray Center Minchinabad.',
+        ur: '\u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a\u060c \u06a9\u06be\u0627\u062f\u060c \u0628\u06cc\u062c\u060c \u0641\u0635\u0644 \u06a9\u06cc \u062d\u0641\u0627\u0638\u062a \u0627\u0648\u0631 \u0622\u0631\u0688\u0631 \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u0639\u0627\u0645 \u0633\u0648\u0627\u0644\u0627\u062a \u06a9\u06d2 \u062c\u0648\u0627\u0628\u0627\u062a\u06d4',
       },
       image: '',
     },
     '/contact': {
       title: {
-        en: '',
-        ur: '',
+        en: 'Contact Bismillah Spray Center \u2013 Pesticide Shop in Minchinabad',
+        ur: '\u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u2013 \u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u06a9\u06cc\u0691\u06d2 \u0645\u0627\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06cc \u062f\u06a9\u0627\u0646',
       },
       description: {
-        en: '',
-        ur: '',
+        en: 'Contact Bismillah Spray Center in Minchinabad for pesticide prices, fertilizer availability, crop advice and directions. WhatsApp, phone and map.',
+        ur: '\u0645\u0646\u0686\u0646 \u0622\u0628\u0627\u062f \u0645\u06cc\u06ba \u0628\u0633\u0645 \u0627\u0644\u0644\u06c1 \u0633\u067e\u0631\u06d2 \u0633\u06cc\u0646\u0679\u0631 \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631\u06cc\u06ba \u2013 \u0642\u06cc\u0645\u062a\u06cc\u06ba\u060c \u062f\u0633\u062a\u06cc\u0627\u0628\u06cc\u060c \u0641\u0635\u0644 \u0645\u0634\u0627\u0648\u0631\u062a \u0627\u0648\u0631 \u0631\u0627\u0633\u062a\u06c1\u06d4',
       },
       image: '',
     },
     '/privacy-policy': {
-      title: {
-        en: '',
-        ur: '',
-      },
-      description: {
-        en: '',
-        ur: '',
-      },
+      title: { en: 'Privacy Policy \u2013 Bismillah Spray Center', ur: '' },
+      description: { en: 'Read how Bismillah Spray Center collects, uses and protects information provided through this website.', ur: '' },
       image: '',
     },
     '/terms-and-conditions': {
-      title: {
-        en: '',
-        ur: '',
-      },
-      description: {
-        en: '',
-        ur: '',
-      },
+      title: { en: 'Terms and Conditions \u2013 Bismillah Spray Center', ur: '' },
+      description: { en: 'Read the terms for using the Bismillah Spray Center website and requesting products and services.', ur: '' },
       image: '',
     },
   },

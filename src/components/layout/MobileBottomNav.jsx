@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Home, Box, Settings, Mail, ClipboardList, MoreHorizontal, Info, Tags, Images } from 'lucide-react'
+import { Home, Box, Settings, Mail, ClipboardList, MoreHorizontal, Info, Tags, Images, BookOpen } from 'lucide-react'
 import { Localized, T } from '../../i18n/Language'
 import { Link, useLocation } from '../../routing/localizedRouter'
 import { useQuote } from '../../contexts/QuoteContext'
@@ -16,6 +16,7 @@ const moreItems = [
   { name: 'About Us', path: '/about', icon: Info },
   { name: 'Brands', path: '/brands', icon: Tags },
   { name: 'Media', path: '/media', icon: Images },
+  { name: 'Blog', path: '/blog', icon: BookOpen },
 ]
 
 export default function MobileBottomNav() {

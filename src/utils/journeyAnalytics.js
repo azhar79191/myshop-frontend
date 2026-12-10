@@ -7,6 +7,11 @@ const events = new Set([
   'whatsapp_click',
   'phone_click',
   'email_click',
+  'blog_article_view',
+  'blog_category_view',
+  'blog_search',
+  'blog_whatsapp_click',
+  'product_enquiry_click',
 ])
 const placements = new Set(['home', 'catalog', 'product', 'quote', 'contact', 'services', 'other'])
 const pending = []
@@ -58,6 +63,9 @@ export const journeyPlacement = (path) => {
   const route = path.replace(/^\/(en|ur)(?=\/|$)/, '') || '/'
   if (route === '/') return 'home'
   if (/^\/products\//.test(route)) return 'product'
+  if (/^\/blog\/category\//.test(route)) return 'blog_category'
+  if (/^\/blog\//.test(route)) return 'blog_article'
+  if (route === '/blog') return 'blog'
   return (
     { '/products': 'catalog', '/quote': 'quote', '/contact': 'contact', '/services': 'services' }[
       route

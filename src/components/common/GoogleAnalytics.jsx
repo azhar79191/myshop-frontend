@@ -51,6 +51,9 @@ export const trackEvent = trackJourney
 export const trackPhoneClick = () => trackJourney('phone_click')
 export const trackWhatsAppClick = () => trackJourney('whatsapp_click')
 export const trackEmailClick = () => trackJourney('email_click')
+export const trackBlogArticleView = (slug) => trackJourney('blog_article_view', { placement: 'blog_article' })
+export const trackBlogWhatsAppClick = () => trackJourney('blog_whatsapp_click', { placement: 'blog_article' })
+export const trackProductEnquiryClick = () => trackJourney('product_enquiry_click')
 export const trackSearchQuery = (term, count) =>
   trackJourney('product_search', { search_length: term.length, result_count: count })
 export const trackFormSubmission = (form) => {

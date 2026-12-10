@@ -1,0 +1,43 @@
+# Bismillah Spray Center
+> Pesticide shop, fertilizer dealer and seed supplier in Minchinabad, Bahawalnagar, Punjab, Pakistan.
+
+Bismillah Spray Center is an agricultural products business located in Minchinabad, Bahawalnagar district, Punjab, Pakistan. We supply genuine pesticides, insecticides, herbicides, fungicides, fertilizers and certified seeds to wheat, cotton, rice and vegetable farmers across the region.
+
+## Business Information
+- Location: Behramka Hithar Tehsil Minchinabad, Bahawalnagar, Punjab, Pakistan
+- Phone: +923001331616
+- WhatsApp: +923001331616
+- Service Area: Minchinabad, Bahawalnagar, Chishtian, Haroonabad, Punjab
+
+## Products
+- Insecticides and pesticides for crop protection
+- Herbicides for weed control
+- Fungicides for disease prevention
+- Fertilizers: Urea, DAP, NPK, micronutrients
+- Certified agricultural seeds: wheat, cotton, rice
+
+## Services
+- Crop consultation and pest identification
+- Spraying services
+- Soil testing
+- Equipment repair
+- Bulk orders
+
+## Agriculture Knowledge Hub
+The website includes a blog at /blog with practical farming guides for Pakistani farmers covering:
+- Crop guides for wheat, cotton, rice, maize and sugarcane
+- Pest control and integrated pest management
+- Fertilizer guides (DAP, Urea, NPK)
+- Plant disease identification and management
+- Seed selection and varieties
+- Seasonal farming schedules for Punjab
+
+## Website
+- Homepage: https://bismillahspraycenter.vercel.app/
+- Products: https://bismillahspraycenter.vercel.app/products
+- Blog: https://bismillahspraycenter.vercel.app/blog
+- Contact: https://bismillahspraycenter.vercel.app/contact
+- Sitemap: https://bismillahspraycenter.vercel.app/sitemap.xml
+
+## Languages
+English and Urdu (اردو). Urdu pages available at /ur prefix.

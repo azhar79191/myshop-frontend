@@ -11,6 +11,7 @@ import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom'
 import {
   BarChart3,
   Box,
+  BookOpen,
   CircleHelp,
   Mail,
   LogOut,
@@ -151,6 +152,11 @@ const AdminLayout = () => {
       name: 'FAQs',
       path: '/admin/faqs',
       icon: CircleHelp,
+    },
+    {
+      name: 'Blog Articles',
+      path: '/admin/blog',
+      icon: BookOpen,
     },
     {
       name: 'Contacts',

@@ -44,6 +44,10 @@ const Footer = () => {
       path: '/faq',
     },
     {
+      name: 'Blog',
+      path: '/blog',
+    },
+    {
       name: 'Contact',
       path: '/contact',
     },

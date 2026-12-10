@@ -113,6 +113,22 @@
       "destination": "/api/product-page?lang=en&id=:id"
     },
     {
+      "source": "/ur/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ur/blog/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/admin/login",
       "destination": "/admin/login/index.html"
     },
@@ -243,6 +259,15 @@
         {
           "key": "Content-Type",
           "value": "text/plain"
+        }
+      ]
+    },
+    {
+      "source": "/blog/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=30, stale-while-revalidate=60"
         }
       ]
     },

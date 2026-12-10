@@ -4,52 +4,84 @@ export const DEFAULT_SITE_URL = 'https://bismillahspraycenter.vercel.app'
 export const publicPages = {
   ...additionalPages,
   '/': {
-    title: 'Agricultural Products in Minchinabad',
+    title: 'Pesticide & Fertilizer Shop in Minchinabad | Bismillah Spray Center',
+    titleUr: 'منچن آباد میں کیڑے مار ادویات اور کھاد کی دکان | بسم اللہ سپرے سینٹر',
     description:
-      'Browse agricultural products, fertilizers and seeds at Bismillah Spray Center, Minchinabad. Contact our team for current prices, availability and crop-care support.',
+      'Bismillah Spray Center – pesticide shop, fertilizer dealer and seed supplier in Minchinabad, Bahawalnagar. Genuine agricultural products for wheat, cotton and rice farmers in Punjab, Pakistan.',
+    descriptionUr:
+      'بسم اللہ سپرے سینٹر منچن آباد – گندم، کپاس اور چاول کے کسانوں کے لیے اصل کیڑے مار ادویات، کھاد اور بیج۔',
+  },
+  '/blog': {
+    title: 'Agriculture Knowledge Hub – Farming Guides for Pakistan | Bismillah Spray Center',
+    titleUr: 'زرعی علم کا مرکز – پاکستان کے کسانوں کے لیے رہنما | بسم اللہ سپرے سینٹر',
+    description:
+      'Practical farming guides, crop protection advice, fertilizer tips and pest management for wheat, cotton and rice farmers in Punjab, Pakistan.',
+    descriptionUr:
+      'گندم، کپاس اور چاول کے کسانوں کے لیے عملی کاشتکاری رہنما، فصل کی حفاظت اور کھاد کی معلومات۔',
   },
   '/about': {
-    title: 'About Bismillah Spray Center',
+    title: 'About Bismillah Spray Center – Agricultural Shop in Minchinabad',
+    titleUr: 'بسم اللہ سپرے سینٹر کے بارے میں – منچن آباد میں زرعی دکان',
     description:
-      'Learn about Bismillah Spray Center and its agricultural products and crop-care support for farmers in Minchinabad and Bahawalnagar.',
+      'Learn about Bismillah Spray Center – your trusted pesticide dealer and fertilizer supplier in Minchinabad and Bahawalnagar, Punjab, Pakistan.',
+    descriptionUr:
+      'بسم اللہ سپرے سینٹر کے بارے میں جانیں – منچن آباد اور بہاول نگر میں آپ کا قابل اعتماد زرعی مصنوعات فراہم کنندہ۔',
   },
   '/products': {
-    title: 'Agricultural Products',
+    title: 'Agricultural Products – Pesticides, Fertilizers & Seeds | Bismillah Spray Center',
+    titleUr: 'زرعی مصنوعات – کیڑے مار ادویات، کھاد اور بیج | بسم اللہ سپرے سینٹر',
     description:
-      'Explore pesticides, fertilizers and seeds. Compare pack sizes and request current prices and availability from Bismillah Spray Center.',
+      'Browse pesticides, insecticides, herbicides, fungicides, fertilizers and seeds at Bismillah Spray Center Minchinabad. Request current prices and availability.',
+    descriptionUr:
+      'بسم اللہ سپرے سینٹر منچن آباد میں کیڑے مار ادویات، جڑی بوٹی مار، پھپھوندی کش، کھاد اور بیج دیکھیں۔',
   },
   '/services': {
-    title: 'Agricultural Services',
+    title: 'Agricultural Services in Minchinabad – Crop Consultation & Spraying | Bismillah Spray Center',
+    titleUr: 'منچن آباد میں زرعی خدمات – فصل مشاورت اور سپرے | بسم اللہ سپرے سینٹر',
     description:
-      'Ask about crop consultation, spraying, soil testing and equipment support at Bismillah Spray Center in Minchinabad.',
+      'Crop consultation, spraying services, soil testing and equipment support at Bismillah Spray Center in Minchinabad, Bahawalnagar district, Punjab.',
+    descriptionUr:
+      'منچن آباد میں فصل مشاورت، سپرے، مٹی کا تجزیہ اور آلات کی مدد۔',
   },
   '/brands': {
-    title: 'Agricultural Brands',
+    title: 'Agricultural Brands – Pesticide & Fertilizer Dealers in Minchinabad | Bismillah Spray Center',
+    titleUr: 'زرعی برانڈز – منچن آباد میں کیڑے مار ادویات اور کھاد کے ڈیلر',
     description:
-      'Browse the agricultural brands available at Bismillah Spray Center and explore their products.',
+      'Authorized dealer for leading agricultural brands in Minchinabad. Browse pesticide, fertilizer and seed brands available at Bismillah Spray Center.',
+    descriptionUr:
+      'منچن آباد میں معروف زرعی برانڈز کے مجاز ڈیلر۔ بسم اللہ سپرے سینٹر پر دستیاب برانڈز دیکھیں۔',
   },
   '/media': {
-    title: 'Shop and Field Photos & Videos',
+    title: 'Shop Photos & Field Videos – Bismillah Spray Center Minchinabad',
+    titleUr: 'دکان کی تصاویر اور کھیت کی ویڈیوز – بسم اللہ سپرے سینٹر منچن آباد',
     description:
-      'See photos and videos from Bismillah Spray Center, its products, shop and agricultural field work.',
+      'Photos and videos from Bismillah Spray Center Minchinabad – our shop, agricultural products and field work across Bahawalnagar district.',
+    descriptionUr:
+      'بسم اللہ سپرے سینٹر منچن آباد کی دکان، مصنوعات اور کھیت کے کام کی تصاویر اور ویڈیوز۔',
   },
   '/faq': {
-    title: 'Frequently Asked Questions',
+    title: 'FAQs – Pesticides, Fertilizers & Crop Care | Bismillah Spray Center Minchinabad',
+    titleUr: 'عام سوالات – کیڑے مار ادویات، کھاد اور فصل کی دیکھ بھال | بسم اللہ سپرے سینٹر',
     description:
-      'Find answers to common questions about agricultural products, pesticides, fertilizers, seeds, ordering, delivery, product usage, safety guidelines at Bismillah Spray Center Minchinabad. Expert farming advice.',
+      'Answers to common questions about pesticides, fertilizers, seeds, crop protection, ordering and delivery at Bismillah Spray Center Minchinabad.',
+    descriptionUr:
+      'کیڑے مار ادویات، کھاد، بیج، فصل کی حفاظت اور آرڈر کے بارے میں عام سوالات کے جوابات۔',
   },
   '/contact': {
-    title: 'Contact Bismillah Spray Center',
+    title: 'Contact Bismillah Spray Center – Pesticide Shop in Minchinabad',
+    titleUr: 'بسم اللہ سپرے سینٹر سے رابطہ – منچن آباد میں کیڑے مار ادویات کی دکان',
     description:
-      'Contact Bismillah Spray Center in Minchinabad for product enquiries, current prices, business hours, directions and service requests.',
+      'Contact Bismillah Spray Center in Minchinabad for pesticide prices, fertilizer availability, crop advice and directions. WhatsApp, phone and map.',
+    descriptionUr:
+      'منچن آباد میں بسم اللہ سپرے سینٹر سے رابطہ کریں – قیمتیں، دستیابی، فصل مشاورت اور راستہ۔',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy',
+    title: 'Privacy Policy – Bismillah Spray Center',
     description:
       'Read how Bismillah Spray Center collects, uses and protects information provided through this website.',
   },
   '/terms-and-conditions': {
-    title: 'Terms and Conditions',
+    title: 'Terms and Conditions – Bismillah Spray Center',
     description:
       'Read the terms for using the Bismillah Spray Center website and requesting products and services.',
   },
@@ -179,19 +211,61 @@ export function structuredData({
       url: `${siteUrl}/`,
       name: settings.siteName,
       inLanguage: ['en-PK', 'ur-PK'],
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${siteUrl}/products?search={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
     },
     {
-      '@type': 'Store',
+      '@type': ['Store', 'LocalBusiness', 'AgriculturalBusiness'],
       '@id': businessId,
       name: settings.siteName,
       url: `${siteUrl}/`,
       description:
         settings.tagline ||
-        'Agricultural products and crop-care support in Minchinabad, Punjab, Pakistan.',
+        'Pesticide shop, fertilizer dealer and seed supplier in Minchinabad, Bahawalnagar, Punjab, Pakistan.',
       legalName: trust.legalName || undefined,
       identifier: trust.registrationNumber || undefined,
       taxID: trust.taxId || undefined,
-      areaServed: trust.serviceArea || undefined,
+      priceRange: 'PKR',
+      currenciesAccepted: 'PKR',
+      paymentAccepted: 'Cash, Bank Transfer',
+      areaServed: [
+        { '@type': 'City', name: 'Minchinabad' },
+        { '@type': 'City', name: 'Bahawalnagar' },
+        { '@type': 'City', name: 'Chishtian' },
+        { '@type': 'City', name: 'Haroonabad' },
+        { '@type': 'AdministrativeArea', name: 'Bahawalnagar District' },
+        { '@type': 'AdministrativeArea', name: 'Punjab, Pakistan' },
+      ],
+      knowsAbout: [
+        'Pesticides',
+        'Insecticides',
+        'Herbicides',
+        'Fungicides',
+        'Fertilizers',
+        'Agricultural Seeds',
+        'Crop Protection',
+        'Wheat Farming',
+        'Cotton Farming',
+        'Rice Cultivation',
+        'Integrated Pest Management',
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Agricultural Products',
+        itemListElement: [
+          { '@type': 'OfferCatalog', name: 'Insecticides' },
+          { '@type': 'OfferCatalog', name: 'Herbicides' },
+          { '@type': 'OfferCatalog', name: 'Fungicides' },
+          { '@type': 'OfferCatalog', name: 'Fertilizers' },
+          { '@type': 'OfferCatalog', name: 'Seeds' },
+        ],
+      },
       telephone: contact.phone,
       contactPoint: {
         '@type': 'ContactPoint',
@@ -200,12 +274,20 @@ export function structuredData({
         telephone: contact.phone,
         availableLanguage: ['English', 'Urdu'],
       },
-      address: { '@type': 'PostalAddress', streetAddress: contact.address, addressCountry: 'PK' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: contact.address,
+        addressLocality: 'Minchinabad',
+        addressRegion: 'Punjab',
+        postalCode: '62300',
+        addressCountry: 'PK',
+      },
       geo:
         Number.isFinite(contact.latitude) && Number.isFinite(contact.longitude)
           ? { '@type': 'GeoCoordinates', latitude: contact.latitude, longitude: contact.longitude }
-          : undefined,
+          : { '@type': 'GeoCoordinates', latitude: 30.225935, longitude: 73.515619 },
       logo: settings.siteLogo || `${siteUrl}/icon-512.png`,
+      image: settings.siteLogo || `${siteUrl}/og-image.png`,
       hasMap: contact.googleMaps,
       sameAs: [
         ...new Set(
@@ -347,12 +429,28 @@ export function structuredData({
     })
   if (article)
     graph.push({
-      '@type': 'Article',
+      '@type': 'BlogPosting',
+      '@id': `${canonical}#article`,
       headline: title,
       description,
+      url: canonical,
       datePublished: article.publishedTime,
-      dateModified: article.modifiedTime,
-      author: { '@type': 'Person', name: article.author },
+      dateModified: article.modifiedTime || article.publishedTime,
+      author: { '@type': 'Person', name: article.author || settings.siteName },
+      publisher: {
+        '@type': 'Organization',
+        '@id': businessId,
+        name: settings.siteName,
+        logo: { '@type': 'ImageObject', url: settings.siteLogo || `${siteUrl}/icon-512.png` },
+      },
+      image: article.image
+        ? { '@type': 'ImageObject', url: article.image }
+        : { '@type': 'ImageObject', url: `${siteUrl}/og-image.png` },
+      keywords: Array.isArray(article.keywords) ? article.keywords.join(', ') : article.keywords,
+      inLanguage: locale === 'ur' ? 'ur-PK' : 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      about: { '@id': businessId },
     })
   return { '@context': 'https://schema.org', '@graph': graph }
 }

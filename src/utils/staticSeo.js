@@ -72,12 +72,31 @@ export function routeHtml(template, path, base, override) {
     '<meta data-rh="true" name="description" content="' +
     escapeHtml(description) +
     '">\n' +
+    '<meta data-rh="true" name="keywords" content="' +
+    escapeHtml(
+      plain === '/'
+        ? 'pesticide shop Minchinabad, fertilizer dealer Minchinabad, spray center Minchinabad, agricultural store Bahawalnagar, seed shop Minchinabad, crop protection Punjab Pakistan'
+        : plain === '/products'
+          ? 'pesticides Pakistan, fertilizers Pakistan, herbicides, fungicides, agricultural seeds, crop protection products'
+          : plain === '/blog'
+            ? 'wheat farming Pakistan, fertilizer guide, pest control crops, agriculture knowledge hub Pakistan'
+            : plain === '/contact'
+              ? 'contact Bismillah Spray Center, pesticide shop Minchinabad phone, agricultural store Bahawalnagar'
+              : 'Bismillah Spray Center, agricultural products Minchinabad, pesticides fertilizers seeds Pakistan',
+    ) +
+    '">\n' +
     '<meta data-rh="true" name="robots" content="' +
     (excluded ? 'noindex, follow' : 'index, follow, max-image-preview:large') +
     '">\n' +
     '<link data-rh="true" rel="canonical" href="' +
     escapeHtml(canonical) +
     '">\n' +
+    (excluded
+      ? ''
+      : '<meta data-rh="true" name="geo.region" content="PK-PB">\n' +
+        '<meta data-rh="true" name="geo.placename" content="Minchinabad, Bahawalnagar, Punjab, Pakistan">\n' +
+        '<meta data-rh="true" name="geo.position" content="30.225935;73.515619">\n' +
+        '<meta data-rh="true" name="ICBM" content="30.225935, 73.515619">\n') +
     '\n' +
     '<meta data-rh="true" property="og:type" content="website">\n' +
     '<meta data-rh="true" property="og:locale" content="' +

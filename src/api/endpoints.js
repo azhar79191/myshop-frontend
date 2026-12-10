@@ -31,6 +31,18 @@ export const ENDPOINTS = {
     delete: (id) => `/contact/${id}`,
   },
 
+  // Blog
+  blog: {
+    list: `/blog`,
+    sitemap: `/blog/sitemap`,
+    bySlug: (slug) => `/blog/${slug}`,
+    adminList: `/blog/admin/list`,
+    adminDetail: (id) => `/blog/admin/${id}`,
+    create: `/blog`,
+    update: (id) => `/blog/${id}`,
+    delete: (id) => `/blog/${id}`,
+  },
+
   // FAQs
   faqs: {
     list: `/faqs`,

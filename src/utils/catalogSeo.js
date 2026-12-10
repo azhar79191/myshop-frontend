@@ -29,20 +29,24 @@ export function catalogLanding(search, settings, locale = 'en') {
   const siteName = settings.siteName || 'Bismillah Spray Center'
   return locale === 'ur'
     ? {
-        title: name + (page ? ' — صفحہ ' + page : ''),
+        title: name + ' – ' + siteName + (page ? ' — صفحہ ' + page : ''),
         description:
           siteName +
-          ' پر ' +
+          ' منچن آباد پر ' +
           name +
           ' کے پیک سائز اور دستیابی دیکھیں۔ موجودہ قیمت اور آرڈر کے لیے رابطہ کریں۔',
       }
     : {
-        title: category + (page ? ' — Page ' + page : ''),
-        description:
-          'Browse ' +
-          category.toLowerCase() +
-          ' at ' +
+        title:
+          category +
+          ' in Minchinabad, Bahawalnagar – ' +
           siteName +
-          '. Compare pack sizes and availability, and request current prices from our team.',
+          (page ? ' — Page ' + page : ''),
+        description:
+          'Buy ' +
+          category.toLowerCase() +
+          ' in Minchinabad from ' +
+          siteName +
+          '. Genuine products, competitive prices. Contact us for availability and current rates.',
       }
 }

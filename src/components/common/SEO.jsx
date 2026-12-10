@@ -20,7 +20,7 @@ const SEO = ({
   title,
   description,
   keywords = '',
-  ogImage = '',
+  ogImage = '',,
   imageAlt = 'Bismillah Spray Center agricultural products and crop-care services',
   ogType = 'website',
   canonical = '',
@@ -43,7 +43,17 @@ const SEO = ({
   const landing =
     unlocalizedPath(path) === '/products' ? catalogLanding(search, settings, locale) : null
   title = landing?.title || configured?.title || title
+  // Use Urdu title from publicPages if available and no custom title set
+  if (!title && locale === 'ur') {
+    const urPage = publicPages[unlocalizedPath(path)]
+    if (urPage?.titleUr) title = urPage.titleUr
+  }
   description = landing?.description || configured?.description || description
+  // Use Urdu description from publicPages if available
+  if (!description && locale === 'ur') {
+    const urPage = publicPages[unlocalizedPath(path)]
+    if (urPage?.descriptionUr) description = urPage.descriptionUr
+  }
   ogImage = configured?.image || ogImage
   const fullTitle = seoTitle(t(title || ''), t(siteName))
   const finalDescription = metadataDescription(
@@ -77,7 +87,9 @@ const SEO = ({
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={finalDescription} />
-      {keywords && <meta name="keywords" content={keywords} />}
+      {(keywords || 'pesticide shop Minchinabad, fertilizer dealer Bahawalnagar, agricultural products Pakistan, spray center Minchinabad, crop protection Punjab') && (
+        <meta name="keywords" content={keywords || 'pesticide shop Minchinabad, fertilizer dealer Bahawalnagar, agricultural products Pakistan, spray center Minchinabad, crop protection Punjab'} />
+      )}
       <meta
         name="robots"
         content={excluded ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
@@ -88,6 +100,14 @@ const SEO = ({
           <link key={language} rel="alternate" hrefLang={language} href={href} />
         ))}
       <meta name="language" content={locale === 'ur' ? 'Urdu' : 'English'} />
+      {!excluded && (
+        <>
+          <meta name="geo.region" content="PK-PB" />
+          <meta name="geo.placename" content="Minchinabad, Bahawalnagar, Punjab, Pakistan" />
+          <meta name="geo.position" content="30.225935;73.515619" />
+          <meta name="ICBM" content="30.225935, 73.515619" />
+        </>
+      )}
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={finalCanonical} />
       <meta property="og:title" content={fullTitle} />

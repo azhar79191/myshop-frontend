@@ -20,11 +20,14 @@ export async function sitemapXml({ base, apiBase, fetcher = fetch }) {
     if (!Array.isArray(result.data)) throw new Error('Invalid product catalogue response')
     return result
   }
-  const [first, settings] = await Promise.all([
+  const [first, settings, blogArticles] = await Promise.all([
     load(1),
     fetcher(`${endpoint}/site-settings`, { signal })
       .then(async (response) => (response.ok ? (await response.json()).data || {} : {}))
       .catch(() => ({})),
+    fetcher(`${endpoint}/blog/sitemap`, { signal })
+      .then(async (response) => (response.ok ? (await response.json()).data || [] : []))
+      .catch(() => []),
   ])
   const totalPages = Math.max(1, Number(first.pagination?.totalPages) || 1)
   if (!Number.isSafeInteger(totalPages) || totalPages > 200)
@@ -54,6 +57,20 @@ export async function sitemapXml({ base, apiBase, fetcher = fetch }) {
         '/products?' + new URLSearchParams({ category: product.category }),
         validDate(settings.pageUpdatedAt?.['/products']),
       )
+  }
+  // Blog index and category pages
+  paths.set('/blog', null)
+  for (const cat of ['crop-guides', 'pest-control', 'fertilizers', 'plant-diseases', 'seeds', 'seasonal-farming']) {
+    paths.set(`/blog/category/${cat}`, null)
+  }
+  // Published blog articles
+  for (const article of blogArticles) {
+    if (typeof article.slug === 'string' && article.slug.trim()) {
+      paths.set(
+        `/blog/${article.slug}`,
+        validDate(article.lastUpdatedAt || article.updatedAt || article.publishedAt),
+      )
+    }
   }
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' +

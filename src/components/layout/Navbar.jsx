@@ -16,6 +16,7 @@ const links = [
   ['Services', '/services'],
   ['Brands', '/brands'],
   ['Media', '/media'],
+  ['Blog', '/blog'],
   ['FAQ', '/faq'],
 ]
 

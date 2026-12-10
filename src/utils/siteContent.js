@@ -33,20 +33,19 @@ export function pageMetadata(settings, path, locale = 'en') {
   const content = contentSettings(settings)
   const custom = content.seoPages[path] || {}
   const copy = pageCopy(settings, path, locale)
-  const locationTitle =
-    path === '/'
-      ? {
-          en: 'Agricultural Products in Minchinabad',
-          ur: 'منچن آباد میں زرعی مصنوعات',
-        }
-      : null
+  // Use keyword-rich titles from publicPages as the default (admin can override via seoPages)
+  const pageDefault = publicPages[path]
+  const defaultTitle =
+    locale === 'ur' && pageDefault?.titleUr
+      ? pageDefault.titleUr
+      : pageDefault?.title || copy.heading
+  const defaultDescription =
+    locale === 'ur' && pageDefault?.descriptionUr
+      ? pageDefault.descriptionUr
+      : pageDefault?.description || copy.intro
   return {
-    title:
-      contentText(custom.title, locale, settings) ||
-      (locationTitle ? contentText(locationTitle, locale, settings) : copy.heading),
-    description:
-      contentText(custom.description, locale, settings) ||
-      contentText(publicPages[path]?.description || copy.intro, locale, settings),
+    title: contentText(custom.title, locale, settings) || defaultTitle,
+    description: contentText(custom.description, locale, settings) || defaultDescription,
     image: custom.image || '',
   }
 }
