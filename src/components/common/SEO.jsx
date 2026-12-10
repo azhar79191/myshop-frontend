@@ -20,7 +20,7 @@ const SEO = ({
   title,
   description,
   keywords = '',
-  ogImage = '',,
+  ogImage = '',
   imageAlt = 'Bismillah Spray Center agricultural products and crop-care services',
   ogType = 'website',
   canonical = '',
