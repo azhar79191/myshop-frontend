@@ -21,16 +21,18 @@ export default function BlogCard({ article, featured = false }) {
   const { locale } = useLanguage()
   const cat = CATEGORY_MAP[article.category]
   const dateStr = formatDate(article.publishedAt, locale)
+  const title = (locale === 'ur' && article.translations?.ur?.title) || article.title
+  const intro = (locale === 'ur' && article.translations?.ur?.introduction) || article.introduction
 
   return (
     <article
       className={`blog-card${featured ? ' blog-card--featured' : ''}`}
-      aria-label={article.title}
+      aria-label={title}
     >
       <Link to={`/blog/${article.slug}`} className="blog-card-image-link" tabIndex={-1} aria-hidden="true">
         <LazyImage
           src={article.featuredImage}
-          alt={article.featuredImageAlt || article.title}
+          alt={article.featuredImageAlt || title}
           className="blog-card-image"
           imgClassName="blog-card-img"
         />
@@ -42,9 +44,9 @@ export default function BlogCard({ article, featured = false }) {
           </Link>
         )}
         <h2 className="blog-card-title">
-          <Link to={`/blog/${article.slug}`}>{article.title}</Link>
+          <Link to={`/blog/${article.slug}`}>{title}</Link>
         </h2>
-        {article.introduction && <p className="blog-card-intro">{article.introduction}</p>}
+        {intro && <p className="blog-card-intro">{intro}</p>}
         <div className="blog-card-meta">
           {dateStr && (
             <span className="blog-card-meta-item">

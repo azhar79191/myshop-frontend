@@ -166,8 +166,17 @@ html[lang='ur'] .harvest-brand small {
   .harvest-desktop-links {
     display: none !important;
   }
-  .harvest-nav-lang {
-    display: none;
+  .lang-switch {
+    min-height: 32px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 639px) {
+  .lang-switch {
+    min-height: 28px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
   }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -201,11 +210,6 @@ html[lang='ur'] .harvest-brand small {
   .harvest-site .harvest-brand-icon {
     width: 30px;
     height: 30px;
-  }
-  .harvest-nav-actions .quote-nav,
-  .harvest-nav-actions .lang-switch {
-    font-size: 0.65rem;
-    padding-inline: 0.45rem;
   }
 }
 html[lang='ur'] .site-footer :is(h3, h4, h5) {

@@ -211,11 +211,9 @@ const Navbar = () => {
           </T>
         </Localized>
 
-        {/* Actions — desktop shows lang switch + CTA, mobile shows CTA only */}
+        {/* Actions — lang switch + CTA always visible */}
         <div className="harvest-nav-actions">
-          <span className="harvest-nav-lang">
-            <LanguageSwitch />
-          </span>
+          <LanguageSwitch />
           <Link to="/contact" className="harvest-nav-cta">
             <T>Contact Us</T>
             <ArrowUpRight size={15} aria-hidden="true" />
