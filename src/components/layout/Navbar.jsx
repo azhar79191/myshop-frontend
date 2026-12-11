@@ -187,7 +187,7 @@ const Navbar = () => {
         <Localized
           as="nav"
           aria-label="Main navigation"
-          className="harvest-desktop-links"
+          className="harvest-desktop-links hidden lg:flex"
         >
           <T>
             {links.map(([label, path]) =>
@@ -214,7 +214,7 @@ const Navbar = () => {
         {/* Actions — lang switch + CTA always visible */}
         <div className="harvest-nav-actions">
           <LanguageSwitch />
-          <Link to="/contact" className="harvest-nav-cta">
+          <Link to="/contact" className="harvest-nav-cta hidden lg:inline-flex">
             <T>Contact Us</T>
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
