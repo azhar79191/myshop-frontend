@@ -161,17 +161,13 @@ html[lang='ur'] .harvest-brand small {
     flex: 1;
     justify-content: center;
   }
-  .harvest-hamburger {
-    display: none !important;
-  }
 }
 @media (max-width: 1023px) {
-  .harvest-desktop-links,
-  .harvest-nav-actions {
+  .harvest-desktop-links {
     display: none !important;
   }
-  .harvest-hamburger {
-    display: inline-flex !important;
+  .harvest-nav-lang {
+    display: none;
   }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
