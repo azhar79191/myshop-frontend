@@ -3,10 +3,11 @@ import { Localized } from '../../i18n/Language'
 import { LanguageSwitch, T } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '../../routing/localizedRouter'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import { getServiceEntries, groupServiceEntries } from '../../utils/servicePages'
 import { getServiceIcon } from '../../data/serviceIcons'
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import '../../styles/serviceNavigation.css'
 
 const links = [
@@ -155,10 +156,147 @@ const ServicesMenu = ({ services, pathname }) => {
   )
 }
 
+/* ── Mobile drawer ── */
+const MobileServicesAccordion = ({ services, pathname, onClose }) => {
+  const [open, setOpen] = useState(false)
+  const groups = groupServiceEntries(getServiceEntries(services))
+
+  return (
+    <div className="mobile-drawer-accordion">
+      <div className="mobile-drawer-accordion-trigger">
+        <Link
+          to="/services"
+          className={`mobile-drawer-link${pathname.includes('/services') ? ' is-active' : ''}`}
+          onClick={onClose}
+        >
+          <T>Services</T>
+        </Link>
+        {groups.length > 0 && (
+          <button
+            type="button"
+            className="mobile-drawer-accordion-toggle"
+            aria-expanded={open}
+            onClick={() => setOpen((c) => !c)}
+            aria-label="Toggle services submenu"
+          >
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      {open && groups.length > 0 && (
+        <div className="mobile-drawer-submenu">
+          {groups.map(({ category, services: groupServices }) =>
+            groupServices.map(({ service, slug }) => {
+              const Icon = getServiceIcon(service.icon)
+              return (
+                <Link
+                  key={slug}
+                  to={`/services/${slug}`}
+                  className="mobile-drawer-sublink"
+                  onClick={onClose}
+                >
+                  <span className="mobile-drawer-sublink-icon">
+                    <Icon size={14} aria-hidden="true" />
+                  </span>
+                  <T>{service.title}</T>
+                </Link>
+              )
+            }),
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const MobileDrawer = ({ open, onClose, services, pathname, siteName }) => {
+  useBodyScrollLock(open)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  return (
+    <>
+      {/* Overlay */}
+      <div
+        className={`mobile-drawer-overlay${open ? ' is-open' : ''}`}
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      {/* Drawer panel */}
+      <div
+        className={`mobile-drawer${open ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+      >
+        <div className="mobile-drawer-header">
+          <span className="mobile-drawer-title">
+            <T>{siteName}</T>
+          </span>
+          <Localized
+            as="button"
+            type="button"
+            className="mobile-drawer-close"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+          >
+            <X size={22} aria-hidden="true" />
+          </Localized>
+        </div>
+
+        <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
+          {links.map(([label, path]) =>
+            path === '/services' ? (
+              <MobileServicesAccordion
+                key={path}
+                services={services}
+                pathname={pathname}
+                onClose={onClose}
+              />
+            ) : (
+              <Link
+                key={path}
+                to={path}
+                className={`mobile-drawer-link${
+                  (path === '/' ? pathname === '/' : pathname.startsWith(path)) ? ' is-active' : ''
+                }`}
+                aria-current={
+                  (path === '/' ? pathname === '/' : pathname.startsWith(path))
+                    ? 'page'
+                    : undefined
+                }
+                onClick={onClose}
+              >
+                <T>{label}</T>
+              </Link>
+            ),
+          )}
+          <Link to="/contact" className="mobile-drawer-cta" onClick={onClose}>
+            <T>Contact Us</T>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </nav>
+
+        <div className="mobile-drawer-footer">
+          <LanguageSwitch />
+        </div>
+      </div>
+    </>
+  )
+}
+
 const Navbar = () => {
   const { siteName, tagline, services = [] } = useSiteSettings()
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 12)
@@ -167,58 +305,87 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
+  useEffect(() => {
+    setDrawerOpen(false)
+  }, [pathname])
+
   return (
-    <header className={`harvest-header ${scrolled ? 'harvest-header-scrolled' : ''}`}>
-      {/* ── Main nav bar ── */}
-      <div className="container-premium harvest-nav">
-        <Localized as={Link} to="/" className="harvest-brand" aria-label={`${siteName} home`}>
-          <BrandMark />
-          <span>
-            <strong>
-              <T>{siteName}</T>
-            </strong>
-            <small>
-              <T>{tagline}</T>
-            </small>
-          </span>
-        </Localized>
+    <>
+      <header className={`harvest-header ${scrolled ? 'harvest-header-scrolled' : ''}`}>
+        <div className="container-premium harvest-nav">
+          {/* Brand */}
+          <Localized as={Link} to="/" className="harvest-brand" aria-label={`${siteName} home`}>
+            <BrandMark />
+            <span>
+              <strong>
+                <T>{siteName}</T>
+              </strong>
+              <small>
+                <T>{tagline}</T>
+              </small>
+            </span>
+          </Localized>
 
-        <Localized
-          as="nav"
-          aria-label="Main navigation"
-          className="harvest-desktop-links"
-        >
-          <T>
-            {links.map(([label, path]) =>
-              path === '/services' ? (
-                <ServicesMenu key={path} services={services} pathname={pathname} />
-              ) : (
-                <Link
-                  key={path}
-                  to={path}
-                  aria-current={
-                    (path === '/' ? pathname === '/' : pathname.startsWith(path))
-                      ? 'page'
-                      : undefined
-                  }
-                  className="harvest-nav-link"
-                >
-                  <T>{label}</T>
-                </Link>
-              ),
-            )}
-          </T>
-        </Localized>
+          {/* Desktop nav */}
+          <Localized
+            as="nav"
+            aria-label="Main navigation"
+            className="harvest-desktop-links"
+          >
+            <T>
+              {links.map(([label, path]) =>
+                path === '/services' ? (
+                  <ServicesMenu key={path} services={services} pathname={pathname} />
+                ) : (
+                  <Link
+                    key={path}
+                    to={path}
+                    aria-current={
+                      (path === '/' ? pathname === '/' : pathname.startsWith(path))
+                        ? 'page'
+                        : undefined
+                    }
+                    className="harvest-nav-link"
+                  >
+                    <T>{label}</T>
+                  </Link>
+                ),
+              )}
+            </T>
+          </Localized>
 
-        <div className="harvest-nav-actions">
-          <LanguageSwitch />
-          <Link to="/contact" className="harvest-nav-cta">
-            <T>Contact Us</T>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          {/* Desktop actions */}
+          <div className="harvest-nav-actions">
+            <LanguageSwitch />
+            <Link to="/contact" className="harvest-nav-cta">
+              <T>Contact Us</T>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Mobile hamburger */}
+          <Localized
+            as="button"
+            type="button"
+            className="harvest-hamburger"
+            aria-label="Open navigation menu"
+            aria-expanded={drawerOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setDrawerOpen(true)}
+          >
+            <Menu size={22} aria-hidden="true" />
+          </Localized>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <MobileDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        services={services}
+        pathname={pathname}
+        siteName={siteName}
+      />
+    </>
   )
 }
 

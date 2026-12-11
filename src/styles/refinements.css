@@ -346,9 +346,6 @@ html[lang='ur'] .site-modal :is(button, select) {
   .quote-summary {
     position: static;
   }
-  .site-mobile-menu {
-    margin-block-end: calc(80px + env(safe-area-inset-bottom));
-  }
 }
 
 /* Keep product actions in separate rows, including long Urdu labels. */

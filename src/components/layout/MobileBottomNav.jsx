@@ -1,9 +1,23 @@
 import { useEffect, useState } from 'react'
-import { Home, Box, Settings, Mail, ClipboardList, MoreHorizontal, Info, Tags, Images, BookOpen } from 'lucide-react'
+import {
+  Home,
+  Box,
+  Settings,
+  Mail,
+  MoreHorizontal,
+  Info,
+  Tags,
+  BookOpen,
+  HelpCircle,
+  Shield,
+  FileText,
+  X,
+  ClipboardList,
+} from 'lucide-react'
 import { Localized, T } from '../../i18n/Language'
 import { Link, useLocation } from '../../routing/localizedRouter'
 import { useQuote } from '../../contexts/QuoteContext'
-import Modal from '../ui/Modal'
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 
 const mainItems = [
   { name: 'Home', path: '/', icon: Home },
@@ -15,9 +29,66 @@ const mainItems = [
 const moreItems = [
   { name: 'About Us', path: '/about', icon: Info },
   { name: 'Brands', path: '/brands', icon: Tags },
-  { name: 'Media', path: '/media', icon: Images },
   { name: 'Blog', path: '/blog', icon: BookOpen },
+  { name: 'FAQ', path: '/faq', icon: HelpCircle },
+  { name: 'Privacy Policy', path: '/privacy-policy', icon: Shield },
+  { name: 'Terms of Service', path: '/terms-and-conditions', icon: FileText },
 ]
+
+function MoreSheet({ open, onClose }) {
+  useBodyScrollLock(open)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  return (
+    <>
+      <div
+        className={`more-sheet-overlay${open ? ' is-open' : ''}`}
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <div
+        className={`more-sheet${open ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="More navigation options"
+      >
+        <div className="more-sheet-handle" aria-hidden="true" />
+        <div className="more-sheet-header">
+          <span className="more-sheet-title">
+            <T>More</T>
+          </span>
+          <Localized
+            as="button"
+            type="button"
+            className="more-sheet-close"
+            onClick={onClose}
+            aria-label="Close menu"
+          >
+            <X size={20} aria-hidden="true" />
+          </Localized>
+        </div>
+        <nav className="more-sheet-nav" aria-label="Additional navigation">
+          {moreItems.map(({ name, path, icon: Icon }) => (
+            <Link key={path} to={path} className="more-sheet-link" onClick={onClose}>
+              <span className="more-sheet-link-icon">
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              <T>{name}</T>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </>
+  )
+}
 
 export default function MobileBottomNav() {
   const location = useLocation()
@@ -34,27 +105,7 @@ export default function MobileBottomNav() {
 
   return (
     <>
-      <Modal
-        open={showMore}
-        onClose={() => setShowMore(false)}
-        title="More Pages"
-        mobileOnly
-        className="site-mobile-menu"
-      >
-        <div className="site-more-links">
-          {moreItems.map(({ name, path, icon: Icon }) => (
-            <Link
-              key={path}
-              to={path}
-              aria-current={active(path) ? 'page' : undefined}
-              onClick={() => setShowMore(false)}
-            >
-              <Icon size={24} />
-              <T>{name}</T>
-            </Link>
-          ))}
-        </div>
-      </Modal>
+      <MoreSheet open={showMore} onClose={() => setShowMore(false)} />
 
       <Localized
         as="nav"
@@ -62,8 +113,13 @@ export default function MobileBottomNav() {
         aria-label="Mobile bottom navigation"
       >
         {mainItems.map(({ name, path, icon: Icon }) => (
-          <Link key={path} to={path} aria-current={active(path) ? 'page' : undefined}>
-            <Icon size={21} />
+          <Link
+            key={path}
+            to={path}
+            className={`mbn-item${active(path) ? ' is-active' : ''}`}
+            aria-current={active(path) ? 'page' : undefined}
+          >
+            <Icon size={20} aria-hidden="true" />
             <span>
               <T>{name}</T>
             </span>
@@ -72,14 +128,14 @@ export default function MobileBottomNav() {
 
         <Link
           to="/quote"
-          aria-label={`Quote (${quoteCount})`}
+          className={`mbn-item${active('/quote') ? ' is-active' : ''}`}
+          aria-label={`Quote${quoteCount > 0 ? ` (${quoteCount})` : ''}`}
           aria-current={active('/quote') ? 'page' : undefined}
-          className="mobile-bottom-nav-quote"
         >
-          <span className="mobile-quote-icon-wrap">
-            <ClipboardList size={21} />
+          <span className="mbn-badge-wrap">
+            <ClipboardList size={20} aria-hidden="true" />
             {quoteCount > 0 && (
-              <span className="mobile-quote-badge" aria-hidden="true">
+              <span className="mbn-badge" aria-hidden="true">
                 {quoteCount > 9 ? '9+' : quoteCount}
               </span>
             )}
@@ -92,12 +148,13 @@ export default function MobileBottomNav() {
         <Localized
           as="button"
           type="button"
+          className={`mbn-item${showMore ? ' is-active' : ''}`}
           onClick={() => setShowMore(true)}
           aria-label="More pages"
           aria-haspopup="dialog"
           aria-expanded={showMore}
         >
-          <MoreHorizontal size={21} />
+          <MoreHorizontal size={20} aria-hidden="true" />
           <span>
             <T>More</T>
           </span>

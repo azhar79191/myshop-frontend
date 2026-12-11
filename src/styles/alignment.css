@@ -158,6 +158,20 @@ html[lang='ur'] .harvest-brand small {
   .harvest-desktop-links {
     display: flex;
     gap: clamp(0.5rem, 1vw, 1.5rem);
+    flex: 1;
+    justify-content: center;
+  }
+  .harvest-hamburger {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .harvest-desktop-links,
+  .harvest-nav-actions {
+    display: none !important;
+  }
+  .harvest-hamburger {
+    display: inline-flex !important;
   }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
