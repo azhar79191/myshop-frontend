@@ -12,6 +12,7 @@ import {
   FaYoutube,
   FaClock,
 } from 'react-icons/fa'
+import { ArrowUpRight } from 'lucide-react'
 import { useBrands } from '../../hooks/useBrands'
 import { contentText } from '../../utils/siteContent'
 import BrandMark from '../ui/BrandMark'
@@ -22,6 +23,7 @@ const Footer = () => {
   const { locale } = useLanguage()
   const { brands } = useBrands()
   const { siteName, tagline, contact, social, businessHours, categories } = settings
+  const contactEmail = typeof contact.email === 'string' ? contact.email.trim() : ''
   const quickLinks = [
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about' },
@@ -57,7 +59,7 @@ const Footer = () => {
           <div className="footer-brand">
             <div className="footer-brand-heading mb-5 flex items-start gap-3 group">
               <BrandMark size={44} />
-              <div>
+              <div className="footer-links">
                 <h3 className="footer-business-name font-black text-gold-200">
                   <T>{siteName}</T>
                 </h3>
@@ -109,15 +111,12 @@ const Footer = () => {
             <h4 className="mb-4 text-lg font-bold text-gold-200">
               <T>Quick Links</T>
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="footer-link-list footer-quick-list">
               <T>
                 {quickLinks.map((link) => (
                   <li key={link.path}>
-                    <Link
-                      to={link.path}
-                      className="flex items-center gap-2 text-sm text-primary-800 transition hover:text-gold-200"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-gold-200" />
+                    <Link to={link.path} className="footer-link">
+                      <ArrowUpRight size={14} aria-hidden="true" />
                       <T>{link.name}</T>
                     </Link>
                   </li>
@@ -126,19 +125,16 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="footer-links">
             <h4 className="mb-4 text-lg font-bold text-gold-200">
               <T>Our Products</T>
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="footer-link-list footer-product-list">
               <T>
                 {productLinks.map((link) => (
                   <li key={link.name}>
-                    <Link
-                      to={link.path}
-                      className="flex items-center gap-2 text-sm text-primary-800 transition hover:text-gold-200"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-gold-200" />
+                    <Link to={link.path} className="footer-link">
+                      <ArrowUpRight size={14} aria-hidden="true" />
                       <T>{link.name}</T>
                     </Link>
                   </li>
@@ -151,15 +147,12 @@ const Footer = () => {
             <h4 className="mb-4 text-lg font-bold text-gold-200">
               <T>Brands</T>
             </h4>
-            <ul>
+            <ul className="footer-brand-list">
               <T>
                 {brandLinks.map((link) => (
                   <li key={link.name}>
-                    <Link
-                      to={link.path}
-                      className="flex items-center gap-2 text-sm text-primary-800 transition hover:text-gold-200"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-gold-200" />
+                    <Link to={link.path} className="footer-link">
+                      <ArrowUpRight size={13} aria-hidden="true" />
                       <T>{link.name}</T>
                     </Link>
                   </li>
@@ -193,17 +186,19 @@ const Footer = () => {
                   <bdi dir="ltr">{`+${contact.whatsapp.replace(/[^0-9]/g, '')}`}</bdi>
                 </a>
               </li>
-              <li>
-                <a
-                  href={getEmailLink(contact.email)}
-                  className="flex items-start gap-2.5 text-sm text-primary-800 transition hover:text-gold-200"
-                >
-                  <FaEnvelope className="mt-0.5 h-4 w-4 text-gold-200" />
-                  <bdi dir="ltr" className="footer-email">
-                    {contact.email}
-                  </bdi>
-                </a>
-              </li>
+              {contactEmail && (
+                <li>
+                  <a
+                    href={getEmailLink(contactEmail)}
+                    className="flex items-start gap-2.5 text-sm text-primary-800 transition hover:text-gold-200"
+                  >
+                    <FaEnvelope className="mt-0.5 h-4 w-4 text-gold-200" />
+                    <bdi dir="ltr" className="footer-email">
+                      {contactEmail}
+                    </bdi>
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={contact.googleMaps}

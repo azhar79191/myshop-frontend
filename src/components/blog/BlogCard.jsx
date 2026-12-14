@@ -2,7 +2,9 @@ import { Link } from '../../routing/localizedRouter'
 import { useLanguage } from '../../i18n/Language'
 import { CATEGORY_MAP, READING_TIME_LABEL } from '../../data/blogData'
 import LazyImage from '../common/LazyImage'
-import { Calendar, Clock } from 'lucide-react'
+import BlogCategoryIcon from './BlogCategoryIcon'
+import { ArrowUpRight, CalendarDays, Clock3 } from 'lucide-react'
+import { T } from '../../i18n/Language'
 
 const formatDate = (iso, locale) => {
   if (!iso) return ''
@@ -25,21 +27,25 @@ export default function BlogCard({ article, featured = false }) {
   const intro = (locale === 'ur' && article.translations?.ur?.introduction) || article.introduction
 
   return (
-    <article
-      className={`blog-card${featured ? ' blog-card--featured' : ''}`}
-      aria-label={title}
-    >
-      <Link to={`/blog/${article.slug}`} className="blog-card-image-link" tabIndex={-1} aria-hidden="true">
+    <article className={`blog-card${featured ? ' blog-card--featured' : ''}`}>
+      <Link
+        to={`/blog/${article.slug}`}
+        className="blog-card-image-link"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <LazyImage
           src={article.featuredImage}
           alt={article.featuredImageAlt || title}
           className="blog-card-image"
           imgClassName="blog-card-img"
+          sizes={featured ? '(max-width: 767px) 100vw, 45vw' : '(max-width: 639px) 100vw, 33vw'}
         />
       </Link>
       <div className="blog-card-body">
         {cat && (
           <Link to={`/blog/category/${article.category}`} className="blog-card-category">
+            <BlogCategoryIcon slug={article.category} size={14} />
             {locale === 'ur' ? cat.labelUr : cat.label}
           </Link>
         )}
@@ -50,17 +56,21 @@ export default function BlogCard({ article, featured = false }) {
         <div className="blog-card-meta">
           {dateStr && (
             <span className="blog-card-meta-item">
-              <Calendar size={13} aria-hidden="true" />
+              <CalendarDays size={14} aria-hidden="true" />
               <time dateTime={article.publishedAt}>{dateStr}</time>
             </span>
           )}
           {article.readingTime && (
             <span className="blog-card-meta-item">
-              <Clock size={13} aria-hidden="true" />
+              <Clock3 size={14} aria-hidden="true" />
               {READING_TIME_LABEL(article.readingTime, locale)}
             </span>
           )}
         </div>
+        <Link to={`/blog/${article.slug}`} className="blog-card-read-link">
+          <T>Read guide</T>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </div>
     </article>
   )

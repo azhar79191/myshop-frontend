@@ -1,5 +1,5 @@
 import { DEFAULT_SITE_SETTINGS } from '../src/data/defaultSiteSettings.js'
-import { BLOG_CATEGORIES, CATEGORY_MAP } from '../src/data/blogData.js'
+import { BLOG_CATEGORIES, CATEGORY_MAP, READING_TIME_LABEL } from '../src/data/blogData.js'
 import { mergeSettings } from '../src/utils/mergeSettings.js'
 import { pageCopy, pageMetadata, contentText } from '../src/utils/siteContent.js'
 import { routeHtml } from '../src/utils/staticSeo.js'
@@ -230,29 +230,39 @@ export function createBlogPageHandler({
           .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
           .join('')
         const faqMarkup = articleFaqs.length
-          ? `<section><h2>${escapeHtml(t('Questions and answers'))}</h2>${articleFaqs
+          ? `<section class="blog-faqs"><h2 class="blog-section-title">${escapeHtml(t('Questions and answers'))}</h2>${articleFaqs
               .map(
                 (faq) =>
-                  `<article><h3>${text(faq.question)}</h3><p>${text(faq.answer)}</p></article>`,
+                  `<article class="blog-faq-item"><h3 class="blog-faq-question">${text(faq.question)}</h3><p class="blog-faq-answer">${text(faq.answer)}</p></article>`,
               )
               .join('')}</section>`
           : ''
+        const publishedAt = validDate(article.publishedAt)
+        const categoryInfo = CATEGORY_MAP[article.category]
+        const articleCategory = categoryInfo
+          ? `<a class="blog-article-category" href="${localizedPath(`/blog/category/${article.category}`, locale)}">${escapeHtml(t(locale === 'ur' ? categoryInfo.labelUr : categoryInfo.label))}</a>`
+          : ''
         const relatedMarkup = (article.related || [])
           .filter((item) => typeof item.slug === 'string' && item.slug)
-          .map(
-            (item) =>
-              `<li><a href="${localizedPath(`/blog/${encodeURIComponent(item.slug)}`, locale)}">${text(item.title)}</a></li>`,
-          )
+          .map((item) => {
+            const relatedUrl = localizedPath(`/blog/${encodeURIComponent(item.slug)}`, locale)
+            return `<article class="blog-card"><div class="blog-card-body"><h3 class="blog-card-title"><a href="${relatedUrl}">${text(item.title)}</a></h3><a class="blog-card-read-link" href="${relatedUrl}">${escapeHtml(t('Read guide'))} <span aria-hidden="true">↗</span></a></div></article>`
+          })
           .join('')
-        const publishedAt = validDate(article.publishedAt)
-        const published = publishedAt
-          ? `<time datetime="${escapeHtml(publishedAt)}">${escapeHtml(publishedAt.slice(0, 10))}</time>`
+        const publishedMeta = publishedAt
+          ? `<span class="blog-article-meta-item"><time datetime="${escapeHtml(publishedAt)}">${escapeHtml(publishedAt.slice(0, 10))}</time></span>`
           : ''
-        const categories = CATEGORY_MAP[article.category]
-        const categoryLink = categories
-          ? `<a href="${localizedPath(`/blog/category/${article.category}`, locale)}">${text(locale === 'ur' ? categories.labelUr : categories.label)}</a>`
+        const readingMeta = article.readingTime
+          ? `<span class="blog-article-meta-item">${escapeHtml(READING_TIME_LABEL(article.readingTime, locale))}</span>`
           : ''
-        content = `<main class="public-page-main"><nav aria-label="${escapeHtml(t('Breadcrumb'))}"><a href="${localizedPath('/', locale)}">${escapeHtml(t('Home'))}</a> · <a href="${blogPath}">${escapeHtml(t('Knowledge Hub'))}</a>${categoryLink ? ` · ${categoryLink}` : ''}</nav><article><h1>${escapeHtml(visibleTitle)}</h1>${image ? `<img src="${escapeHtml(image)}" alt="${text(article.featuredImageAlt || visibleTitle)}" width="1200" height="675" fetchpriority="high" style="max-width:100%;height:auto">` : ''}<p>${escapeHtml(visibleIntro)}</p><p>${published} · ${text(article.author || settings.siteName)}</p>${paragraphs}${faqMarkup}${relatedMarkup ? `<nav aria-label="${escapeHtml(t('Related Articles'))}"><h2>${escapeHtml(t('Related Articles'))}</h2><ul>${relatedMarkup}</ul></nav>` : ''}<p><a href="${localizedPath('/contact', locale)}">${escapeHtml(t('Contact'))}</a></p></article></main>`
+        const categorySidebar = [
+          `<a class="blog-sidebar-category" href="${blogPath}">${escapeHtml(t('All Articles'))}</a>`,
+          ...BLOG_CATEGORIES.map(
+            (category) =>
+              `<a class="blog-sidebar-category" href="${localizedPath(`/blog/category/${category.slug}`, locale)}">${escapeHtml(t(locale === 'ur' ? category.labelUr : category.label))}</a>`,
+          ),
+        ].join('')
+        content = `<main class="blog-article-page"><div class="container-premium blog-article-shell"><nav aria-label="${escapeHtml(t('Breadcrumb'))}" class="blog-breadcrumb"><a href="${localizedPath('/', locale)}">${escapeHtml(t('Home'))}</a> · <a href="${blogPath}">${escapeHtml(t('Knowledge Hub'))}</a>${categoryInfo ? ` · <a href="${localizedPath(`/blog/category/${article.category}`, locale)}">${escapeHtml(t(locale === 'ur' ? categoryInfo.labelUr : categoryInfo.label))}</a>` : ''} · <span class="blog-breadcrumb-current">${escapeHtml(visibleTitle)}</span></nav><div class="blog-article-layout"><article class="blog-article-main"><header class="blog-article-header">${articleCategory}<h1 class="blog-article-title">${escapeHtml(visibleTitle)}</h1>${visibleIntro ? `<p class="blog-article-deck">${escapeHtml(visibleIntro)}</p>` : ''}<div class="blog-article-meta">${article.author ? `<span class="blog-article-meta-item">${text(article.author)}</span>` : ''}${publishedMeta}${readingMeta}</div></header>${image ? `<figure class="blog-article-hero-image"><img src="${escapeHtml(image)}" alt="${text(article.featuredImageAlt || visibleTitle)}" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"></figure>` : ''}${paragraphs ? `<div class="blog-article-content">${paragraphs}</div>` : ''}${faqMarkup}${relatedMarkup ? `<section class="blog-related-section"><h2 class="blog-section-title">${escapeHtml(t('Related Articles'))}</h2><div class="blog-grid blog-related-grid">${relatedMarkup}</div></section>` : ''}<p><a class="blog-cta-btn" href="${localizedPath('/contact', locale)}">${escapeHtml(t('Contact'))}</a></p></article><aside class="blog-sidebar" aria-label="${escapeHtml(t('Article sidebar'))}"><div class="blog-cta-box"><h3>${escapeHtml(t('Have a farming question?'))}</h3><p>${escapeHtml(t('Contact our team for crop advice and product recommendations.'))}</p><a class="blog-cta-btn" href="${localizedPath('/contact', locale)}">${escapeHtml(t('Contact'))}</a></div><div class="blog-sidebar-box"><h3>${escapeHtml(t('Categories'))}</h3><nav aria-label="${escapeHtml(t('Blog categories'))}">${categorySidebar}</nav></div></aside></div></div></main>`
         schema = structuredData({
           settings,
           siteUrl: base,
@@ -300,13 +310,17 @@ export function createBlogPageHandler({
           if (category) path = blogPath
         }
 
-        const categoryLinks = BLOG_CATEGORIES.map(
-          (item) =>
-            `<a href="${localizedPath(`/blog/category/${item.slug}`, locale)}">${escapeHtml(t(locale === 'ur' ? item.labelUr : item.label))}</a>`,
-        ).join(' · ')
+        const activeCategory = kind === 'category' ? slug : categoryFilter
+        const categoryLinks = [
+          `<a class="blog-category-pill${!activeCategory ? ' is-active' : ''}" href="${blogPath}">${escapeHtml(t('All Topics'))}</a>`,
+          ...BLOG_CATEGORIES.map(
+            (item) =>
+              `<a class="blog-category-pill${activeCategory === item.slug ? ' is-active' : ''}" href="${localizedPath(`/blog/category/${item.slug}`, locale)}">${escapeHtml(t(locale === 'ur' ? item.labelUr : item.label))}</a>`,
+          ),
+        ].join('')
         const articleCards = articles
           .filter((article) => typeof article.slug === 'string' && article.slug)
-          .map((article) => {
+          .map((article, index) => {
             const translatedTitle =
               locale === 'ur' && article.translations?.ur?.title
                 ? article.translations.ur.title
@@ -318,7 +332,9 @@ export function createBlogPageHandler({
             const articleUrl = localizedPath(`/blog/${encodeURIComponent(article.slug)}`, locale)
             const categoryInfo = CATEGORY_MAP[article.category]
             const articleImage = safeImageUrl(article.featuredImage, endpoint)
-            return `<article>${articleImage ? `<a href="${articleUrl}"><img src="${escapeHtml(articleImage)}" alt="${text(article.featuredImageAlt || translatedTitle)}" width="640" height="360" loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>` : ''}<h2><a href="${articleUrl}">${text(translatedTitle)}</a></h2><p>${text(translatedIntro)}</p>${categoryInfo ? `<p><a href="${localizedPath(`/blog/category/${article.category}`, locale)}">${escapeHtml(t(locale === 'ur' ? categoryInfo.labelUr : categoryInfo.label))}</a></p>` : ''}</article>`
+            const publishedDate = validDate(article.publishedAt)
+            const featuredClass = index === 0 && article.featured ? ' blog-card--featured' : ''
+            return `<article class="blog-card${featuredClass}">${articleImage ? `<a class="blog-card-image-link" href="${articleUrl}" tabindex="-1" aria-hidden="true"><div class="blog-card-image"><img class="blog-card-img" src="${escapeHtml(articleImage)}" alt="${text(article.featuredImageAlt || translatedTitle)}" width="640" height="360" loading="lazy" decoding="async"></div></a>` : ''}<div class="blog-card-body">${categoryInfo ? `<a class="blog-card-category" href="${localizedPath(`/blog/category/${article.category}`, locale)}">${escapeHtml(t(locale === 'ur' ? categoryInfo.labelUr : categoryInfo.label))}</a>` : ''}<h2 class="blog-card-title"><a href="${articleUrl}">${text(translatedTitle)}</a></h2>${translatedIntro ? `<p class="blog-card-intro">${text(translatedIntro)}</p>` : ''}<div class="blog-card-meta">${publishedDate ? `<span class="blog-card-meta-item"><time datetime="${escapeHtml(publishedDate)}">${escapeHtml(publishedDate.slice(0, 10))}</time></span>` : ''}${article.readingTime ? `<span class="blog-card-meta-item">${escapeHtml(READING_TIME_LABEL(article.readingTime, locale))}</span>` : ''}</div><a class="blog-card-read-link" href="${articleUrl}">${escapeHtml(t('Read guide'))} <span aria-hidden="true">↗</span></a></div></article>`
           })
           .join('')
         const currentPage = Number(pagination.currentPage || page || 1)
@@ -329,13 +345,17 @@ export function createBlogPageHandler({
           if (search && kind === 'index') params.set('search', search)
           if (target > 1) params.set('page', String(target))
           const basePath = kind === 'category' ? path : blogPath
-          return `<a href="${basePath}${params.size ? `?${params}` : ''}">${escapeHtml(t(label))}</a>`
+          return `<a class="blog-pagination-btn" href="${basePath}${params.size ? `?${params}` : ''}">${escapeHtml(t(label))}</a>`
         }
         const paginationMarkup =
           Number.isSafeInteger(currentPage) && Number.isSafeInteger(totalPages) && totalPages > 1
-            ? `<nav aria-label="${escapeHtml(t('Pagination'))}">${currentPage > 1 ? pageLink(currentPage - 1, 'Prev') : ''} ${currentPage < totalPages ? pageLink(currentPage + 1, 'Next') : ''}</nav>`
+            ? `<nav aria-label="${escapeHtml(t('Pagination'))}" class="blog-pagination">${currentPage > 1 ? pageLink(currentPage - 1, 'Previous page') : ''}${currentPage < totalPages ? pageLink(currentPage + 1, 'Next page') : ''}</nav>`
             : ''
-        content = `<main class="public-page-main"><nav aria-label="${escapeHtml(t('Breadcrumb'))}"><a href="${localizedPath('/', locale)}">${escapeHtml(t('Home'))}</a> · <a href="${blogPath}">${escapeHtml(t('Knowledge Hub'))}</a>${category ? ` · ${escapeHtml(t(locale === 'ur' ? category.labelUr : category.label))}` : ''}</nav><h1>${escapeHtml(visibleTitle)}</h1><p>${escapeHtml(visibleIntro)}</p><nav aria-label="${escapeHtml(t('Blog categories'))}">${categoryLinks}</nav>${articleCards ? `<section>${articleCards}</section>` : `<p>${escapeHtml(t('No articles found'))}</p>`}${paginationMarkup}</main>`
+        const searchForm =
+          kind === 'index'
+            ? `<form class="page-header-search blog-landing-search" role="search" action="${blogPath}" method="get"><div class="blog-search-inner"><input type="search" name="search" maxlength="100" value="${escapeHtml(search)}" placeholder="${escapeHtml(t('Search articles'))}" aria-label="${escapeHtml(t('Search articles'))}"><button type="submit" class="blog-search-btn" aria-label="${escapeHtml(t('Search'))}">⌕</button></div></form>`
+            : ''
+        content = `<section class="page-header ${kind === 'category' ? 'blog-category-hero' : 'blog-landing-hero'}"><div class="container-premium page-header-content ${kind === 'category' ? 'blog-category-hero-content' : 'blog-landing-content'}"><nav aria-label="${escapeHtml(t('Breadcrumb'))}" class="page-header-breadcrumb"><a href="${localizedPath('/', locale)}">${escapeHtml(t('Home'))}</a> · <a href="${blogPath}">${escapeHtml(t('Knowledge Hub'))}</a>${category ? ` · ${escapeHtml(t(locale === 'ur' ? category.labelUr : category.label))}` : ''}</nav><div class="page-header-eyebrow">${escapeHtml(t(kind === 'category' ? 'Farming topic' : 'Practical knowledge for better farming'))}</div><h1>${escapeHtml(visibleTitle)}</h1><p class="page-header-description">${escapeHtml(visibleIntro)}</p>${searchForm}</div></section><main class="container-premium section-padding blog-index-main"><nav aria-label="${escapeHtml(t('Blog categories'))}" class="blog-category-nav">${categoryLinks}</nav><div class="blog-results-heading"><h2>${escapeHtml(t(search ? 'Search results' : 'Latest farming guides'))}</h2>${pagination.totalItems ? `<span>${escapeHtml(String(pagination.totalItems))} ${escapeHtml(t('guides'))}</span>` : ''}</div>${articleCards ? `<section class="blog-grid">${articleCards}</section>` : `<p class="blog-empty-state">${escapeHtml(t('No articles found'))}</p>`}${paginationMarkup}<section class="blog-index-cta"><div><p class="blog-index-cta-title">${escapeHtml(t('Have a farming question?'))}</p><p class="blog-index-cta-copy">${escapeHtml(t('Contact our team for crop advice and product recommendations.'))}</p></div><a class="blog-cta-btn" href="${localizedPath('/contact', locale)}">${escapeHtml(t('Contact'))}</a></section></main>`
         schema = structuredData({
           settings,
           siteUrl: base,

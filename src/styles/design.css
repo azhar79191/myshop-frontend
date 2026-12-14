@@ -6,6 +6,13 @@
   --radius-card: 14px;
 }
 
+.harvest-header {
+  border-bottom-width: 1px;
+}
+.site-scroll-progress {
+  height: 1.5px;
+}
+
 .harvest-site .harvest-nav {
   height: var(--site-header-height);
 }

@@ -65,6 +65,9 @@ test('blog article SSR serves escaped article text, canonical metadata and artic
   assert.match(result.body, /<title>Wheat Guide for Pakistan \| Custom Farm<\/title>/)
   assert.match(result.body, /rel="canonical" href="https:\/\/shop.example\/blog\/wheat-guide"/)
   assert.match(result.body, /property="og:type" content="article"/)
+  assert.match(result.body, /class="blog-article-layout"/)
+  assert.match(result.body, /class="blog-article-title"/)
+  assert.match(result.body, /class="blog-article-hero-image"/)
   assert.match(
     result.body,
     /property="og:image" content="https:\/\/api.example\/uploads\/media\/wheat.jpg"/,
@@ -125,6 +128,9 @@ test('blog category SSR exposes crawlable category and article links', async () 
   assert.equal(result.code, 200)
   assert.match(result.body, /href="\/blog\/wheat-guide"/)
   assert.match(result.body, /href="\/blog\/category\/crop-guides"/)
+  assert.match(result.body, /class="blog-category-nav"/)
+  assert.match(result.body, /class="blog-card"/)
+  assert.match(result.body, /class="blog-card-read-link"/)
   assert.match(
     result.body,
     /<title>Crop Guides – Agriculture Knowledge Hub \| Bismillah Spray Center<\/title>/,

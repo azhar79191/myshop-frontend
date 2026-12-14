@@ -5,6 +5,7 @@ import { useLanguage, T } from '../../i18n/Language'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import SEO from '../../components/common/SEO'
 import BlogCard from '../../components/blog/BlogCard'
+import BlogCategoryIcon from '../../components/blog/BlogCategoryIcon'
 import { blogApi } from '../../api/blogApi'
 import { BLOG_CATEGORIES, BLOG_META } from '../../data/blogData'
 import { getWhatsAppLink } from '../../utils/helpers'
@@ -70,12 +71,6 @@ export default function BlogIndex() {
     setSearchParams(next)
   }
 
-  const setCategory = (slug) => {
-    const next = new URLSearchParams()
-    if (slug) next.set('category', slug)
-    setSearchParams(next)
-  }
-
   const setPage = (p) => {
     const next = new URLSearchParams(searchParams)
     next.set('page', String(p))
@@ -103,8 +98,8 @@ export default function BlogIndex() {
       />
 
       {/* Hero */}
-      <section className="page-header">
-        <div className="container-premium page-header-content">
+      <section className="page-header blog-landing-hero">
+        <div className="container-premium page-header-content blog-landing-content">
           <nav aria-label="Breadcrumb" className="page-header-breadcrumb">
             <Link to="/">
               <T>Home</T>
@@ -114,19 +109,14 @@ export default function BlogIndex() {
               <T>Agriculture Knowledge Hub</T>
             </span>
           </nav>
-          <div className="page-header-eyebrow">
-            <BookOpen
-              size={13}
-              style={{ display: 'inline', marginInlineEnd: '0.35rem' }}
-              aria-hidden="true"
-            />
-            <T>Bismillah Spray Center</T>
+          <div className="page-header-eyebrow blog-landing-eyebrow">
+            <BookOpen size={15} aria-hidden="true" />
+            <T>Practical knowledge for better farming</T>
           </div>
           <h1>{heading}</h1>
           <p className="page-header-description">{description}</p>
 
-          {/* Search */}
-          <div className="page-header-search" style={{ marginTop: '1.5rem' }}>
+          <div className="page-header-search blog-landing-search">
             <form onSubmit={handleSearch} role="search" aria-label="Search articles">
               <div className="blog-search-inner">
                 <Search
@@ -155,32 +145,43 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      <div className="container-premium section-padding">
-        {/* Category Nav */}
+      <main className="container-premium section-padding blog-index-main">
+        <div className="blog-topic-heading">
+          <div>
+            <p className="blog-section-kicker">
+              <T>Explore the knowledge hub</T>
+            </p>
+            <h2 className="blog-section-title">
+              <T>Browse by topic</T>
+            </h2>
+          </div>
+          {pagination?.totalItems > 0 && (
+            <span className="blog-result-count">
+              {pagination.totalItems} <T>practical guides</T>
+            </span>
+          )}
+        </div>
+
         <nav aria-label="Blog categories" className="blog-category-nav">
-          <button
-            type="button"
-            onClick={() => setCategory('')}
-            className={`blog-category-pill${!categoryParam ? ' is-active' : ''}`}
-          >
+          <Link to="/blog" className={`blog-category-pill${!categoryParam ? ' is-active' : ''}`}>
+            <BookOpen size={15} aria-hidden="true" />
             <T>All Topics</T>
-          </button>
+          </Link>
           {BLOG_CATEGORIES.map((cat) => (
-            <button
+            <Link
               key={cat.slug}
-              type="button"
-              onClick={() => setCategory(cat.slug)}
+              to={`/blog/category/${cat.slug}`}
               className={`blog-category-pill${categoryParam === cat.slug ? ' is-active' : ''}`}
             >
-              <span aria-hidden="true">{cat.icon}</span>
+              <BlogCategoryIcon slug={cat.slug} size={15} />
               {locale === 'ur' ? cat.labelUr : cat.label}
-            </button>
+            </Link>
           ))}
         </nav>
 
         {/* Active search/category label */}
         {(searchParam || categoryParam) && (
-          <p style={{ fontSize: '0.875rem', color: 'var(--theme-muted)', marginBottom: '1.25rem' }}>
+          <p className="blog-active-filter">
             {searchParam && (
               <>
                 <T>Results for</T>: <strong>&quot;{searchParam}&quot;</strong>{' '}
@@ -204,14 +205,7 @@ export default function BlogIndex() {
                 setSearchInput('')
                 setSearchParams(new URLSearchParams())
               }}
-              style={{
-                color: 'var(--theme-accent-ink)',
-                background: 'none',
-                border: 0,
-                cursor: 'pointer',
-                fontSize: 'inherit',
-                textDecoration: 'underline',
-              }}
+              className="blog-filter-clear"
             >
               <T>Clear</T>
             </button>
@@ -222,53 +216,12 @@ export default function BlogIndex() {
         {loading && (
           <div className="blog-grid">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                style={{
-                  borderRadius: 'var(--radius-card)',
-                  border: '1px solid var(--public-border)',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    aspectRatio: '16/9',
-                    background: 'rgb(var(--theme-primary-rgb) / 0.06)',
-                    animation: 'pulse 1.5s infinite',
-                  }}
-                />
-                <div
-                  style={{
-                    padding: '1.25rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.75rem',
-                  }}
-                >
-                  <div
-                    style={{
-                      height: '0.75rem',
-                      width: '30%',
-                      borderRadius: '0.5rem',
-                      background: 'rgb(var(--theme-primary-rgb) / 0.08)',
-                    }}
-                  />
-                  <div
-                    style={{
-                      height: '1rem',
-                      width: '85%',
-                      borderRadius: '0.5rem',
-                      background: 'rgb(var(--theme-primary-rgb) / 0.08)',
-                    }}
-                  />
-                  <div
-                    style={{
-                      height: '0.875rem',
-                      width: '60%',
-                      borderRadius: '0.5rem',
-                      background: 'rgb(var(--theme-primary-rgb) / 0.06)',
-                    }}
-                  />
+              <div key={i} className="blog-skeleton-card">
+                <div className="blog-skeleton-image" />
+                <div className="blog-skeleton-body">
+                  <div className="blog-skeleton-line blog-skeleton-line--short" />
+                  <div className="blog-skeleton-line blog-skeleton-line--long" />
+                  <div className="blog-skeleton-line blog-skeleton-line--medium" />
                 </div>
               </div>
             ))}
@@ -292,7 +245,7 @@ export default function BlogIndex() {
         )}
 
         {!loading && !loadError && articles.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '4rem 1rem', color: 'var(--theme-muted)' }}>
+          <div className="blog-empty-state">
             <BookOpen
               size={40}
               style={{ margin: '0 auto 1rem', opacity: 0.4 }}
@@ -308,14 +261,22 @@ export default function BlogIndex() {
         )}
 
         {!loading && articles.length > 0 && (
-          <div className="blog-grid">
-            {featured && !searchParam && pageParam === 1 && !categoryParam && (
-              <BlogCard article={featured} featured />
-            )}
-            {(searchParam || categoryParam || pageParam > 1 ? articles : rest).map((article) => (
-              <BlogCard key={article._id || article.slug} article={article} />
-            ))}
-          </div>
+          <>
+            <div className="blog-results-heading">
+              <h2>
+                <T>{searchParam ? 'Search results' : 'Latest farming guides'}</T>
+              </h2>
+              {searchParam && <span>&quot;{searchParam}&quot;</span>}
+            </div>
+            <div className="blog-grid">
+              {featured && !searchParam && pageParam === 1 && !categoryParam && (
+                <BlogCard article={featured} featured />
+              )}
+              {(searchParam || categoryParam || pageParam > 1 ? articles : rest).map((article) => (
+                <BlogCard key={article._id || article.slug} article={article} />
+              ))}
+            </div>
+          </>
         )}
 
         {/* Pagination */}
@@ -357,25 +318,12 @@ export default function BlogIndex() {
         )}
 
         {/* WhatsApp CTA */}
-        <div
-          style={{
-            marginTop: '3rem',
-            padding: '2rem',
-            borderRadius: 'var(--radius-card)',
-            background: 'rgb(var(--theme-primary-rgb) / 0.04)',
-            border: '1px solid var(--public-border)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '1.5rem',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
+        <div className="blog-index-cta">
           <div>
-            <p style={{ fontWeight: 700, fontSize: '1.0625rem', marginBottom: '0.35rem' }}>
+            <p className="blog-index-cta-title">
               <T>Have a farming question?</T>
             </p>
-            <p style={{ fontSize: '0.875rem', color: 'var(--theme-muted)' }}>
+            <p className="blog-index-cta-copy">
               <T>
                 Contact our team on WhatsApp for crop advice, product recommendations and pricing.
               </T>
@@ -392,7 +340,7 @@ export default function BlogIndex() {
             <T>Ask on WhatsApp</T>
           </a>
         </div>
-      </div>
+      </main>
     </>
   )
 }

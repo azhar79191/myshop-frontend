@@ -4,6 +4,7 @@ import { Link } from '../../routing/localizedRouter'
 import { useLanguage, T } from '../../i18n/Language'
 import SEO from '../../components/common/SEO'
 import BlogCard from '../../components/blog/BlogCard'
+import BlogCategoryIcon from '../../components/blog/BlogCategoryIcon'
 import { blogApi } from '../../api/blogApi'
 import { BLOG_CATEGORIES, CATEGORY_MAP } from '../../data/blogData'
 import { ChevronRight, ChevronLeft, BookOpen } from 'lucide-react'
@@ -69,8 +70,8 @@ export default function BlogCategory() {
         keywords={`${cat.label.toLowerCase()} Pakistan, agriculture ${cat.label.toLowerCase()}, farming guides Pakistan`}
       />
 
-      <section className="page-header">
-        <div className="container-premium page-header-content">
+      <section className="page-header blog-category-hero">
+        <div className="container-premium page-header-content blog-category-hero-content">
           <nav aria-label="Breadcrumb" className="page-header-breadcrumb">
             <Link to="/">
               <T>Home</T>
@@ -83,22 +84,27 @@ export default function BlogCategory() {
             <span aria-current="page">{label}</span>
           </nav>
           <div className="page-header-eyebrow">
-            <span aria-hidden="true">{cat.icon}</span> <T>Category</T>
+            <BlogCategoryIcon slug={slug} size={15} /> <T>Farming topic</T>
           </div>
           <h1>{label}</h1>
           <p className="page-header-description">{cat.description}</p>
         </div>
       </section>
 
-      <div className="container-premium section-padding">
-        {/* Other categories */}
+      <main className="container-premium section-padding blog-index-main">
         <nav aria-label="Other categories" className="blog-category-nav">
           <Link to="/blog" className="blog-category-pill">
+            <BookOpen size={15} aria-hidden="true" />
             <T>All Topics</T>
           </Link>
-          {BLOG_CATEGORIES.filter((c) => c.slug !== slug).map((c) => (
-            <Link key={c.slug} to={`/blog/category/${c.slug}`} className="blog-category-pill">
-              <span aria-hidden="true">{c.icon}</span>
+          {BLOG_CATEGORIES.map((c) => (
+            <Link
+              key={c.slug}
+              to={`/blog/category/${c.slug}`}
+              className={`blog-category-pill${c.slug === slug ? ' is-active' : ''}`}
+              aria-current={c.slug === slug ? 'page' : undefined}
+            >
+              <BlogCategoryIcon slug={c.slug} size={15} />
               {locale === 'ur' ? c.labelUr : c.label}
             </Link>
           ))}
@@ -107,16 +113,7 @@ export default function BlogCategory() {
         {loading && (
           <div className="blog-grid">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                style={{
-                  borderRadius: 'var(--radius-card)',
-                  border: '1px solid var(--public-border)',
-                  overflow: 'hidden',
-                  aspectRatio: '3/2',
-                  background: 'rgb(var(--theme-primary-rgb) / 0.06)',
-                }}
-              />
+              <div key={i} className="blog-skeleton-card blog-skeleton-card--compact" />
             ))}
           </div>
         )}
@@ -137,7 +134,7 @@ export default function BlogCategory() {
         )}
 
         {!loading && !loadError && articles.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '4rem 1rem', color: 'var(--theme-muted)' }}>
+          <div className="blog-empty-state">
             <BookOpen
               size={40}
               style={{ margin: '0 auto 1rem', opacity: 0.4 }}
@@ -153,11 +150,21 @@ export default function BlogCategory() {
         )}
 
         {!loading && articles.length > 0 && (
-          <div className="blog-grid">
-            {articles.map((article) => (
-              <BlogCard key={article._id || article.slug} article={article} />
-            ))}
-          </div>
+          <>
+            <div className="blog-results-heading">
+              <h2>{label}</h2>
+              {pagination?.totalItems > 0 && (
+                <span>
+                  {pagination.totalItems} <T>guides</T>
+                </span>
+              )}
+            </div>
+            <div className="blog-grid">
+              {articles.map((article) => (
+                <BlogCard key={article._id || article.slug} article={article} />
+              ))}
+            </div>
+          </>
         )}
 
         {pagination && pagination.totalPages > 1 && (
@@ -195,7 +202,7 @@ export default function BlogCategory() {
             </button>
           </nav>
         )}
-      </div>
+      </main>
     </>
   )
 }

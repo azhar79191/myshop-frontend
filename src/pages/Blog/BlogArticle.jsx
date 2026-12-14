@@ -5,6 +5,7 @@ import { useLanguage, T } from '../../i18n/Language'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import SEO from '../../components/common/SEO'
 import BlogCard from '../../components/blog/BlogCard'
+import BlogCategoryIcon from '../../components/blog/BlogCategoryIcon'
 import { blogApi } from '../../api/blogApi'
 import { BLOG_CATEGORIES, CATEGORY_MAP, READING_TIME_LABEL } from '../../data/blogData'
 import { getWhatsAppLink } from '../../utils/helpers'
@@ -12,7 +13,18 @@ import {
   trackBlogArticleView,
   trackBlogWhatsAppClick,
 } from '../../components/common/GoogleAnalytics'
-import { Calendar, Clock, User, ChevronRight, Share2, MessageCircle, Copy } from 'lucide-react'
+import {
+  ArrowUpRight,
+  CalendarDays,
+  ChevronRight,
+  Clock3,
+  Copy,
+  ImageOff,
+  MessageCircle,
+  Share2,
+  ShieldCheck,
+  UserRound,
+} from 'lucide-react'
 
 const LinkedinIcon = (props) => (
   <svg
@@ -74,6 +86,7 @@ export default function BlogArticle() {
   const [loadError, setLoadError] = useState(false)
   const [retryCount, setRetryCount] = useState(0)
   const [copied, setCopied] = useState(false)
+  const [featuredImageFailed, setFeaturedImageFailed] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -98,6 +111,10 @@ export default function BlogArticle() {
       })
     return () => controller.abort()
   }, [slug, retryCount])
+
+  useEffect(() => {
+    setFeaturedImageFailed(false)
+  }, [article?.featuredImage])
 
   const toc = useMemo(() => extractHeadings(article?.content || ''), [article?.content])
 
@@ -197,8 +214,8 @@ export default function BlogArticle() {
         imageAlt={article.featuredImageAlt || title}
       />
 
-      <div style={{ paddingTop: 'var(--site-header-height)' }}>
-        <div className="container-premium" style={{ paddingTop: '2rem' }}>
+      <main className="blog-article-page">
+        <div className="container-premium blog-article-shell">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="blog-breadcrumb">
             <Link to="/">
@@ -215,108 +232,84 @@ export default function BlogArticle() {
                 <ChevronRight size={13} aria-hidden="true" />
               </>
             )}
-            <span
-              aria-current="page"
-              style={{
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-                maxWidth: '30ch',
-              }}
-            >
+            <span aria-current="page" className="blog-breadcrumb-current">
               {title}
             </span>
           </nav>
 
           <div className="blog-article-layout">
-            {/* Main content */}
-            <div>
-              {cat && (
-                <Link
-                  to={`/blog/category/${article.category}`}
-                  className="blog-card-category"
-                  style={{ marginBottom: '0.75rem', display: 'inline-block' }}
-                >
-                  <span aria-hidden="true">{cat.icon}</span> {catLabel}
-                </Link>
-              )}
+            <article className="blog-article-main">
+              <header className="blog-article-header">
+                {cat && (
+                  <Link to={`/blog/category/${article.category}`} className="blog-article-category">
+                    <BlogCategoryIcon slug={article.category} size={15} />
+                    {catLabel}
+                  </Link>
+                )}
 
-              <h1
-                style={{
-                  fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-                  lineHeight: 1.2,
-                  letterSpacing: '-0.035em',
-                  marginBottom: '1.25rem',
-                }}
-              >
-                {title}
-              </h1>
+                <h1 className="blog-article-title">{title}</h1>
 
-              {/* Article meta */}
-              <div className="blog-article-meta">
-                {article.author && (
-                  <span className="blog-article-meta-item">
-                    <User size={13} aria-hidden="true" />
-                    {article.author}
-                  </span>
-                )}
-                {article.publishedAt && (
-                  <span className="blog-article-meta-item">
-                    <Calendar size={13} aria-hidden="true" />
-                    <time dateTime={article.publishedAt}>
-                      {formatDate(article.publishedAt, locale)}
-                    </time>
-                  </span>
-                )}
-                {article.readingTime && (
-                  <span className="blog-article-meta-item">
-                    <Clock size={13} aria-hidden="true" />
-                    {READING_TIME_LABEL(article.readingTime, locale)}
-                  </span>
-                )}
-                {article.reviewer && (
-                  <span
-                    className="blog-article-meta-item"
-                    style={{
-                      marginInlineStart: 'auto',
-                      fontSize: '0.75rem',
-                      color: 'var(--theme-muted)',
-                    }}
-                  >
-                    <T>Reviewed by</T>: {article.reviewer}
-                  </span>
-                )}
-              </div>
+                {intro && <p className="blog-article-deck">{intro}</p>}
+
+                <div className="blog-article-meta">
+                  {article.author && (
+                    <span className="blog-article-meta-item">
+                      <UserRound size={15} aria-hidden="true" />
+                      {article.author}
+                    </span>
+                  )}
+                  {article.publishedAt && (
+                    <span className="blog-article-meta-item">
+                      <CalendarDays size={15} aria-hidden="true" />
+                      <time dateTime={article.publishedAt}>
+                        {formatDate(article.publishedAt, locale)}
+                      </time>
+                    </span>
+                  )}
+                  {article.readingTime && (
+                    <span className="blog-article-meta-item">
+                      <Clock3 size={15} aria-hidden="true" />
+                      {READING_TIME_LABEL(article.readingTime, locale)}
+                    </span>
+                  )}
+                  {article.reviewer && (
+                    <span className="blog-article-reviewer">
+                      <ShieldCheck size={15} aria-hidden="true" />
+                      <span>
+                        <T>Reviewed by</T>: {article.reviewer}
+                      </span>
+                    </span>
+                  )}
+                </div>
+              </header>
 
               {/* Featured image */}
-              {article.featuredImage && (
-                <div className="blog-article-hero-image">
-                  <img
-                    src={article.featuredImage}
-                    alt={article.featuredImageAlt || title}
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                </div>
-              )}
-
-              {/* Introduction */}
-              {intro && (
-                <p
-                  style={{
-                    fontSize: '1.0625rem',
-                    lineHeight: 1.8,
-                    color: 'var(--theme-muted)',
-                    marginBottom: '1.75rem',
-                    fontStyle: 'italic',
-                    borderInlineStart: '3px solid var(--theme-accent-ink)',
-                    paddingInlineStart: '1rem',
-                  }}
-                >
-                  {intro}
-                </p>
-              )}
+              {article.featuredImage &&
+                (featuredImageFailed ? (
+                  <div
+                    className="blog-article-image-fallback"
+                    role="img"
+                    aria-label={article.featuredImageAlt || title}
+                  >
+                    <ImageOff size={28} aria-hidden="true" />
+                    <span>
+                      <T>Featured image unavailable</T>
+                    </span>
+                  </div>
+                ) : (
+                  <figure className="blog-article-hero-image">
+                    <img
+                      src={article.featuredImage}
+                      alt={article.featuredImageAlt || title}
+                      width="1200"
+                      height="675"
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
+                      onError={() => setFeaturedImageFailed(true)}
+                    />
+                  </figure>
+                ))}
 
               {/* Table of Contents */}
               {toc.length > 2 && (
@@ -345,13 +338,7 @@ export default function BlogArticle() {
               {/* FAQs */}
               {faqs.length > 0 && (
                 <section className="blog-faqs" aria-label="Frequently asked questions">
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
-                      fontWeight: 700,
-                      marginBottom: '1.25rem',
-                    }}
-                  >
+                  <h2 className="blog-section-title">
                     <T>Frequently Asked Questions</T>
                   </h2>
                   {faqs.map((faq, i) => (
@@ -423,27 +410,18 @@ export default function BlogArticle() {
 
               {/* Related articles */}
               {related.length > 0 && (
-                <section style={{ marginTop: '3rem' }}>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
-                      fontWeight: 700,
-                      marginBottom: '1.25rem',
-                    }}
-                  >
+                <section className="blog-related-section">
+                  <h2 className="blog-section-title">
                     <T>Related Articles</T>
                   </h2>
-                  <div
-                    className="blog-grid"
-                    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}
-                  >
+                  <div className="blog-grid blog-related-grid">
                     {related.map((a) => (
                       <BlogCard key={a._id || a.slug} article={a} />
                     ))}
                   </div>
                 </section>
               )}
-            </div>
+            </article>
 
             {/* Sidebar */}
             <aside className="blog-sidebar" aria-label="Article sidebar">
@@ -476,25 +454,15 @@ export default function BlogArticle() {
                 </h3>
                 <nav aria-label="Blog categories">
                   {[
-                    { slug: '', label: 'All Articles', labelUr: 'تمام مضامین', icon: '📚' },
+                    { slug: '', label: 'All Articles', labelUr: 'تمام مضامین' },
                     ...BLOG_CATEGORIES,
                   ].map((c) => (
                     <Link
                       key={c.slug || 'all'}
                       to={c.slug ? `/blog/category/${c.slug}` : '/blog'}
-                      className="blog-sidebar-link"
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        padding: '0.6rem 0',
-                        borderBottom: '1px solid var(--public-border)',
-                        textDecoration: 'none',
-                        color: 'var(--theme-ink)',
-                        fontSize: '0.875rem',
-                      }}
+                      className="blog-sidebar-category"
                     >
-                      <span aria-hidden="true">{c.icon}</span>
+                      <BlogCategoryIcon slug={c.slug} size={16} />
                       {locale === 'ur' ? c.labelUr : c.label}
                     </Link>
                   ))}
@@ -506,7 +474,7 @@ export default function BlogArticle() {
                 <h3>
                   <T>Our Products</T>
                 </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <div className="blog-product-links">
                   {[
                     { label: 'Pesticides & Insecticides', path: '/products?category=Pesticides' },
                     { label: 'Fertilizers', path: '/products?category=Fertilizers' },
@@ -514,19 +482,8 @@ export default function BlogArticle() {
                     { label: 'Fungicides', path: '/products?category=Fungicides' },
                     { label: 'Seeds', path: '/products?category=Seeds' },
                   ].map((p) => (
-                    <Link
-                      key={p.path}
-                      to={p.path}
-                      style={{
-                        fontSize: '0.875rem',
-                        color: 'var(--theme-accent-ink)',
-                        textDecoration: 'none',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                      }}
-                    >
-                      <ChevronRight size={13} aria-hidden="true" />
+                    <Link key={p.path} to={p.path} className="blog-product-link">
+                      <ArrowUpRight size={14} aria-hidden="true" />
                       <T>{p.label}</T>
                     </Link>
                   ))}
@@ -535,7 +492,7 @@ export default function BlogArticle() {
             </aside>
           </div>
         </div>
-      </div>
+      </main>
     </>
   )
 }
