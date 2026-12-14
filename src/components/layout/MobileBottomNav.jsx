@@ -23,10 +23,10 @@ const mainItems = [
   { name: 'Home', path: '/', icon: Home },
   { name: 'Products', path: '/products', icon: Box },
   { name: 'Services', path: '/services', icon: Settings },
-  { name: 'Contact', path: '/contact', icon: Mail },
 ]
 
 const moreItems = [
+  { name: 'Contact', path: '/contact', icon: Mail },
   { name: 'About Us', path: '/about', icon: Info },
   { name: 'Brands', path: '/brands', icon: Tags },
   { name: 'Blog', path: '/blog', icon: BookOpen },
