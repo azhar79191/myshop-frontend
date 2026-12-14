@@ -69,6 +69,7 @@ const positivePage = (value) =>
       : null
 
 const validDate = (value) => {
+  if (typeof value !== 'string' || !value.trim()) return ''
   const date = new Date(value)
   return Number.isFinite(date.getTime()) ? date.toISOString() : ''
 }

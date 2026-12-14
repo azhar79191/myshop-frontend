@@ -81,6 +81,22 @@ test('blog article SSR serves escaped article text, canonical metadata and artic
   assert.ok(graph.some((item) => item['@type'] === 'FAQPage'))
 })
 
+test('blog article SSR omits missing publish dates instead of rendering the Unix epoch', async () => {
+  const article = { slug: 'draft-guide', title: 'Draft guide', status: 'published' }
+  const handler = createBlogPageHandler({
+    siteBase: 'https://shop.example',
+    apiBase: 'https://api.example/api',
+    loadTemplate: async () => template,
+    fetcher: async (url) =>
+      url.endsWith('/site-settings') ? apiResponse(DEFAULT_SITE_SETTINGS) : apiResponse(article),
+  })
+  const result = response()
+  await handler({ method: 'GET', query: { kind: 'article', slug: article.slug } }, result)
+
+  assert.equal(result.code, 200)
+  assert.doesNotMatch(result.body, /1970-01-01/)
+})
+
 test('blog category SSR exposes crawlable category and article links', async () => {
   const handler = createBlogPageHandler({
     siteBase: 'https://shop.example',
