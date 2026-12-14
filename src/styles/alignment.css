@@ -126,7 +126,9 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 160ms ease, background 160ms ease;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
 }
 .lang-switch:hover {
   border-color: rgb(var(--theme-primary-rgb));
@@ -180,8 +182,21 @@ html[lang='ur'] .harvest-brand small {
   }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .harvest-header .harvest-button {
-    display: none;
+  .harvest-site .harvest-nav {
+    gap: 0.5rem;
+  }
+  .harvest-site .harvest-desktop-links {
+    gap: 0.4rem;
+  }
+  .harvest-site .harvest-nav-link {
+    font-size: 0.875rem;
+  }
+  .harvest-site .harvest-nav-actions {
+    gap: 0.4rem;
+  }
+  .harvest-site .harvest-nav-cta {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
   }
   .harvest-brand small {
     display: none;

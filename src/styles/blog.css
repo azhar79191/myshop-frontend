@@ -630,6 +630,13 @@ html[lang='ur'] .blog-card-intro {
   z-index: 1;
   max-width: 1120px;
 }
+.blog-landing-content {
+  text-align: center;
+}
+.blog-landing-content .page-header-breadcrumb {
+  justify-content: flex-start;
+  text-align: start;
+}
 .blog-landing-content h1 {
   max-width: 19ch;
   margin: 0 auto;
