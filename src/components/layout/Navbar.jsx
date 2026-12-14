@@ -13,6 +13,7 @@ const links = [
   ['Home', '/'],
   ['About', '/about'],
   ['Products', '/products'],
+  ['Quote', '/quote'],
   ['Services', '/services'],
   ['Brands', '/brands'],
   ['Blog', '/blog'],

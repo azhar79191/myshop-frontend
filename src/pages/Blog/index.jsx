@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Link } from '../../routing/localizedRouter'
 import { useLanguage, T } from '../../i18n/Language'
@@ -19,33 +19,47 @@ export default function BlogIndex() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const categoryParam = searchParams.get('category') || ''
-  const pageParam = Number(searchParams.get('page') || 1)
+  const rawPage = Number(searchParams.get('page') || 1)
+  const pageParam = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1
   const searchParam = searchParams.get('search') || ''
 
   const [articles, setArticles] = useState([])
   const [pagination, setPagination] = useState(null)
   const [loading, setLoading] = useState(true)
   const [searchInput, setSearchInput] = useState(searchParam)
-
-  const fetchArticles = useCallback(async () => {
-    setLoading(true)
-    try {
-      const params = { limit: LIMIT, page: pageParam }
-      if (categoryParam) params.category = categoryParam
-      if (searchParam) params.search = searchParam
-      const res = await blogApi.list(params)
-      setArticles(res.data.data || [])
-      setPagination(res.data.pagination || null)
-    } catch {
-      setArticles([])
-    } finally {
-      setLoading(false)
-    }
-  }, [categoryParam, pageParam, searchParam])
+  const [loadError, setLoadError] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
+    const controller = new AbortController()
+    const fetchArticles = async () => {
+      setLoading(true)
+      setLoadError(false)
+      try {
+        const params = { limit: LIMIT, page: pageParam }
+        if (categoryParam) params.category = categoryParam
+        if (searchParam) params.search = searchParam
+        const res = await blogApi.list(params, { signal: controller.signal })
+        setArticles(res.data.data || [])
+        setPagination(res.data.pagination || null)
+      } catch {
+        if (!controller.signal.aborted) {
+          setArticles([])
+          setPagination(null)
+          setLoadError(true)
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }
+
     fetchArticles()
-  }, [fetchArticles])
+    return () => controller.abort()
+  }, [categoryParam, pageParam, searchParam, retryCount])
+
+  useEffect(() => {
+    setSearchInput(searchParam)
+  }, [searchParam])
 
   const handleSearch = (e) => {
     e.preventDefault()
@@ -71,10 +85,13 @@ export default function BlogIndex() {
 
   const heading = locale === 'ur' ? BLOG_META.headingUr : BLOG_META.heading
   const description = locale === 'ur' ? BLOG_META.descriptionUr : BLOG_META.description
-  const whatsappLink = getWhatsAppLink(settings.contact?.whatsapp, 'Assalamualaikum! I need farming advice from Bismillah Spray Center.')
+  const whatsappLink = getWhatsAppLink(
+    settings.contact?.whatsapp,
+    'Assalamualaikum! I need farming advice from Bismillah Spray Center.',
+  )
 
-  const featured = articles[0]
-  const rest = articles.slice(1)
+  const featured = articles[0]?.featured ? articles[0] : null
+  const rest = featured ? articles.slice(1) : articles
 
   return (
     <>
@@ -89,12 +106,20 @@ export default function BlogIndex() {
       <section className="page-header">
         <div className="container-premium page-header-content">
           <nav aria-label="Breadcrumb" className="page-header-breadcrumb">
-            <Link to="/"><T>Home</T></Link>
+            <Link to="/">
+              <T>Home</T>
+            </Link>
             <ChevronRight size={14} aria-hidden="true" />
-            <span aria-current="page"><T>Agriculture Knowledge Hub</T></span>
+            <span aria-current="page">
+              <T>Agriculture Knowledge Hub</T>
+            </span>
           </nav>
           <div className="page-header-eyebrow">
-            <BookOpen size={13} style={{ display: 'inline', marginInlineEnd: '0.35rem' }} aria-hidden="true" />
+            <BookOpen
+              size={13}
+              style={{ display: 'inline', marginInlineEnd: '0.35rem' }}
+              aria-hidden="true"
+            />
             <T>Bismillah Spray Center</T>
           </div>
           <h1>{heading}</h1>
@@ -104,12 +129,20 @@ export default function BlogIndex() {
           <div className="page-header-search" style={{ marginTop: '1.5rem' }}>
             <form onSubmit={handleSearch} role="search" aria-label="Search articles">
               <div className="blog-search-inner">
-                <Search size={16} aria-hidden="true" style={{ color: 'var(--theme-muted)', flexShrink: 0 }} />
+                <Search
+                  size={16}
+                  aria-hidden="true"
+                  style={{ color: 'var(--theme-muted)', flexShrink: 0 }}
+                />
                 <input
                   type="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder={locale === 'ur' ? 'مضامین تلاش کریں...' : 'Search farming guides, pest control, fertilizers...'}
+                  placeholder={
+                    locale === 'ur'
+                      ? 'مضامین تلاش کریں...'
+                      : 'Search farming guides, pest control, fertilizers...'
+                  }
                   aria-label={locale === 'ur' ? 'مضامین تلاش کریں' : 'Search articles'}
                   maxLength={100}
                 />
@@ -148,13 +181,37 @@ export default function BlogIndex() {
         {/* Active search/category label */}
         {(searchParam || categoryParam) && (
           <p style={{ fontSize: '0.875rem', color: 'var(--theme-muted)', marginBottom: '1.25rem' }}>
-            {searchParam && <><T>Results for</T>: <strong>"{searchParam}"</strong> </>}
-            {categoryParam && !searchParam && <><T>Category</T>: <strong>{BLOG_CATEGORIES.find(c => c.slug === categoryParam)?.[locale === 'ur' ? 'labelUr' : 'label']}</strong></>}
-            {' '}
+            {searchParam && (
+              <>
+                <T>Results for</T>: <strong>&quot;{searchParam}&quot;</strong>{' '}
+              </>
+            )}
+            {categoryParam && !searchParam && (
+              <>
+                <T>Category</T>:{' '}
+                <strong>
+                  {
+                    BLOG_CATEGORIES.find((c) => c.slug === categoryParam)?.[
+                      locale === 'ur' ? 'labelUr' : 'label'
+                    ]
+                  }
+                </strong>
+              </>
+            )}{' '}
             <button
               type="button"
-              onClick={() => { setSearchInput(''); setSearchParams(new URLSearchParams()) }}
-              style={{ color: 'var(--theme-accent-ink)', background: 'none', border: 0, cursor: 'pointer', fontSize: 'inherit', textDecoration: 'underline' }}
+              onClick={() => {
+                setSearchInput('')
+                setSearchParams(new URLSearchParams())
+              }}
+              style={{
+                color: 'var(--theme-accent-ink)',
+                background: 'none',
+                border: 0,
+                cursor: 'pointer',
+                fontSize: 'inherit',
+                textDecoration: 'underline',
+              }}
             >
               <T>Clear</T>
             </button>
@@ -165,12 +222,53 @@ export default function BlogIndex() {
         {loading && (
           <div className="blog-grid">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} style={{ borderRadius: 'var(--radius-card)', border: '1px solid var(--public-border)', overflow: 'hidden' }}>
-                <div style={{ aspectRatio: '16/9', background: 'rgb(var(--theme-primary-rgb) / 0.06)', animation: 'pulse 1.5s infinite' }} />
-                <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                  <div style={{ height: '0.75rem', width: '30%', borderRadius: '0.5rem', background: 'rgb(var(--theme-primary-rgb) / 0.08)' }} />
-                  <div style={{ height: '1rem', width: '85%', borderRadius: '0.5rem', background: 'rgb(var(--theme-primary-rgb) / 0.08)' }} />
-                  <div style={{ height: '0.875rem', width: '60%', borderRadius: '0.5rem', background: 'rgb(var(--theme-primary-rgb) / 0.06)' }} />
+              <div
+                key={i}
+                style={{
+                  borderRadius: 'var(--radius-card)',
+                  border: '1px solid var(--public-border)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    aspectRatio: '16/9',
+                    background: 'rgb(var(--theme-primary-rgb) / 0.06)',
+                    animation: 'pulse 1.5s infinite',
+                  }}
+                />
+                <div
+                  style={{
+                    padding: '1.25rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      height: '0.75rem',
+                      width: '30%',
+                      borderRadius: '0.5rem',
+                      background: 'rgb(var(--theme-primary-rgb) / 0.08)',
+                    }}
+                  />
+                  <div
+                    style={{
+                      height: '1rem',
+                      width: '85%',
+                      borderRadius: '0.5rem',
+                      background: 'rgb(var(--theme-primary-rgb) / 0.08)',
+                    }}
+                  />
+                  <div
+                    style={{
+                      height: '0.875rem',
+                      width: '60%',
+                      borderRadius: '0.5rem',
+                      background: 'rgb(var(--theme-primary-rgb) / 0.06)',
+                    }}
+                  />
                 </div>
               </div>
             ))}
@@ -178,11 +276,34 @@ export default function BlogIndex() {
         )}
 
         {/* Articles */}
-        {!loading && articles.length === 0 && (
+        {!loading && loadError && (
+          <div className="blog-error" role="alert">
+            <p>
+              <T>Could not load articles. Please try again.</T>
+            </p>
+            <button
+              type="button"
+              className="blog-error-retry"
+              onClick={() => setRetryCount((count) => count + 1)}
+            >
+              <T>Try again</T>
+            </button>
+          </div>
+        )}
+
+        {!loading && !loadError && articles.length === 0 && (
           <div style={{ textAlign: 'center', padding: '4rem 1rem', color: 'var(--theme-muted)' }}>
-            <BookOpen size={40} style={{ margin: '0 auto 1rem', opacity: 0.4 }} aria-hidden="true" />
-            <p style={{ fontWeight: 600 }}><T>No articles found</T></p>
-            <p style={{ fontSize: '0.875rem', marginTop: '0.5rem' }}><T>Try a different search or category.</T></p>
+            <BookOpen
+              size={40}
+              style={{ margin: '0 auto 1rem', opacity: 0.4 }}
+              aria-hidden="true"
+            />
+            <p style={{ fontWeight: 600 }}>
+              <T>No articles found</T>
+            </p>
+            <p style={{ fontSize: '0.875rem', marginTop: '0.5rem' }}>
+              <T>Try a different search or category.</T>
+            </p>
           </div>
         )}
 
@@ -236,16 +357,37 @@ export default function BlogIndex() {
         )}
 
         {/* WhatsApp CTA */}
-        <div style={{ marginTop: '3rem', padding: '2rem', borderRadius: 'var(--radius-card)', background: 'rgb(var(--theme-primary-rgb) / 0.04)', border: '1px solid var(--public-border)', display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div
+          style={{
+            marginTop: '3rem',
+            padding: '2rem',
+            borderRadius: 'var(--radius-card)',
+            background: 'rgb(var(--theme-primary-rgb) / 0.04)',
+            border: '1px solid var(--public-border)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '1.5rem',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
           <div>
             <p style={{ fontWeight: 700, fontSize: '1.0625rem', marginBottom: '0.35rem' }}>
               <T>Have a farming question?</T>
             </p>
             <p style={{ fontSize: '0.875rem', color: 'var(--theme-muted)' }}>
-              <T>Contact our team on WhatsApp for crop advice, product recommendations and pricing.</T>
+              <T>
+                Contact our team on WhatsApp for crop advice, product recommendations and pricing.
+              </T>
             </p>
           </div>
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="blog-cta-btn" style={{ flexShrink: 0 }}>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="blog-cta-btn"
+            style={{ flexShrink: 0 }}
+          >
             <MessageCircle size={16} aria-hidden="true" />
             <T>Ask on WhatsApp</T>
           </a>

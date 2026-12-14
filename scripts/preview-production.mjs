@@ -5,6 +5,8 @@ import { readFile, stat } from 'node:fs/promises'
 import { resolve, sep, extname } from 'node:path'
 import publicPage from '../api/public-page.js'
 import productPage from '../api/product-page.js'
+import blogPage from '../api/blog-page.js'
+import servicePage from '../api/service-page.js'
 import sitemap from '../api/sitemap.js'
 import security from '../api/security.js'
 import notFound from '../api/not-found.js'
@@ -57,6 +59,23 @@ const server = http.createServer(async (request, response) => {
     if (path === '/.well-known/security.txt') return await security(request, response)
     const locale = /^\/ur(?:\/|$)/.test(path) ? 'ur' : 'en'
     const plain = path.replace(/^\/ur(?=\/|$)/, '') || '/'
+    if (/^\/blog(?:\/|$)/.test(plain)) {
+      request.query.lang = locale
+      if (plain === '/blog') request.query.kind = 'index'
+      else if (/^\/blog\/category\/[^/]+$/.test(plain)) {
+        request.query.kind = 'category'
+        request.query.slug = plain.slice('/blog/category/'.length)
+      } else if (/^\/blog\/[^/]+$/.test(plain)) {
+        request.query.kind = 'article'
+        request.query.slug = plain.slice('/blog/'.length)
+      } else return await notFound(request, response)
+      return await blogPage(request, response)
+    }
+    if (/^\/services\/[^/]+$/.test(plain)) {
+      request.query.lang = locale
+      request.query.slug = plain.slice('/services/'.length)
+      return await servicePage(request, response)
+    }
     if (publicPages[plain]) {
       request.query.route = plain === '/' ? 'home' : plain.slice(1)
       request.query.lang = locale

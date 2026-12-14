@@ -274,7 +274,6 @@ export default {
   Retry: 'دوبارہ کوشش کریں',
 
   // Blog
-  Blog: 'بلاگ',
   'Knowledge Hub': 'علمی مرکز',
   'Agriculture Knowledge Hub': 'زرعی علم کا مرکز',
   'All Topics': 'تمام موضوعات',
@@ -282,6 +281,12 @@ export default {
   'Blog Category': 'زمرہ',
   'Blog Categories': 'زمرے',
   'No articles found': 'کوئی مضمون نہیں ملا',
+  'Could not load articles. Please try again.': 'مضامین لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔',
+  'Could not load this article. Please try again.': 'یہ مضمون لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+  'Try again': 'دوبارہ کوشش کریں',
+  'Back to Knowledge Hub': 'زرعی علم کے مرکز پر واپس جائیں',
+  'Uploading image...': 'تصویر اپ لوڈ ہو رہی ہے...',
+  'Upload image': 'تصویر اپ لوڈ کریں',
   'Try a different search or category.': 'کوئی اور تلاش یا زمرہ آزمائیں۔',
   'No articles in this category yet.': 'اس زمرے میں ابھی کوئی مضمون نہیں۔',
   'Check back soon for new farming guides.': 'نئے زرعی رہنماؤں کے لیے جلد واپس تشریف لائیں۔',
@@ -294,12 +299,15 @@ export default {
   'Copy link': 'لنک کاپی کریں',
   'Copied!': 'کاپی ہوگئی!',
   'Have a farming question?': 'کھیتی سوال ہے؟',
-  'Contact our team on WhatsApp for crop advice, product recommendations and pricing.': 'فصل کے مشورے، مصنوعات اور قیمت کے لیے واٹس ایپ پر رابطہ کریں۔',
+  'Contact our team on WhatsApp for crop advice, product recommendations and pricing.':
+    'فصل کے مشورے، مصنوعات اور قیمت کے لیے واٹس ایپ پر رابطہ کریں۔',
   'Ask on WhatsApp': 'واٹس ایپ پر پوچھیں',
-  'Our team can help with crop protection, fertilizer selection and pest management.': 'ہماری ٹیم فصل کی حفاظت، کھاد کے انتخاب اور کیڑوں کے انتظام میں مدد کرسکتی ہے۔',
+  'Our team can help with crop protection, fertilizer selection and pest management.':
+    'ہماری ٹیم فصل کی حفاظت، کھاد کے انتخاب اور کیڑوں کے انتظام میں مدد کرسکتی ہے۔',
   'WhatsApp Us': 'واٹس ایپ کریں',
   'Our Products': 'ہماری مصنوعات',
   'Need crop advice or product recommendations?': 'فصل کے مشورے یا مصنوعات کی سفارش چاہیے؟',
-  'Contact Bismillah Spray Center for expert guidance on pesticides, fertilizers and seeds for your crops.': 'اپنی فصلوں کے لیے زرعی ادویات، کھاد اور بیج کے بارے میں بسم اللہ سپرے سینٹر سے رابطہ کریں۔',
+  'Contact Bismillah Spray Center for expert guidance on pesticides, fertilizers and seeds for your crops.':
+    'اپنی فصلوں کے لیے زرعی ادویات، کھاد اور بیج کے بارے میں بسم اللہ سپرے سینٹر سے رابطہ کریں۔',
   'Pesticides & Insecticides': 'زرعی ادویات و کیڑے مار ادویات',
 }

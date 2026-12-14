@@ -21,7 +21,9 @@ export function publicResourceHtml(items, kind, settings, locale) {
       .map((item) =>
         kind === 'brandList'
           ? `<article><h2><a href="${localizedPath('/products', locale)}?${escapeHtml(new URLSearchParams({ brand: item.name }).toString())}">${e(item.name)}</a></h2>${image(item.logo, item.name)}${item.description ? `<p>${e(item.description)}</p>` : ''}</article>`
-          : `<figure>${image(item.mediaType === 'video' ? item.poster : item.image, item.title)}<figcaption><h2>${e(item.title)}</h2>${item.description ? `<p>${e(item.description)}</p>` : ''}</figcaption></figure>`,
+          : kind === 'faqs'
+            ? `<article><h2>${e(item.question)}</h2><p>${e(item.answer)}</p></article>`
+            : `<figure>${image(item.mediaType === 'video' ? item.poster : item.image, item.title)}<figcaption><h2>${e(item.title)}</h2>${item.description ? `<p>${e(item.description)}</p>` : ''}</figcaption></figure>`,
       )
       .join('') +
     '</section>'

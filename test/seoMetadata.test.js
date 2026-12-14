@@ -162,6 +162,7 @@ test('sitemap paginates the catalogue, deduplicates product URLs and omits priva
   assert.match(xml, /hreflang="en-PK"/)
   assert.match(xml, /hreflang="ur-PK"/)
   assert.match(xml, /<loc>https:\/\/shop.example\/ur\/products\/seed-one<\/loc>/)
+  assert.match(xml, /<loc>https:\/\/shop.example\/services\/crop-consultation<\/loc>/)
   assert.match(xml, /crop%20%26%20soil/)
   assert.doesNotMatch(xml, /\/admin|\/quote/)
   await assert.rejects(sitemapXml({ fetcher: async () => ({ ok: false }) }))

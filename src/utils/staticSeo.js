@@ -26,13 +26,19 @@ export function routeHtml(template, path, base, override) {
         'Contact our team about agricultural products and crop-care services in Minchinabad.',
     }
   const excluded = override?.noIndex ?? !publicPages[plain]
+  const sectionPath = plain.startsWith('/blog/')
+    ? '/blog'
+    : plain.startsWith('/services/')
+      ? '/services'
+      : plain.startsWith('/products/')
+        ? '/products'
+        : plain
+  const fallbackPage = publicPages[plain] || publicPages[sectionPath] || publicPages['/products']
   const title = seoTitle(t(page.title), t(override?.settings?.siteName || 'Bismillah Spray Center'))
-  const description = metadataDescription(
-    t(page.description),
-    t(publicPages[plain]?.description || publicPages['/products'].description),
-  )
+  const description = metadataDescription(t(page.description), t(fallbackPage.description))
   const canonical = override?.canonical || canonicalUrl(origin, path)
   const image = /^https?:\/\//.test(page.image || '') ? page.image : origin + '/og-image.png'
+  const openGraphType = override?.ogType === 'article' ? 'article' : 'website'
   const hero =
     plain === '/' &&
     override?.settings?.homepageSections?.find((section) => section.enabled)?.id === 'hero'
@@ -76,13 +82,15 @@ export function routeHtml(template, path, base, override) {
     escapeHtml(
       plain === '/'
         ? 'pesticide shop Minchinabad, fertilizer dealer Minchinabad, spray center Minchinabad, agricultural store Bahawalnagar, seed shop Minchinabad, crop protection Punjab Pakistan'
-        : plain === '/products'
+        : sectionPath === '/products'
           ? 'pesticides Pakistan, fertilizers Pakistan, herbicides, fungicides, agricultural seeds, crop protection products'
-          : plain === '/blog'
+          : sectionPath === '/blog'
             ? 'wheat farming Pakistan, fertilizer guide, pest control crops, agriculture knowledge hub Pakistan'
-            : plain === '/contact'
+            : sectionPath === '/contact'
               ? 'contact Bismillah Spray Center, pesticide shop Minchinabad phone, agricultural store Bahawalnagar'
-              : 'Bismillah Spray Center, agricultural products Minchinabad, pesticides fertilizers seeds Pakistan',
+              : sectionPath === '/services'
+                ? 'agricultural services Minchinabad, crop consultation, soil testing, spraying services'
+                : 'Bismillah Spray Center, agricultural products Minchinabad, pesticides fertilizers seeds Pakistan',
     ) +
     '">\n' +
     '<meta data-rh="true" name="robots" content="' +
@@ -98,7 +106,9 @@ export function routeHtml(template, path, base, override) {
         '<meta data-rh="true" name="geo.position" content="30.225935;73.515619">\n' +
         '<meta data-rh="true" name="ICBM" content="30.225935, 73.515619">\n') +
     '\n' +
-    '<meta data-rh="true" property="og:type" content="website">\n' +
+    '<meta data-rh="true" property="og:type" content="' +
+    openGraphType +
+    '">\n' +
     '<meta data-rh="true" property="og:locale" content="' +
     (locale === 'ur' ? 'ur_PK' : 'en_PK') +
     '">\n' +
@@ -122,6 +132,11 @@ export function routeHtml(template, path, base, override) {
       )
       .join('\n') +
     '\n' +
+    (openGraphType === 'article' && override?.articlePublishedTime
+      ? '<meta data-rh="true" property="article:published_time" content="' +
+        escapeHtml(override.articlePublishedTime) +
+        '">\n'
+      : '') +
     '<meta data-rh="true" name="twitter:card" content="summary_large_image">\n' +
     ['title', 'description', 'image']
       .map(

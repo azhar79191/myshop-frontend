@@ -23,11 +23,12 @@ const mainItems = [
   { name: 'Home', path: '/', icon: Home },
   { name: 'Products', path: '/products', icon: Box },
   { name: 'Services', path: '/services', icon: Settings },
+  { name: 'About Us', path: '/about', icon: Info },
 ]
 
 const moreItems = [
+  { name: 'Quote', path: '/quote', icon: ClipboardList },
   { name: 'Contact', path: '/contact', icon: Mail },
-  { name: 'About Us', path: '/about', icon: Info },
   { name: 'Brands', path: '/brands', icon: Tags },
   { name: 'Blog', path: '/blog', icon: BookOpen },
   { name: 'FAQ', path: '/faq', icon: HelpCircle },
@@ -35,7 +36,7 @@ const moreItems = [
   { name: 'Terms of Service', path: '/terms-and-conditions', icon: FileText },
 ]
 
-function MoreSheet({ open, onClose }) {
+function MoreSheet({ open, onClose, pathname, quoteCount }) {
   useBodyScrollLock(open)
 
   useEffect(() => {
@@ -46,6 +47,9 @@ function MoreSheet({ open, onClose }) {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open, onClose])
+
+  const active = (path) =>
+    path === '/' ? pathname === '/' : pathname.startsWith(path)
 
   return (
     <>
@@ -76,14 +80,30 @@ function MoreSheet({ open, onClose }) {
           </Localized>
         </div>
         <nav className="more-sheet-nav" aria-label="Additional navigation">
-          {moreItems.map(({ name, path, icon: Icon }) => (
-            <Link key={path} to={path} className="more-sheet-link" onClick={onClose}>
-              <span className="more-sheet-link-icon">
-                <Icon size={18} aria-hidden="true" />
-              </span>
-              <T>{name}</T>
-            </Link>
-          ))}
+          {moreItems.map(({ name, path, icon: Icon }) => {
+            const isQuote = path === '/quote'
+            const isCurrent = active(path)
+            return (
+              <Link
+                key={path}
+                to={path}
+                className={`more-sheet-link${isCurrent ? ' is-active' : ''}`}
+                onClick={onClose}
+                aria-current={isCurrent ? 'page' : undefined}
+                aria-label={isQuote && quoteCount > 0 ? `Quote (${quoteCount})` : undefined}
+              >
+                <span className="more-sheet-link-icon">
+                  <Icon size={18} aria-hidden="true" />
+                  {isQuote && quoteCount > 0 && (
+                    <span className="mbn-badge" aria-hidden="true">
+                      {quoteCount > 9 ? '9+' : quoteCount}
+                    </span>
+                  )}
+                </span>
+                <T>{name}</T>
+              </Link>
+            )
+          })}
         </nav>
       </div>
     </>
@@ -105,7 +125,12 @@ export default function MobileBottomNav() {
 
   return (
     <>
-      <MoreSheet open={showMore} onClose={() => setShowMore(false)} />
+      <MoreSheet
+        open={showMore}
+        onClose={() => setShowMore(false)}
+        pathname={location.pathname}
+        quoteCount={quoteCount}
+      />
 
       <Localized
         as="nav"
@@ -126,29 +151,10 @@ export default function MobileBottomNav() {
           </Link>
         ))}
 
-        <Link
-          to="/quote"
-          className={`mbn-item${active('/quote') ? ' is-active' : ''}`}
-          aria-label={`Quote${quoteCount > 0 ? ` (${quoteCount})` : ''}`}
-          aria-current={active('/quote') ? 'page' : undefined}
-        >
-          <span className="mbn-badge-wrap">
-            <ClipboardList size={20} aria-hidden="true" />
-            {quoteCount > 0 && (
-              <span className="mbn-badge" aria-hidden="true">
-                {quoteCount > 9 ? '9+' : quoteCount}
-              </span>
-            )}
-          </span>
-          <span>
-            <T>Quote</T>
-          </span>
-        </Link>
-
         <Localized
           as="button"
           type="button"
-          className={`mbn-item${showMore ? ' is-active' : ''}`}
+          className={`mbn-item${showMore || moreItems.some(({ path }) => active(path)) ? ' is-active' : ''}`}
           onClick={() => setShowMore(true)}
           aria-label="More pages"
           aria-haspopup="dialog"

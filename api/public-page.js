@@ -69,9 +69,11 @@ export function createPublicPageHandler({
             ? ['brandList', '/brands?limit=50&isActive=true']
             : plain === '/media'
               ? ['gallery', '/media?' + mediaFilters]
-              : filters
-                ? ['catalog', '/products?' + filters]
-                : null
+              : plain === '/faq'
+                ? ['faqs', '/faqs']
+                : filters
+                  ? ['catalog', '/products?' + filters]
+                  : null
       const options = { signal: AbortSignal.timeout(8000), headers: { Accept: 'application/json' } }
       const [result, resourceResult] = await Promise.all([
         fetcher(endpoint + '/site-settings', options),
@@ -230,9 +232,15 @@ export function createPublicPageHandler({
         title: metadata.title,
         description: metadata.description,
         locale,
-        faqSchema: pageGuidance(settings, plain, locale)
-          .filter((row) => /[?؟]$/.test(row.heading))
-          .map((row) => ({ question: row.heading, answer: row.body })),
+        faqSchema:
+          plain === '/faq'
+            ? (publicData.faqs || []).slice(0, 10).map((faq) => ({
+                question: contentText(faq.question, locale, settings),
+                answer: contentText(faq.answer, locale, settings),
+              }))
+            : pageGuidance(settings, plain, locale)
+                .filter((row) => /[?؟]$/.test(row.heading))
+                .map((row) => ({ question: row.heading, answer: row.body })),
       })
       const html = routeHtml(shell, path, base, {
         ...metadata,

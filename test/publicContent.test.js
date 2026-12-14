@@ -117,5 +117,51 @@ test('public routes render CMS content on request rather than using stale static
     config.rewrites.find((route) => route.source === '/').destination,
     '/api/public-page?lang=en&route=home',
   )
+  assert.equal(
+    config.rewrites.find((route) => route.source === '/faq').destination,
+    '/api/public-page?lang=en&route=faq',
+  )
+  assert.equal(
+    config.rewrites.find((route) => route.source === '/blog/:slug').destination,
+    '/api/blog-page?lang=en&kind=article&slug=:slug',
+  )
+  assert.equal(
+    config.rewrites.find((route) => route.source === '/services/:slug').destination,
+    '/api/service-page?lang=en&slug=:slug',
+  )
   assert.equal(config.functions['api/public-page.js'].includeFiles, 'dist/index.html')
+  assert.equal(config.functions['api/blog-page.js'].includeFiles, 'dist/index.html')
+  assert.equal(config.functions['api/service-page.js'].includeFiles, 'dist/index.html')
+})
+
+test('FAQ SSR renders public answers and matching FAQ structured data', async () => {
+  const handler = createPublicPageHandler({
+    siteBase: 'https://shop.example',
+    loadTemplate: async () => template,
+    fetcher: async (url) =>
+      url.endsWith('/site-settings')
+        ? { ok: true, json: async () => ({ data: settings }) }
+        : {
+            ok: true,
+            json: async () => ({
+              data: [
+                {
+                  question: 'How should I use a crop-care product?',
+                  answer: 'Follow the product label and local agronomist guidance.',
+                },
+              ],
+            }),
+          },
+  })
+  const result = response()
+  await handler({ method: 'GET', query: { route: 'faq', lang: 'en' } }, result)
+
+  assert.equal(result.code, 200)
+  assert.match(result.body, /How should I use a crop-care product\?/)
+  assert.match(result.body, /Follow the product label and local agronomist guidance\./)
+  const script = result.body.match(
+    /<script data-rh="true" type="application\/ld\+json">([\s\S]*?)<\/script>/,
+  )
+  const faqPage = JSON.parse(script[1])['@graph'].find((item) => item['@type'] === 'FAQPage')
+  assert.equal(faqPage.mainEntity[0].name, 'How should I use a crop-care product?')
 })

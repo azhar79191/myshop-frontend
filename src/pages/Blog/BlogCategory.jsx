@@ -16,26 +16,40 @@ export default function BlogCategory() {
   const { slug } = useParams()
   const { locale } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
-  const pageParam = Number(searchParams.get('page') || 1)
+  const rawPage = Number(searchParams.get('page') || 1)
+  const pageParam = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1
 
   const [articles, setArticles] = useState([])
   const [pagination, setPagination] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
 
   const cat = CATEGORY_MAP[slug]
 
   useEffect(() => {
     if (!cat) return
+    const controller = new AbortController()
     setLoading(true)
+    setLoadError(false)
     blogApi
-      .list({ category: slug, page: pageParam, limit: LIMIT })
+      .list({ category: slug, page: pageParam, limit: LIMIT }, { signal: controller.signal })
       .then((res) => {
         setArticles(res.data.data || [])
         setPagination(res.data.pagination || null)
       })
-      .catch(() => setArticles([]))
-      .finally(() => setLoading(false))
-  }, [slug, pageParam, cat])
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setArticles([])
+          setPagination(null)
+          setLoadError(true)
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+    return () => controller.abort()
+  }, [slug, pageParam, cat, retryCount])
 
   if (!cat) return <NotFound />
 
@@ -58,9 +72,13 @@ export default function BlogCategory() {
       <section className="page-header">
         <div className="container-premium page-header-content">
           <nav aria-label="Breadcrumb" className="page-header-breadcrumb">
-            <Link to="/"><T>Home</T></Link>
+            <Link to="/">
+              <T>Home</T>
+            </Link>
             <ChevronRight size={14} aria-hidden="true" />
-            <Link to="/blog"><T>Knowledge Hub</T></Link>
+            <Link to="/blog">
+              <T>Knowledge Hub</T>
+            </Link>
             <ChevronRight size={14} aria-hidden="true" />
             <span aria-current="page">{label}</span>
           </nav>
@@ -75,7 +93,9 @@ export default function BlogCategory() {
       <div className="container-premium section-padding">
         {/* Other categories */}
         <nav aria-label="Other categories" className="blog-category-nav">
-          <Link to="/blog" className="blog-category-pill"><T>All Topics</T></Link>
+          <Link to="/blog" className="blog-category-pill">
+            <T>All Topics</T>
+          </Link>
           {BLOG_CATEGORIES.filter((c) => c.slug !== slug).map((c) => (
             <Link key={c.slug} to={`/blog/category/${c.slug}`} className="blog-category-pill">
               <span aria-hidden="true">{c.icon}</span>
@@ -87,16 +107,48 @@ export default function BlogCategory() {
         {loading && (
           <div className="blog-grid">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} style={{ borderRadius: 'var(--radius-card)', border: '1px solid var(--public-border)', overflow: 'hidden', aspectRatio: '3/2', background: 'rgb(var(--theme-primary-rgb) / 0.06)' }} />
+              <div
+                key={i}
+                style={{
+                  borderRadius: 'var(--radius-card)',
+                  border: '1px solid var(--public-border)',
+                  overflow: 'hidden',
+                  aspectRatio: '3/2',
+                  background: 'rgb(var(--theme-primary-rgb) / 0.06)',
+                }}
+              />
             ))}
           </div>
         )}
 
-        {!loading && articles.length === 0 && (
+        {!loading && loadError && (
+          <div className="blog-error" role="alert">
+            <p>
+              <T>Could not load articles. Please try again.</T>
+            </p>
+            <button
+              type="button"
+              className="blog-error-retry"
+              onClick={() => setRetryCount((count) => count + 1)}
+            >
+              <T>Try again</T>
+            </button>
+          </div>
+        )}
+
+        {!loading && !loadError && articles.length === 0 && (
           <div style={{ textAlign: 'center', padding: '4rem 1rem', color: 'var(--theme-muted)' }}>
-            <BookOpen size={40} style={{ margin: '0 auto 1rem', opacity: 0.4 }} aria-hidden="true" />
-            <p style={{ fontWeight: 600 }}><T>No articles in this category yet.</T></p>
-            <p style={{ fontSize: '0.875rem', marginTop: '0.5rem' }}><T>Check back soon for new farming guides.</T></p>
+            <BookOpen
+              size={40}
+              style={{ margin: '0 auto 1rem', opacity: 0.4 }}
+              aria-hidden="true"
+            />
+            <p style={{ fontWeight: 600 }}>
+              <T>No articles in this category yet.</T>
+            </p>
+            <p style={{ fontSize: '0.875rem', marginTop: '0.5rem' }}>
+              <T>Check back soon for new farming guides.</T>
+            </p>
           </div>
         )}
 
@@ -110,15 +162,35 @@ export default function BlogCategory() {
 
         {pagination && pagination.totalPages > 1 && (
           <nav aria-label="Pagination" className="blog-pagination">
-            <button type="button" className="blog-pagination-btn" onClick={() => setPage(pageParam - 1)} disabled={!pagination.hasPrevPage} aria-label="Previous page">
+            <button
+              type="button"
+              className="blog-pagination-btn"
+              onClick={() => setPage(pageParam - 1)}
+              disabled={!pagination.hasPrevPage}
+              aria-label="Previous page"
+            >
               <ChevronLeft size={16} aria-hidden="true" />
             </button>
             {Array.from({ length: pagination.totalPages }, (_, i) => i + 1)
               .filter((p) => Math.abs(p - pageParam) <= 2)
               .map((p) => (
-                <button key={p} type="button" className={`blog-pagination-btn${p === pageParam ? ' is-active' : ''}`} onClick={() => setPage(p)} aria-current={p === pageParam ? 'page' : undefined}>{p}</button>
+                <button
+                  key={p}
+                  type="button"
+                  className={`blog-pagination-btn${p === pageParam ? ' is-active' : ''}`}
+                  onClick={() => setPage(p)}
+                  aria-current={p === pageParam ? 'page' : undefined}
+                >
+                  {p}
+                </button>
               ))}
-            <button type="button" className="blog-pagination-btn" onClick={() => setPage(pageParam + 1)} disabled={!pagination.hasNextPage} aria-label="Next page">
+            <button
+              type="button"
+              className="blog-pagination-btn"
+              onClick={() => setPage(pageParam + 1)}
+              disabled={!pagination.hasNextPage}
+              aria-label="Next page"
+            >
               <ChevronRight size={16} aria-hidden="true" />
             </button>
           </nav>

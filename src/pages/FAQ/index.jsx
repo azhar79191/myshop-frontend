@@ -1,4 +1,4 @@
-import { T, useLanguage } from '../../i18n/Language'
+import { useLanguage } from '../../i18n/Language'
 import { matchesFaqSearch } from '../../utils/faqSearch'
 import { useState, useMemo } from 'react'
 import SEO from '../../components/common/SEO'
@@ -24,19 +24,11 @@ const FAQ = () => {
   // Create FAQ Schema for SEO
   const faqSchema = useMemo(() => {
     if (!faqs || faqs.length === 0) return null
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.slice(0, 10).map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    }
-  }, [faqs])
+    return faqs.slice(0, 10).map((faq) => ({
+      question: t(faq.question),
+      answer: t(faq.answer),
+    }))
+  }, [faqs, t])
   const clearFilters = () => {
     setSearchQuery('')
     setActiveCategory('All')
@@ -47,10 +39,8 @@ const FAQ = () => {
         title="Frequently Asked Questions"
         description="Find answers to common questions about agricultural products, pesticides, fertilizers, seeds, ordering, delivery, product usage, safety guidelines at Bismillah Spray Center Minchinabad. Expert farming advice."
         keywords="agricultural FAQ Pakistan, pesticide usage questions, fertilizer application guide, seed selection help, farming questions answered, crop protection FAQ, agricultural advice Bahawalnagar, farming tips Punjab"
+        faqSchema={faqSchema}
       />
-
-      {/* Add FAQ Schema */}
-      <T>{faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}</T>
 
       <FAQHero searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 

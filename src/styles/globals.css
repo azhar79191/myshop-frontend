@@ -1107,7 +1107,14 @@
   background: rgb(var(--theme-primary-rgb) / 0.06);
   border-color: rgb(var(--theme-primary-rgb) / 0.2);
 }
+.more-sheet-link.is-active {
+  border-color: rgb(var(--theme-accent-rgb) / 0.45);
+  background: rgb(var(--theme-accent-rgb) / 0.08);
+  color: rgb(var(--theme-primary-rgb));
+  font-weight: 650;
+}
 .more-sheet-link-icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;

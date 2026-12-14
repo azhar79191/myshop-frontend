@@ -1,5 +1,7 @@
 import { DEFAULT_SITE_SETTINGS } from '../src/data/defaultSiteSettings.js'
+import { BLOG_CATEGORIES } from '../src/data/blogData.js'
 import { localizedPath } from '../src/utils/localePaths.js'
+import { getServiceEntries } from '../src/utils/servicePages.js'
 import {
   escapeHtml,
   publicPages,
@@ -58,9 +60,15 @@ export async function sitemapXml({ base, apiBase, fetcher = fetch }) {
         validDate(settings.pageUpdatedAt?.['/products']),
       )
   }
+  for (const { slug } of getServiceEntries(
+    Array.isArray(settings.services) ? settings.services : DEFAULT_SITE_SETTINGS.services,
+  )) {
+    const path = `/services/${slug}`
+    paths.set(path, validDate(settings.pageUpdatedAt?.[path]))
+  }
   // Blog index and category pages
   paths.set('/blog', null)
-  for (const cat of ['crop-guides', 'pest-control', 'fertilizers', 'plant-diseases', 'seeds', 'seasonal-farming']) {
+  for (const { slug: cat } of BLOG_CATEGORIES) {
     paths.set(`/blog/category/${cat}`, null)
   }
   // Published blog articles

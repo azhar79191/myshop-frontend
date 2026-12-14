@@ -37,12 +37,20 @@
       "destination": "/api/public-page?lang=ur&route=services"
     },
     {
+      "source": "/ur/services/:slug",
+      "destination": "/api/service-page?lang=ur&slug=:slug"
+    },
+    {
       "source": "/ur/brands",
       "destination": "/api/public-page?lang=ur&route=brands"
     },
     {
       "source": "/ur/media",
       "destination": "/api/public-page?lang=ur&route=media"
+    },
+    {
+      "source": "/ur/faq",
+      "destination": "/api/public-page?lang=ur&route=faq"
     },
     {
       "source": "/ur/contact",
@@ -85,12 +93,20 @@
       "destination": "/api/public-page?lang=en&route=services"
     },
     {
+      "source": "/services/:slug",
+      "destination": "/api/service-page?lang=en&slug=:slug"
+    },
+    {
       "source": "/brands",
       "destination": "/api/public-page?lang=en&route=brands"
     },
     {
       "source": "/media",
       "destination": "/api/public-page?lang=en&route=media"
+    },
+    {
+      "source": "/faq",
+      "destination": "/api/public-page?lang=en&route=faq"
     },
     {
       "source": "/contact",
@@ -114,19 +130,27 @@
     },
     {
       "source": "/ur/blog",
-      "destination": "/index.html"
+      "destination": "/api/blog-page?lang=ur&kind=index"
     },
     {
-      "source": "/ur/blog/:path*",
-      "destination": "/index.html"
+      "source": "/ur/blog/category/:slug",
+      "destination": "/api/blog-page?lang=ur&kind=category&slug=:slug"
+    },
+    {
+      "source": "/ur/blog/:slug",
+      "destination": "/api/blog-page?lang=ur&kind=article&slug=:slug"
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/api/blog-page?lang=en&kind=index"
     },
     {
-      "source": "/blog/:path*",
-      "destination": "/index.html"
+      "source": "/blog/category/:slug",
+      "destination": "/api/blog-page?lang=en&kind=category&slug=:slug"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog-page?lang=en&kind=article&slug=:slug"
     },
     {
       "source": "/admin/login",
@@ -404,6 +428,12 @@
       "includeFiles": "dist/index.html"
     },
     "api/product-page.js": {
+      "includeFiles": "dist/index.html"
+    },
+    "api/blog-page.js": {
+      "includeFiles": "dist/index.html"
+    },
+    "api/service-page.js": {
       "includeFiles": "dist/index.html"
     },
     "api/public-page.js": {

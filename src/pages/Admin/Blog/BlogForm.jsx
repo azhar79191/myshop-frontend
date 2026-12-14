@@ -51,13 +51,20 @@ export default function BlogForm() {
   const navigate = useNavigate()
   const isEdit = Boolean(id)
   const [loading, setLoading] = useState(false)
-  const [saving, setSaving] = useState(false)
+  const [savingAction, setSavingAction] = useState(null)
+  const saving = Boolean(savingAction)
   const [uploadingImage, setUploadingImage] = useState(false)
+  const [imagePreview, setImagePreview] = useState('')
   const [form, setForm] = useState(EMPTY_FORM)
   const [keywordInput, setKeywordInput] = useState('')
   const [relatedInput, setRelatedInput] = useState('')
   const [activeTab, setActiveTab] = useState('content')
   const imageInputRef = useRef(null)
+
+  useEffect(() => {
+    if (!imagePreview) return
+    return () => URL.revokeObjectURL(imagePreview)
+  }, [imagePreview])
 
   const fetchArticle = useCallback(async () => {
     setLoading(true)
@@ -123,13 +130,17 @@ export default function BlogForm() {
       toast.error('Image must be under 5MB')
       return
     }
+    setImagePreview(URL.createObjectURL(file))
     setUploadingImage(true)
     try {
       const res = await blogApi.uploadImage(file)
       const url = res.data?.data?.url
-      if (url) set('featuredImage', url)
+      if (!url) throw new Error('Image upload did not return a URL')
+      set('featuredImage', url)
+      setImagePreview('')
       toast.success('Image uploaded')
     } catch {
+      setImagePreview('')
       toast.error('Image upload failed')
     } finally {
       setUploadingImage(false)
@@ -155,14 +166,16 @@ export default function BlogForm() {
   const addFaq = () => set('faqs', [...form.faqs, { question: '', answer: '' }])
   const updateFaq = (i, field, val) => set('faqs', form.faqs.map((f, idx) => (idx === i ? { ...f, [field]: val } : f)))
   const removeFaq = (i) => set('faqs', form.faqs.filter((_, idx) => idx !== i))
+  const featuredImagePreview = imagePreview || form.featuredImage
 
   const handleSubmit = async (e, saveStatus) => {
     e.preventDefault()
+    if (savingAction) return
     if (!form.title.trim() || !form.slug.trim() || !form.category) {
       toast.error('Title, slug and category are required')
       return
     }
-    setSaving(true)
+    setSavingAction(saveStatus || form.status || 'draft')
     try {
       const payload = { ...form }
       if (saveStatus) payload.status = saveStatus
@@ -177,7 +190,7 @@ export default function BlogForm() {
     } catch (err) {
       toast.error(err.message || 'Failed to save article')
     } finally {
-      setSaving(false)
+      setSavingAction(null)
     }
   }
 
@@ -207,14 +220,14 @@ export default function BlogForm() {
             )}
           </div>
           <div className="flex gap-2 flex-wrap">
-            <button type="button" onClick={() => navigate('/admin/blog')} className="btn-secondary text-sm">
+            <button type="button" disabled={saving} onClick={() => navigate('/admin/blog')} className="btn-secondary text-sm disabled:opacity-50">
               <FaTimes className="w-3.5 h-3.5 mr-1.5" /><T>Cancel</T>
             </button>
             <button type="button" disabled={saving} onClick={(e) => handleSubmit(e, 'draft')} className="btn-secondary text-sm disabled:opacity-50">
-              {saving ? <Spinner size="sm" /> : <><FaSave className="w-3.5 h-3.5 mr-1.5" /><T>Save Draft</T></>}
+              {savingAction === 'draft' ? <span className="inline-flex items-center gap-1.5"><Spinner size="sm" color="gold" /><T>Save Draft</T></span> : <><FaSave className="w-3.5 h-3.5 mr-1.5" /><T>Save Draft</T></>}
             </button>
             <button type="button" disabled={saving} onClick={(e) => handleSubmit(e, 'published')} className="btn-primary text-sm disabled:opacity-50">
-              {saving ? <Spinner size="sm" /> : <><FaSave className="w-3.5 h-3.5 mr-1.5" /><T>Publish</T></>}
+              {savingAction === 'published' ? <span className="inline-flex items-center gap-1.5"><Spinner size="sm" color="primary" /><T>Publish</T></span> : <><FaSave className="w-3.5 h-3.5 mr-1.5" /><T>Publish</T></>}
             </button>
           </div>
         </header>
@@ -262,14 +275,21 @@ export default function BlogForm() {
               </Field>
 
               {/* Featured Image Upload */}
-              <Field label="Featured Image" hint="Upload directly to Cloudinary — JPEG, PNG or WebP, max 5MB">
-                {form.featuredImage ? (
+              <Field label="Featured Image" hint="Upload a JPEG, PNG or WebP image, max 5MB">
+                {featuredImagePreview ? (
                   <div className="space-y-2">
                     <div className="relative inline-block">
-                      <img src={form.featuredImage} alt="Featured" className="w-full max-w-md h-48 object-cover rounded-lg border border-primary-100" />
+                      <img src={featuredImagePreview} alt={form.featuredImageAlt || 'Featured'} className="w-full max-w-md h-48 object-cover rounded-lg border border-primary-100" />
+                      {uploadingImage && (
+                        <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-black/50 text-white" role="status">
+                          <Spinner size="sm" />
+                          <T>Uploading image...</T>
+                        </div>
+                      )}
                       <button
                         type="button"
-                        onClick={() => set('featuredImage', '')}
+                        onClick={() => { set('featuredImage', ''); setImagePreview('') }}
+                        disabled={uploadingImage}
                         className="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-lg hover:bg-red-600"
                       >
                         <FaTrash className="w-3 h-3" />
@@ -290,7 +310,7 @@ export default function BlogForm() {
                       {uploadingImage ? (
                         <div className="flex flex-col items-center gap-2">
                           <Spinner size="md" />
-                          <p className="text-sm text-primary-300">Uploading to Cloudinary...</p>
+                          <p className="text-sm text-primary-300">Uploading image...</p>
                         </div>
                       ) : (
                         <>
@@ -298,7 +318,7 @@ export default function BlogForm() {
                           <p className="text-primary-300 font-medium mb-1">Click to upload featured image</p>
                           <p className="text-primary-300 text-sm">JPEG, PNG, WebP — max 5MB</p>
                           <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm">
-                            <FaUpload className="w-3 h-3" /> Upload to Cloudinary
+                            <FaUpload className="w-3 h-3" /> Upload image
                           </div>
                         </>
                       )}
@@ -371,7 +391,7 @@ export default function BlogForm() {
                 </button>
               </div>
               {form.faqs.length === 0 && (
-                <p className="text-center text-primary-300 py-8 text-sm">No FAQs yet. Click "Add FAQ" to add one.</p>
+                <p className="text-center text-primary-300 py-8 text-sm">No FAQs yet. Click &quot;Add FAQ&quot; to add one.</p>
               )}
               {form.faqs.map((faq, i) => (
                 <div key={i} className="border border-primary-100 rounded-lg p-4 space-y-3">
@@ -460,10 +480,10 @@ export default function BlogForm() {
           {/* Bottom save bar */}
           <div className="flex gap-3 mt-6 pt-4 border-t border-primary-100">
             <button type="button" disabled={saving} onClick={(e) => handleSubmit(e, 'draft')} className="btn-secondary disabled:opacity-50">
-              {saving ? <Spinner size="sm" /> : <><FaSave className="w-4 h-4 mr-2" />Save Draft</>}
+              {savingAction === 'draft' ? <span className="inline-flex items-center gap-2"><Spinner size="sm" color="gold" />Save Draft</span> : <><FaSave className="w-4 h-4 mr-2" />Save Draft</>}
             </button>
             <button type="button" disabled={saving} onClick={(e) => handleSubmit(e, 'published')} className="btn-primary disabled:opacity-50">
-              {saving ? <Spinner size="sm" /> : <><FaSave className="w-4 h-4 mr-2" />Publish</>}
+              {savingAction === 'published' ? <span className="inline-flex items-center gap-2"><Spinner size="sm" color="primary" />Publish</span> : <><FaSave className="w-4 h-4 mr-2" />Publish</>}
             </button>
           </div>
         </form>

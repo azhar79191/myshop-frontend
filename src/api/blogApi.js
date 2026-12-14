@@ -4,8 +4,8 @@ import { ENDPOINTS } from './endpoints'
 const b = ENDPOINTS.blog
 
 export const blogApi = {
-  list: (params = {}) => apiClient.get(b.list, { params }),
-  getBySlug: (slug) => apiClient.get(b.bySlug(slug)),
+  list: (params = {}, config = {}) => apiClient.get(b.list, { ...config, params }),
+  getBySlug: (slug, config = {}) => apiClient.get(b.bySlug(slug), config),
   sitemapData: () => apiClient.get(b.sitemap),
 
   // Admin

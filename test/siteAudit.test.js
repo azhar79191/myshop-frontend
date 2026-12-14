@@ -208,6 +208,8 @@ test('deployment blocks executable inline scripts, plugins and framing outside t
   const entry = await readFile(new URL('../index.html', import.meta.url), 'utf8')
   assert.doesNotMatch(entry, /<script\b(?![^>]*\bsrc=)[^>]*>\s*[^<\s]/i)
   assert.doesNotMatch(entry, /app-starting|visibility:hidden/)
+  const adsTxt = await readFile(new URL('../public/ads.txt', import.meta.url), 'utf8')
+  assert.equal(adsTxt.trim(), 'google.com, pub-3878488195591128, DIRECT, f08c47fec0942fa0')
 })
 
 test('unknown pages return a real 404 with noindex while admin routes retain the application shell', async () => {
