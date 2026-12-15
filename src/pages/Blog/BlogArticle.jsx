@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 import { Link } from '../../routing/localizedRouter'
-import { useLanguage, T } from '../../i18n/Language'
+import { useLanguage, T, Localized } from '../../i18n/Language'
 import { useSiteSettings } from '../../hooks/useSiteSettings'
 import SEO from '../../components/common/SEO'
 import BlogCard from '../../components/blog/BlogCard'
@@ -81,6 +81,9 @@ export default function BlogArticle() {
   const settings = useSiteSettings()
   const [article, setArticle] = useState(null)
   const [related, setRelated] = useState([])
+  const [suggested, setSuggested] = useState([])
+  const [suggestionsLoading, setSuggestionsLoading] = useState(false)
+  const [suggestionsError, setSuggestionsError] = useState(false)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -93,13 +96,43 @@ export default function BlogArticle() {
     setLoading(true)
     setNotFound(false)
     setLoadError(false)
+    setRelated([])
+    setSuggested([])
+    setSuggestionsLoading(false)
+    setSuggestionsError(false)
     blogApi
       .getBySlug(slug, { signal: controller.signal })
       .then((res) => {
         const data = res.data.data
         setArticle(data)
-        setRelated(data.related || [])
+        const curated = Array.isArray(data.related)
+          ? data.related.filter((post) => post?.slug && post.slug !== data.slug)
+          : []
+        setRelated(curated)
         trackBlogArticleView(slug)
+        if (!data.category) return
+
+        setSuggestionsLoading(true)
+        const curatedSlugs = new Set(curated.map((post) => post.slug))
+        blogApi
+          .list({ category: data.category, page: 1, limit: 6 }, { signal: controller.signal })
+          .then((listRes) => {
+            if (controller.signal.aborted) return
+            const suggestions = Array.isArray(listRes.data.data) ? listRes.data.data : []
+            setSuggested(
+              suggestions
+                .filter(
+                  (post) => post?.slug && post.slug !== data.slug && !curatedSlugs.has(post.slug),
+                )
+                .slice(0, 4),
+            )
+          })
+          .catch(() => {
+            if (!controller.signal.aborted) setSuggestionsError(true)
+          })
+          .finally(() => {
+            if (!controller.signal.aborted) setSuggestionsLoading(false)
+          })
       })
       .catch((err) => {
         if (controller.signal.aborted) return
@@ -467,6 +500,105 @@ export default function BlogArticle() {
                     </Link>
                   ))}
                 </nav>
+              </div>
+
+              {toc.length > 2 && (
+                <div className="blog-sidebar-box">
+                  <h3>
+                    <T>In this article</T>
+                  </h3>
+                  <Localized as="nav" aria-label="Article sections" className="grid gap-1.5">
+                    {toc.map((heading) => (
+                      <a
+                        key={heading.id}
+                        href={`#${heading.id}`}
+                        className="rounded-lg px-2.5 py-2 text-sm leading-6 text-primary/75 transition hover:bg-primary/5 hover:text-primary"
+                      >
+                        {heading.text}
+                      </a>
+                    ))}
+                  </Localized>
+                </div>
+              )}
+
+              <div className="blog-sidebar-box">
+                <h3>
+                  <T>More farming guides</T>
+                </h3>
+                {suggestionsLoading ? (
+                  <Localized
+                    as="div"
+                    role="status"
+                    aria-label="Loading related guides"
+                    className="grid gap-3"
+                  >
+                    {[0, 1, 2].map((item) => (
+                      <div
+                        key={item}
+                        className="h-16 animate-pulse rounded-xl bg-primary/5"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </Localized>
+                ) : suggested.length > 0 ? (
+                  <div className="grid gap-2.5">
+                    {suggested.map((post) => {
+                      const postTitle =
+                        (locale === 'ur' && post.translations?.ur?.title) || post.title
+                      return (
+                        <Link
+                          key={post._id || post.slug}
+                          to={`/blog/${post.slug}`}
+                          className="group flex min-w-0 items-center gap-3 rounded-xl border border-primary/10 p-2 transition hover:border-gold/50 hover:bg-primary/5"
+                        >
+                          {post.featuredImage ? (
+                            <img
+                              src={post.featuredImage}
+                              alt=""
+                              loading="lazy"
+                              className="h-16 w-20 shrink-0 rounded-lg object-cover"
+                            />
+                          ) : (
+                            <span className="flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold-700">
+                              <BlogCategoryIcon slug={post.category} size={20} />
+                            </span>
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="line-clamp-2 block text-sm font-semibold leading-5 text-primary">
+                              {postTitle}
+                            </span>
+                            {post.readingTime && (
+                              <span className="mt-1 flex items-center gap-1 text-xs text-primary/65">
+                                <Clock3 size={12} aria-hidden="true" />
+                                {READING_TIME_LABEL(post.readingTime, locale)}
+                              </span>
+                            )}
+                          </span>
+                          <ArrowUpRight
+                            size={15}
+                            aria-hidden="true"
+                            className="shrink-0 text-gold-700 transition group-hover:translate-x-0.5"
+                          />
+                        </Link>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-primary/70">
+                    {suggestionsError ? (
+                      <T>More guides are temporarily unavailable.</T>
+                    ) : (
+                      <T>Browse more practical farming guides.</T>
+                    )}
+                  </p>
+                )}
+                <Link
+                  to="/blog"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700 transition hover:gap-2.5"
+                >
+                  <T>Browse all guides</T>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
               </div>
 
               {/* Product links */}

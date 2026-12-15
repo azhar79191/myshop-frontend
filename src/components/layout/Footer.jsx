@@ -80,7 +80,7 @@ const Footer = () => {
                 target="_blank"
                 rel="me noopener noreferrer"
                 aria-label="Visit our Facebook page"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#dfece5] transition hover:-translate-y-0.5 hover:bg-gold-300 hover:text-primary"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition hover:-translate-y-0.5"
               >
                 <FaFacebook className="h-4 w-4" />
               </Localized>
@@ -90,7 +90,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit our Instagram page"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#dfece5] transition hover:-translate-y-0.5 hover:bg-gold-300 hover:text-primary"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition hover:-translate-y-0.5"
               >
                 <FaInstagram className="h-4 w-4" />
               </Localized>
@@ -100,7 +100,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit our YouTube channel"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#dfece5] transition hover:-translate-y-0.5 hover:bg-gold-300 hover:text-primary"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition hover:-translate-y-0.5"
               >
                 <FaYoutube className="h-4 w-4" />
               </Localized>
@@ -117,7 +117,9 @@ const Footer = () => {
                   <li key={link.path}>
                     <Link to={link.path} className="footer-link">
                       <ArrowUpRight size={14} aria-hidden="true" />
-                      <T>{link.name}</T>
+                      <span className="footer-link-label">
+                        <T>{link.name}</T>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -135,7 +137,9 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link to={link.path} className="footer-link">
                       <ArrowUpRight size={14} aria-hidden="true" />
-                      <T>{link.name}</T>
+                      <span className="footer-link-label">
+                        <T>{link.name}</T>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -153,7 +157,9 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link to={link.path} className="footer-link">
                       <ArrowUpRight size={13} aria-hidden="true" />
-                      <T>{link.name}</T>
+                      <span className="footer-link-label">
+                        <T>{link.name}</T>
+                      </span>
                     </Link>
                   </li>
                 ))}
